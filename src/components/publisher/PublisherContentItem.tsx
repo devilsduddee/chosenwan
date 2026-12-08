@@ -25,7 +25,6 @@ export function PublisherContentItem({
   const isTask = type === "task"
   const task = isTask ? (item as Task) : null
   const announcement = !isTask ? (item as Announcement) : null
-
   const isDraft = item.status === "DRAFT"
 
   const createdDate = formatIndonesianDate(item.created_at, {
@@ -33,105 +32,92 @@ export function PublisherContentItem({
   })
 
   return (
-    <div className="bg-white rounded-[22px] p-4 sm:p-5 border border-[#E4E7F0] shadow-2xs hover:border-[#111318]/30 transition-[border-color] duration-150 h-full flex flex-col justify-between gap-3">
+    <div className="bg-white rounded-[24px] p-5 border border-[#DBC2B1] hover:border-[#8F4A00] transition-[border-color] duration-150 h-full flex flex-col justify-between gap-3">
       <div className="space-y-2.5">
-        {/* Top Header */}
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="text-[10px] font-bold uppercase tracking-wider bg-[#EEF1F6] text-[#111318] px-2 py-0.5 rounded-full flex items-center gap-1">
-              {isTask ? (
-                <BookOpen className="w-2.5 h-2.5" />
-              ) : (
-                <Megaphone className="w-2.5 h-2.5" />
-              )}
+            <span className="font-label text-[11px] font-semibold bg-[#FFF1E9] text-[#8F4A00] px-2.5 py-0.5 rounded-full flex items-center gap-1">
+              {isTask ? <BookOpen className="w-3 h-3" /> : <Megaphone className="w-3 h-3" />}
               <span>{isTask ? "Tugas" : "Info"}</span>
             </span>
 
             {item.course && (
-              <span className="text-[10px] font-bold bg-[#A8C0FF] text-[#111318] px-2 py-0.5 rounded-full">
+              <span className="font-mono text-[11px] font-medium bg-[#DEE1FF] text-[#001258] px-2.5 py-0.5 rounded-full">
                 {item.course.code}
               </span>
             )}
 
             {announcement && !announcement.course && (
-              <span className="text-[10px] font-bold bg-[#F6C866] text-[#111318] px-2 py-0.5 rounded-full">
+              <span className="font-label text-[11px] font-semibold bg-[#FFEDE3] text-[#2F1400] px-2.5 py-0.5 rounded-full">
                 {announcement.category_type === "CAMPUS_NEWS"
-                  ? "Berita"
+                  ? "Kampus"
                   : announcement.category_type === "COMPETITION"
                   ? "Lomba"
-                  : "Akademik"}
+                  : "Dosen"}
               </span>
             )}
 
             {announcement?.is_pinned && (
-              <span className="text-[10px] font-bold bg-[#111318] text-white px-2 py-0.5 rounded-full inline-flex items-center gap-1">
+              <span className="font-label text-[11px] font-semibold bg-[#231A14] text-white px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
                 <Pin className="w-2.5 h-2.5 fill-white" />
                 <span>Dipin</span>
               </span>
             )}
 
             {announcement?.poster_url && (
-              <span className="text-[10px] font-semibold bg-[#EA9DFB]/50 text-[#111318] px-2 py-0.5 rounded-full inline-flex items-center gap-1">
+              <span className="font-label text-[11px] font-semibold bg-[#F1DAFF] text-[#2D004F] px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
                 <ImageIcon className="w-2.5 h-2.5" />
                 <span>Poster</span>
               </span>
             )}
           </div>
 
-          {/* Status Pill */}
           {isDraft ? (
-            <span className="text-[10px] font-bold bg-[#F6C866] text-[#111318] px-2 py-0.5 rounded-full">
+            <span className="font-label text-[11px] font-semibold bg-[#FEF3C7] text-[#78350F] px-2.5 py-0.5 rounded-full">
               Draft
             </span>
           ) : (
-            <span className="text-[10px] font-bold bg-[#4CD98B] text-[#111318] px-2 py-0.5 rounded-full">
+            <span className="font-label text-[11px] font-semibold bg-[#DCFCE7] text-[#14532D] px-2.5 py-0.5 rounded-full">
               Tayang
             </span>
           )}
         </div>
 
-        {/* Title */}
-        <h4 className="text-sm font-bold text-[#111318] leading-tight line-clamp-1">
+        <h3 className="font-title text-base font-semibold text-[#231A14] leading-snug line-clamp-1">
           {item.title}
-        </h4>
+        </h3>
 
-        {/* Snippet */}
-        <p className="text-xs text-[#6E7485] line-clamp-2 leading-relaxed">
+        <p className="font-body text-xs sm:text-sm text-[#554337] line-clamp-2 leading-relaxed">
           {isTask ? task?.instructions : announcement?.content}
         </p>
       </div>
 
-      {/* Footer: Date & Actions */}
-      <div className="pt-2 border-t border-[#E4E7F0]/60 flex items-center justify-between">
-        <span className="text-[11px] text-[#6E7485]" suppressHydrationWarning>
+      <div className="pt-3 border-t border-[#DBC2B1]/70 flex items-center justify-between">
+        <span className="font-mono text-[11px] text-[#554337]" suppressHydrationWarning>
           Dibuat: {createdDate}
         </span>
 
         {canManage ? (
-          <div className="flex items-center gap-0.5">
+          <div className="flex items-center gap-1">
             {!isTask && announcement && (
               <button
                 type="button"
                 onClick={() => togglePinAnnouncement(announcement.id)}
-                className={`w-11 h-11 rounded-xl flex items-center justify-center transition-colors cursor-pointer ${
+                className={`w-11 h-11 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
                   announcement.is_pinned
-                    ? "text-[#111318] bg-[#EEF1F6]"
-                    : "text-[#6E7485] hover:text-[#111318] hover:bg-[#EEF1F6]"
+                    ? "text-white bg-[#231A14]"
+                    : "text-[#554337] hover:text-[#231A14] hover:bg-[#FFF1E9]"
                 }`}
                 title={announcement.is_pinned ? "Lepas Sematan (Unpin)" : "Sematkan di Atas (Pin)"}
                 aria-label={announcement.is_pinned ? "Lepas Sematan" : "Sematkan di Atas"}
               >
-                <Pin
-                  className={`w-4 h-4 ${
-                    announcement.is_pinned ? "fill-[#111318]" : ""
-                  }`}
-                />
+                <Pin className={`w-4 h-4 ${announcement.is_pinned ? "fill-white" : ""}`} />
               </button>
             )}
             <button
               type="button"
               onClick={onEdit}
-              className="w-11 h-11 rounded-xl flex items-center justify-center text-[#6E7485] hover:text-[#111318] hover:bg-[#EEF1F6] transition-colors cursor-pointer"
+              className="w-11 h-11 rounded-full flex items-center justify-center bg-[#FFF1E9] text-[#8F4A00] hover:bg-[#FFEDE3] transition-colors cursor-pointer"
               title="Edit Konten"
               aria-label="Edit Konten"
             >
@@ -140,7 +126,7 @@ export function PublisherContentItem({
             <button
               type="button"
               onClick={onDelete}
-              className="w-11 h-11 rounded-xl flex items-center justify-center text-[#6E7485] hover:text-[#F05252] hover:bg-[#F05252]/10 transition-colors cursor-pointer"
+              className="w-11 h-11 rounded-full flex items-center justify-center bg-[#FFDAD6] text-[#93000A] hover:bg-[#BA1A1A] hover:text-white transition-colors cursor-pointer"
               title="Hapus Konten"
               aria-label="Hapus Konten"
             >
@@ -148,7 +134,7 @@ export function PublisherContentItem({
             </button>
           </div>
         ) : (
-          <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#6E7485] bg-[#EEF1F6] px-2.5 py-1 rounded-full">
+          <span className="inline-flex items-center gap-1 font-label text-[11px] font-semibold text-[#554337] bg-[#FFF1E9] px-3 py-1 rounded-full">
             <Lock className="w-3 h-3" />
             <span>Publisher Lain</span>
           </span>

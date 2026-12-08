@@ -60,6 +60,54 @@ Namun, audit lintas-aspek menemukan **celah kritis & teknis** pada 4 area utama:
 
 ---
 
+# Plan Redesign UI Baru (Stitch Warm Editorial Bento) — UI-Only (Backend Tidak Diubah)
+
+- **Tanggal Rencana:** 2026-12-08
+- **Sumber Referensi:** `D:\Projects\Chosenwan\reference\stitch_choosenwan_student_portal\` (18 berkas HTML desktop/mobile + 3 referensi visual)
+- **Batasan Mutlak:**
+  - **Zero Backend Changes:** Dilarang mengubah `src/db/*`, `src/lib/actions/*`, `src/lib/auth.ts`, `src/lib/session-token.ts`, `src/lib/validations.ts` (server boundary), `src/lib/rate-limit.ts`, `src/lib/url-safety.ts`, `src/lib/imagekit.ts`, atau `src/proxy.ts`.
+  - **File Limit:** Seluruh file `.tsx`, `.ts`, `.css` tetap `< 500` baris (`AGENTS.md` Rule 2).
+  - **Library Standar:** Tetap gunakan `shadcn/ui`, `lucide-react` (atau sesuai keputusan pengguna), `motion` (landing), dan `sonner`.
+
+## Ringkasan Pergeseran Desain (Playful Bento Lama → Stitch Warm Bento Baru)
+- **Palet Warna:** Kanvas `#FFF8F5` (`light-surface`), Teks/Anchor Gelap `#231A14` (`ink-dark`), Primer `#8F4A00` / `#D77921`, Peach `#FFEDE3`, Periwinkle `#DEE1FF`, Lilac `#F1DAFF`, Kontainer Sekunder `#FFF1E9`, Hairline `#DBC2B1`.
+- **Tipografi (`next/font/google`):** `Instrument Sans` (Display/Headline/Title/Label), `Alata` (Body), `Source Code Pro` (Mono jam/kode).
+- **Radius & Layout:** `32px` pada hero/modal/form upload, `24px` pada kartu bento/KPI/tugas/info, `16px` pada input/slot bersarang, `9999px` pada CTA/tab/pill.
+- **Navigasi Portal:** Desktop menggunakan **Persistent Left Sidebar (`w-64`)** + Top Bar + Workspace; Mobile menggunakan **Compact Top Header** + **5-tab Fixed Bottom Navigation Bar** (`Beranda`, `Ringkasan`, `Tugas`, `Info`, `Jadwal`) + halaman/tab khusus publisher.
+
+## Roadmap Fase & Slicing Vertikal
+
+### Phase A: Fondasi Tema, Tipografi & Sinkronisasi Dokumen
+- **Task 16:** Perbarui token warna Tailwind v4, radius, CSS variables di `src/app/globals.css`, dan muat font `Instrument Sans`, `Alata`, `Source Code Pro` di `src/app/layout.tsx` (`Size: S`)
+- **Task 17:** Selaraskan `docs/05-design.md` & `AGENTS.md` dengan palet dan struktur shell UI baru setelah konfirmasi pengguna (`Size: S`)
+
+### Phase B: Landing Page (`/`) Berbasis Data Publik Riil
+- **Task 18:** Redesign `LandingNavbar`, `Hero` (`bg-[#FFEDE3]`), Dark Banner CTA (`bg-[#231A14]`), dan `LandingFooter` (`Size: M`)
+- **Task 19:** Redesign section **Jadwal Publik** & **Info Lomba/Kampus** di landing page memakai data Server Component publik (`schedules` & `PUBLISHED events`, tanpa membocorkan `tasks` atau `DRAFT`) (`Size: M`)
+
+### Phase C: Portal Shell, Login & Tab Ringkasan (Dashboard Overview)
+- **Task 20:** Redesign `LoginForm` & halaman `/login` dengan tema Warm Cream + Peach (`Size: S`)
+- **Task 21:** Bangun shell portal responsif: `DesktopSidebar`, `TopHeader`, `BottomNavigationBar` (5-tab mobile), `portal/layout.tsx`, dan state tab `"overview"` (`Ringkasan`) di client store (`Size: M`)
+- **Task 22:** Bangun komponen `PortalOverview` (3 KPI card pastel `Lilac`/`Periwinkle`/`Peach`, grid acara/lomba aktif, workspace 2 kolom Tugas & Info terbaru) (`Size: M`)
+
+### Phase D: Halaman Fitur Inti Portal (Tugas, Info, Jadwal)
+- **Task 23:** Redesign tab **Deadline Tugas** (`TaskList`, `TaskFilterBar`, `UrgentTaskCard`, `TaskCard`, `TaskDetailSheet`) mengikuti `deadline_tugas_ia01` (`Size: M`)
+- **Task 24:** Redesign tab **Info Dosen & Kampus** (`AnnouncementList`, `CategoryFilterPills`, `AnnouncementCard`, `AnnouncementDetailSheet`) (`Size: M`)
+- **Task 25:** Redesign tab **Jadwal Kuliah** (`ScheduleTimeline`, `DaySelectorStrip`, `ScheduleSlotCard`) dengan grid mingguan bento di desktop (`Hari Ini` peach highlight) & selector strip di mobile (`Size: M`)
+
+### Phase E: Dashboard Publisher, Form Modal & Admin Ketua Kelas
+- **Task 26:** Redesign `PublisherDashboard`, `UploadInfoView` / `ContentEditorDialog` (`TaskFormFields`, `AnnouncementFormFields`), `ScheduleEditorDialog`, `DeleteConfirmDialog`, dan `AdminManageSheet` dengan gaya dialog `rounded-[32px]` / mobile bottom sheet tanpa menghilangkan field backend aktif (`Size: M`)
+
+### Phase F: Audit Visual, Mobile-Native & Build Verification
+- **Task 27:** Verifikasi `npm run lint`, `npx tsc --noEmit`, `npm run build`, batas `< 500` baris/file, dan inspeksi browser desktop (`1280x800`) + mobile (`360x740`) (`Size: S`)
+
+## Keputusan Desain Terkonfirmasi (Resolved)
+1. **Identitas & Ikon:** Pertahankan nama **`Chosenwan`**, kelas **`3IA01`**, dan ikon **`lucide-react`** (`AGENTS.md` Rule 4).
+2. **Backend Boundary Strict:** Field referensi yang tidak memiliki kolom DB (`Tipe Pengerjaan`, `Mode` jadwal, lonceng notifikasi, pengirim bebas) dipetakan ke data backend yang ada atau disembunyikan; pertahankan toggle `DRAFT` / `PUBLISHED` dan `submission_url`.
+3. **Aset Visual Production-Ready:** Tanpa gambar eksternal `lh3.googleusercontent.com` — Hero memakai kartu preview UI / ikon, poster acara memakai `poster_url` ImageKit.io yang ada, dan profil memakai inisial/ikon.
+
+---
+
 ## Risks and Mitigations
 
 | Risk | Impact | Mitigation |

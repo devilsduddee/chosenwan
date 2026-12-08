@@ -12,15 +12,16 @@ interface BentoSummaryGridProps {
   onSelectStatusFilter?: (status: TaskStatusFilter) => void
 }
 
-export function BentoSummaryGrid({ currentStatusFilter = "ALL", onSelectStatusFilter }: BentoSummaryGridProps) {
+export function BentoSummaryGrid({
+  currentStatusFilter = "ALL",
+  onSelectStatusFilter,
+}: BentoSummaryGridProps) {
   const { tasks, announcements, setActiveTab, setSelectedCategoryFilter } = usePortalStore()
   const { now, mounted } = useCurrentTime()
 
-  // Calculate statistics from published items
   const publishedTasks = tasks.filter((t) => t.status === "PUBLISHED")
-  const urgentTasksCount = mounted && now > 0
-    ? publishedTasks.filter((t) => isTaskUrgent(t.due_date, now)).length
-    : 0
+  const urgentTasksCount =
+    mounted && now > 0 ? publishedTasks.filter((t) => isTaskUrgent(t.due_date, now)).length : 0
 
   const campusNewsCount = announcements.filter(
     (a) => a.status === "PUBLISHED" && a.category_type === "CAMPUS_NEWS"
@@ -34,55 +35,49 @@ export function BentoSummaryGrid({ currentStatusFilter = "ALL", onSelectStatusFi
   const isUrgentActive = currentStatusFilter === "URGENT"
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3.5">
-      {/* Tile 1: Total Tugas Aktif */}
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
       <button
         type="button"
         onClick={() => onSelectStatusFilter?.("ALL")}
-        className={`bg-[#EEF1F6] p-4 rounded-[22px] flex flex-col justify-between text-left transition-all active:scale-[0.98] cursor-pointer group min-h-[114px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111318] ${
-          isAllActive
-            ? "border-2 border-[#111318] shadow-sm"
-            : "border border-[#E4E7F0] hover:border-[#111318]/30"
+        className={`bg-[#FFF1E9] p-4 rounded-[24px] flex flex-col justify-between text-left transition-colors active:scale-[0.98] cursor-pointer min-h-[116px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F4A00] ${
+          isAllActive ? "border-2 border-[#231A14]" : "border border-[#DBC2B1] hover:border-[#8F4A00]"
         }`}
       >
         <div className="flex items-center justify-between gap-1">
-          <div className="w-9 h-9 rounded-xl bg-white text-[#111318] flex items-center justify-center shadow-2xs border border-black/[0.04] shrink-0">
-            <CheckSquare className="w-4 h-4 text-[#111318]" strokeWidth={2} />
+          <div className="w-9 h-9 rounded-full bg-white text-[#8F4A00] flex items-center justify-center shrink-0">
+            <CheckSquare className="w-4 h-4" strokeWidth={2} />
           </div>
-          <span className="text-[10px] font-bold uppercase tracking-wider text-[#6E7485] bg-white/90 px-2 py-0.5 rounded-full border border-black/[0.04] shadow-2xs shrink-0">
+          <span className="font-label text-[11px] font-semibold text-[#554337] bg-white px-2.5 py-0.5 rounded-full shrink-0">
             Semua
           </span>
         </div>
         <div className="mt-3">
-          <p className="text-[11px] font-semibold text-[#6E7485] truncate">Semua Tugas</p>
-          <p className="text-[28px] sm:text-3xl font-extrabold text-[#111318] tracking-tight leading-none mt-1 tabular-nums">
+          <p className="font-label text-xs font-semibold text-[#554337] truncate">Semua Tugas</p>
+          <p className="font-headline text-[28px] sm:text-3xl font-bold text-[#231A14] leading-none mt-1 tabular-nums">
             {publishedTasks.length}
           </p>
         </div>
       </button>
 
-      {/* Tile 2: Tugas Mendesak (Hari Ini) */}
       <button
         type="button"
         onClick={() => onSelectStatusFilter?.("URGENT")}
-        className={`bg-[#F6C866] p-4 rounded-[22px] flex flex-col justify-between text-left transition-all active:scale-[0.98] cursor-pointer group min-h-[114px] text-[#111318] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111318] ${
-          isUrgentActive
-            ? "border-2 border-[#111318] shadow-sm"
-            : "border border-[#F6C866]/80 hover:border-[#111318]/40"
+        className={`bg-[#F1DAFF] p-4 rounded-[24px] flex flex-col justify-between text-left transition-colors active:scale-[0.98] cursor-pointer min-h-[116px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3BB3] ${
+          isUrgentActive ? "border-2 border-[#231A14]" : "border border-[#DBC2B1]/60 hover:border-[#7C3BB3]"
         }`}
       >
         <div className="flex items-center justify-between gap-1">
-          <div className="w-9 h-9 rounded-xl bg-white text-[#111318] flex items-center justify-center shadow-2xs border border-black/[0.04] shrink-0">
-            <AlertCircle className="w-4 h-4 text-[#111318]" strokeWidth={2.2} />
+          <div className="w-9 h-9 rounded-full bg-white text-[#BA1A1A] flex items-center justify-center shrink-0">
+            <AlertCircle className="w-4 h-4" strokeWidth={2.2} />
           </div>
-          <span className="text-[10px] font-bold uppercase tracking-wider bg-[#111318] text-white px-2 py-0.5 rounded-full shadow-2xs shrink-0">
-            Hari Ini
+          <span className="font-label text-[11px] font-semibold bg-[#231A14] text-white px-2.5 py-0.5 rounded-full shrink-0">
+            24 Jam
           </span>
         </div>
         <div className="mt-3">
-          <p className="text-[11px] font-bold text-[#111318]/85 truncate">Tugas Mendesak</p>
+          <p className="font-label text-xs font-semibold text-[#2D004F] truncate">Mendesak</p>
           <p
-            className="text-[28px] sm:text-3xl font-extrabold text-[#111318] tracking-tight leading-none mt-1 tabular-nums"
+            className="font-headline text-[28px] sm:text-3xl font-bold text-[#2D004F] leading-none mt-1 tabular-nums"
             suppressHydrationWarning
           >
             {urgentTasksCount}
@@ -90,53 +85,51 @@ export function BentoSummaryGrid({ currentStatusFilter = "ALL", onSelectStatusFi
         </div>
       </button>
 
-      {/* Tile 3: Berita Kampus */}
       <button
         type="button"
         onClick={() => {
           setSelectedCategoryFilter("CAMPUS_NEWS")
           setActiveTab("info")
         }}
-        className="bg-[#A8C0FF] p-4 rounded-[22px] border border-[#A8C0FF]/80 hover:border-[#111318]/40 flex flex-col justify-between text-left transition-all active:scale-[0.98] cursor-pointer group min-h-[114px] text-[#111318] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111318]"
+        className="bg-[#FFEDE3] p-4 rounded-[24px] border border-[#DBC2B1]/70 hover:border-[#8F4A00] flex flex-col justify-between text-left transition-colors active:scale-[0.98] cursor-pointer group min-h-[116px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F4A00]"
       >
         <div className="flex items-center justify-between gap-1">
-          <div className="w-9 h-9 rounded-xl bg-white text-[#111318] flex items-center justify-center shadow-2xs border border-black/[0.04] shrink-0">
-            <Megaphone className="w-4 h-4 text-[#111318]" strokeWidth={2} />
+          <div className="w-9 h-9 rounded-full bg-white text-[#8F4A00] flex items-center justify-center shrink-0">
+            <Megaphone className="w-4 h-4" strokeWidth={2} />
           </div>
-          <span className="inline-flex items-center gap-0.5 text-[10px] font-bold text-[#111318] bg-white/90 px-2 py-0.5 rounded-full border border-black/[0.04] shadow-2xs shrink-0 group-hover:bg-white transition-colors">
+          <span className="inline-flex items-center gap-0.5 font-label text-[11px] font-semibold text-[#2F1400] bg-white px-2.5 py-0.5 rounded-full shrink-0">
             <span>Info</span>
-            <ArrowUpRight className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            <ArrowUpRight className="w-3 h-3" />
           </span>
         </div>
         <div className="mt-3">
-          <p className="text-[11px] font-bold text-[#111318]/85 truncate">Berita Kampus</p>
-          <p className="text-[28px] sm:text-3xl font-extrabold text-[#111318] tracking-tight leading-none mt-1 tabular-nums">
+          <p className="font-label text-xs font-semibold text-[#2F1400] truncate">Berita Kampus</p>
+          <p className="font-headline text-[28px] sm:text-3xl font-bold text-[#2F1400] leading-none mt-1 tabular-nums">
             {campusNewsCount}
           </p>
         </div>
       </button>
 
-      {/* Tile 4: Info Lomba */}
       <button
         type="button"
         onClick={() => {
           setSelectedCategoryFilter("COMPETITION")
           setActiveTab("info")
         }}
-        className="bg-[#EA9DFB] p-4 rounded-[22px] border border-[#EA9DFB]/80 hover:border-[#111318]/40 flex flex-col justify-between text-left transition-all active:scale-[0.98] cursor-pointer group min-h-[114px] text-[#111318] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111318]"
+        className="bg-[#DEE1FF] p-4 rounded-[24px] border border-[#DBC2B1]/60 hover:border-[#3B54C5] flex flex-col justify-between text-left transition-colors active:scale-[0.98] cursor-pointer group min-h-[116px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B54C5]"
       >
         <div className="flex items-center justify-between gap-1">
-          <div className="w-9 h-9 rounded-xl bg-white text-[#111318] flex items-center justify-center shadow-2xs border border-black/[0.04] shrink-0">
-            <Trophy className="w-4 h-4 text-[#111318]" strokeWidth={2} />
+          <div className="w-9 h-9 rounded-full bg-white text-[#3B54C5] flex items-center justify-center shrink-0">
+            <Trophy className="w-4 h-4" strokeWidth={2} />
           </div>
-          <span className="inline-flex items-center gap-0.5 text-[10px] font-bold text-[#111318] bg-white/90 px-2 py-0.5 rounded-full border border-black/[0.04] shadow-2xs shrink-0 group-hover:bg-white transition-colors">
+          <span className="inline-flex items-center gap-0.5 font-label text-[11px] font-semibold text-[#001258] bg-white px-2.5 py-0.5 rounded-full shrink-0">
             <span>Lomba</span>
-            <ArrowUpRight className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            <ArrowUpRight className="w-3 h-3" />
           </span>
         </div>
         <div className="mt-3">
-          <p className="text-[11px] font-bold text-[#111318]/85 truncate">Info Lomba</p>
-          <p className="text-[28px] sm:text-3xl font-extrabold text-[#111318] tracking-tight leading-none mt-1 tabular-nums">
+          <p className="font-label text-xs font-semibold text-[#001258] truncate">Info Lomba</p>
+          <p className="font-headline text-[28px] sm:text-3xl font-bold text-[#001258] leading-none mt-1 tabular-nums">
             {competitionCount}
           </p>
         </div>

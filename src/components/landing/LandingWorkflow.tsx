@@ -1,209 +1,118 @@
 "use client"
 
-import React, { useRef } from "react"
+import React from "react"
 import Link from "next/link"
-import { ArrowRight, Globe, Lock, ShieldCheck } from "lucide-react"
+import { Globe, Lock, ShieldCheck } from "lucide-react"
 import { BlurFade } from "@/components/magicui/blur-fade"
-import { AnimatedBeam } from "@/components/magicui/animated-beam"
 
 export function LandingWorkflow() {
-  const containerRef = useRef<HTMLDivElement>(null)
-  const card1Ref = useRef<HTMLDivElement>(null)
-  const card2Ref = useRef<HTMLDivElement>(null)
-  const card3Ref = useRef<HTMLDivElement>(null)
-
   return (
-    <section id="alur-kerja" className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 border-t border-[#E4E7F0]/80">
-      <BlurFade delay={0.05} className="max-w-2xl space-y-2 mb-8 sm:mb-10">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-[#6E7485]">
-          Alur Pengguna
-        </span>
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111318] tracking-tight">
-          Cara pakai sesuai hak akses masing-masing.
-        </h2>
-        <p className="text-sm text-[#6E7485] leading-relaxed">
-          Tiga tingkatan peran yang dirancang di PRD v1.5 untuk memisahkan agenda publik,
-          keamanan tugas privat kelas, dan kelancaran moderasi pengurus.
-        </p>
-      </BlurFade>
+    <section
+      id="alur-kerja"
+      className="scroll-mt-20 md:scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 border-t border-[#DBC2B1]/70"
+    >
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        {/* Left Anchor Column: Clear Access Overview + Public Access */}
+        <BlurFade delay={0.04} className="lg:col-span-5 flex flex-col gap-5">
+          <div className="space-y-2">
+            <h2 className="font-headline text-[24px] leading-[30px] sm:text-[32px] sm:leading-[40px] font-bold tracking-[-0.4px] text-[#231A14]">
+              Batas akses jelas antara info publik dan ruang kelas.
+            </h2>
+            <p className="font-body text-sm text-[#554337] leading-relaxed">
+              Jadwal kuliah dan pengumuman kampus dapat dibuka siapa saja, sedangkan daftar tugas
+              dan pengelolaannya hanya terbuka untuk anggota terautentikasi.
+            </p>
+          </div>
 
-      <div ref={containerRef} className="relative grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4.5">
-        <AnimatedBeam
-          className="hidden md:block z-0"
-          containerRef={containerRef}
-          fromRef={card3Ref}
-          toRef={card2Ref}
-          reverse
-          gradientStartColor="#F6C866"
-          gradientStopColor="#A8C0FF"
-          pathColor="#D3D8E2"
-          duration={4.5}
-        />
-        <AnimatedBeam
-          className="hidden md:block z-0"
-          containerRef={containerRef}
-          fromRef={card2Ref}
-          toRef={card1Ref}
-          reverse
-          gradientStartColor="#A8C0FF"
-          gradientStopColor="#4CD98B"
-          pathColor="#D3D8E2"
-          duration={4.5}
-          delay={0.6}
-        />
-
-        {/* Persona 1: Pengunjung Publik / Tamu */}
-        <BlurFade delay={0.08} className="relative z-10 flex">
-          <div
-            ref={card1Ref}
-            className="w-full bg-white border border-[#E4E7F0] rounded-[22px] sm:rounded-[24px] p-4.5 sm:p-6 flex flex-col justify-between gap-5 sm:gap-6 shadow-2xs hover:-translate-y-0.5 transition-transform duration-200"
-          >
-          <div className="space-y-4">
+          <div className="rounded-[24px] bg-white border border-[#DBC2B1] p-5 sm:p-6 space-y-4">
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 min-w-0">
-                <div className="w-8 h-8 rounded-lg bg-[#EEF1F6] flex items-center justify-center text-[#111318] shrink-0">
-                  <Globe className="w-4 h-4" strokeWidth={2} />
-                </div>
-                <h3 className="text-sm sm:text-base font-extrabold text-[#111318] truncate">Pengunjung Publik</h3>
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span className="w-10 h-10 rounded-[12px] bg-[#DCFCE7] flex items-center justify-center text-[#14532D] shrink-0">
+                  <Globe className="w-5 h-5" strokeWidth={2} />
+                </span>
+                <h3 className="font-title text-base font-semibold text-[#231A14] truncate">
+                  Pengunjung Publik
+                </h3>
               </div>
-              <span className="shrink-0 whitespace-nowrap text-[10px] font-extrabold uppercase tracking-wider bg-[#4CD98B]/20 text-[#111318] px-2 py-0.5 rounded-full border border-[#4CD98B]/30">
+              <span className="shrink-0 whitespace-nowrap font-label text-xs font-semibold bg-[#DCFCE7] text-[#14532D] px-3 py-1 rounded-full">
                 Tanpa Login
               </span>
             </div>
 
-            <ol className="space-y-2.5 sm:space-y-3 text-xs text-[#6E7485]">
-              <li className="flex items-start gap-2.5">
-                <span className="w-5 h-5 rounded-full bg-[#EEF1F6] text-[#111318] text-[11px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">
-                  1
-                </span>
-                <span>Buka portal dari peramban ponsel atau desktop tanpa perlu akun.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="w-5 h-5 rounded-full bg-[#EEF1F6] text-[#111318] text-[11px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">
-                  2
-                </span>
-                <span>Cek jadwal kuliah statis harian (jam, ruang, dosen) dan info lomba.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="w-5 h-5 rounded-full bg-[#EEF1F6] text-[#111318] text-[11px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">
-                  3
-                </span>
-                <span>Saring agenda berdasarkan hari atau kategori tanpa batasan sesi.</span>
-              </li>
-            </ol>
-          </div>
+            <p className="font-body text-sm text-[#554337] leading-relaxed">
+              Lihat jadwal kuliah harian kelas 3IA01, pengumuman dosen yang diterbitkan, serta
+              informasi lomba berposter dari beranda maupun portal.
+            </p>
 
-          <Link
-            href="/portal?tab=schedule"
-            className="min-h-[44px] px-4 rounded-full bg-[#111318] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 hover:bg-[#111318]/90 active:scale-[0.98] transition-transform duration-150 w-full"
-          >
-            <span>Buka Jadwal Publik</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
+            <Link
+              href="/portal?tab=schedule"
+              className="min-h-[44px] px-5 rounded-full bg-[#231A14] text-white hover:bg-[#8F4A00] font-label text-xs sm:text-sm font-semibold inline-flex items-center justify-center transition-[transform,background-color] duration-150 ease-[var(--ease-out)] active:scale-[0.97] w-full sm:w-auto"
+            >
+              Buka Jadwal Publik
+            </Link>
           </div>
         </BlurFade>
 
-        {/* Persona 2: Anggota Kelas (Member) */}
-        <BlurFade delay={0.14} className="relative z-10 flex">
-          <div
-            ref={card2Ref}
-            className="w-full bg-[#EEF1F6] border border-[#E4E7F0] rounded-[22px] sm:rounded-[24px] p-4.5 sm:p-6 flex flex-col justify-between gap-5 sm:gap-6 hover:-translate-y-0.5 transition-transform duration-200"
-          >
-          <div className="space-y-4">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 min-w-0">
-                <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-[#111318] shadow-2xs shrink-0">
-                  <Lock className="w-4 h-4" strokeWidth={2} />
+        {/* Right Asymmetric Stack: Authenticated Roles */}
+        <div className="lg:col-span-7 flex flex-col gap-4 sm:gap-5">
+          <BlurFade delay={0.08}>
+            <div className="rounded-[24px] bg-[#DEE1FF] border border-[#DBC2B1]/60 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+              <div className="space-y-2 max-w-lg">
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  <span className="w-9 h-9 rounded-[12px] bg-white flex items-center justify-center text-[#3B54C5] shrink-0">
+                    <Lock className="w-4 h-4" strokeWidth={2} />
+                  </span>
+                  <h3 className="font-title text-base sm:text-lg font-semibold text-[#001258]">
+                    Anggota Kelas 3IA01
+                  </h3>
+                  <span className="font-label text-[11px] font-semibold bg-white text-[#001258] px-2.5 py-0.5 rounded-full">
+                    Privat Kelas
+                  </span>
                 </div>
-                <h3 className="text-sm sm:text-base font-extrabold text-[#111318] truncate">Anggota Kelas</h3>
+                <p className="font-body text-sm text-[#001258]/85 leading-relaxed">
+                  Masuk menggunakan akun kelas untuk memantau tugas prioritas di bawah 24 jam,
+                  instruksi pengerjaan, dan menyalin ringkasan ke WhatsApp.
+                </p>
               </div>
-              <span className="shrink-0 whitespace-nowrap text-[10px] font-extrabold uppercase tracking-wider bg-[#A8C0FF] text-[#111318] px-2 py-0.5 rounded-full">
-                Privat Kelas
-              </span>
+
+              <Link
+                href="/login"
+                className="min-h-[44px] px-5 rounded-full bg-white text-[#001258] hover:bg-[#FFF8F5] font-label text-xs sm:text-sm font-semibold inline-flex items-center justify-center transition-[transform,background-color] duration-150 ease-[var(--ease-out)] active:scale-[0.97] shrink-0"
+              >
+                Masuk Anggota
+              </Link>
             </div>
+          </BlurFade>
 
-            <ol className="space-y-2.5 sm:space-y-3 text-xs text-[#111318]/80">
-              <li className="flex items-start gap-2.5">
-                <span className="w-5 h-5 rounded-full bg-white text-[#111318] text-[11px] font-extrabold flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
-                  1
-                </span>
-                <span>Masuk memakai nama pengguna dan kata sandi anggota kelas yang dibagikan.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="w-5 h-5 rounded-full bg-white text-[#111318] text-[11px] font-extrabold flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
-                  2
-                </span>
-                <span>Buka daftar tugas, instruksi lengkap, dan tenggat deadline terdekat.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="w-5 h-5 rounded-full bg-white text-[#111318] text-[11px] font-extrabold flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
-                  3
-                </span>
-                <span>Buka tautan pengumpulan Google Drive/LMS kelas secara aman (<em>read-only</em>).</span>
-              </li>
-            </ol>
-          </div>
-
-          <Link
-            href="/login"
-            className="min-h-[44px] px-4 rounded-full bg-white border border-[#E4E7F0] text-[#111318] text-xs font-bold inline-flex items-center justify-center gap-1.5 hover:bg-[#EEF1F6] active:scale-[0.98] transition-transform duration-150 w-full shadow-2xs"
-          >
-            <span>Masuk Akun Anggota</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-          </div>
-        </BlurFade>
-
-        {/* Persona 3: Ketua Kelas & PJ Matkul (Publisher) */}
-        <BlurFade delay={0.2} className="relative z-10 flex">
-          <div
-            ref={card3Ref}
-            className="w-full bg-white border border-[#E4E7F0] rounded-[22px] sm:rounded-[24px] p-4.5 sm:p-6 flex flex-col justify-between gap-5 sm:gap-6 shadow-2xs hover:-translate-y-0.5 transition-transform duration-200"
-          >
-          <div className="space-y-4">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 min-w-0">
-                <div className="w-8 h-8 rounded-lg bg-[#F6C866] flex items-center justify-center text-[#111318] shadow-2xs shrink-0">
-                  <ShieldCheck className="w-4 h-4" strokeWidth={2} />
+          <BlurFade delay={0.12}>
+            <div className="rounded-[24px] bg-[#FFEDE3] border border-[#DBC2B1] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+              <div className="space-y-2 max-w-lg">
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  <span className="w-9 h-9 rounded-[12px] bg-[#8F4A00] flex items-center justify-center text-white shrink-0">
+                    <ShieldCheck className="w-4 h-4" strokeWidth={2} />
+                  </span>
+                  <h3 className="font-title text-base sm:text-lg font-semibold text-[#2F1400]">
+                    Ketua Kelas &amp; PJ Matkul
+                  </h3>
+                  <span className="font-label text-[11px] font-semibold bg-[#231A14] text-white px-2.5 py-0.5 rounded-full">
+                    Publisher
+                  </span>
                 </div>
-                <h3 className="text-sm sm:text-base font-extrabold text-[#111318] truncate">Pengurus Kelas</h3>
+                <p className="font-body text-sm text-[#554337] leading-relaxed">
+                  Terbitkan tugas baru, perbarui slot jadwal mingguan, unggah poster ke ImageKit, dan
+                  atur draft konten sebelum dibagikan ke kelas.
+                </p>
               </div>
-              <span className="shrink-0 whitespace-nowrap text-[10px] font-extrabold uppercase tracking-wider bg-[#111318] text-white px-2 py-0.5 rounded-full">
-                Publisher
-              </span>
+
+              <Link
+                href="/login"
+                className="min-h-[44px] px-5 rounded-full bg-[#8F4A00] hover:bg-[#723A00] text-white font-label text-xs sm:text-sm font-semibold inline-flex items-center justify-center transition-[transform,background-color] duration-150 ease-[var(--ease-out)] active:scale-[0.97] shrink-0"
+              >
+                Masuk Pengurus
+              </Link>
             </div>
-
-            <ol className="space-y-2.5 sm:space-y-3 text-xs text-[#6E7485]">
-              <li className="flex items-start gap-2.5">
-                <span className="w-5 h-5 rounded-full bg-[#EEF1F6] text-[#111318] text-[11px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">
-                  1
-                </span>
-                <span>Masuk memakai akun publisher ketua kelas atau PJ mata kuliah.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="w-5 h-5 rounded-full bg-[#EEF1F6] text-[#111318] text-[11px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">
-                  2
-                </span>
-                <span>Tulis tugas baru, info lomba berposter, atau perbarui jadwal kuliah statis.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="w-5 h-5 rounded-full bg-[#EEF1F6] text-[#111318] text-[11px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">
-                  3
-                </span>
-                <span>Sematkan (pin) info genting/UTS, simpan draft, atau langsung terbitkan.</span>
-              </li>
-            </ol>
-          </div>
-
-          <Link
-            href="/login"
-            className="min-h-[44px] px-4 rounded-full bg-[#EEF1F6] hover:bg-[#E4E7F0] text-[#111318] text-xs font-bold inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition-transform duration-150 w-full"
-          >
-            <span>Login Publisher</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-          </div>
-        </BlurFade>
+          </BlurFade>
+        </div>
       </div>
     </section>
   )

@@ -87,40 +87,41 @@ export function PublisherDashboard() {
   }
 
   return (
-    <div className="space-y-4">
-      {/* Page Greeting Header */}
+    <div className="space-y-5 sm:space-y-6">
       <div className="space-y-1">
-        <h2 className="text-xl font-bold text-[#111318] tracking-tight">Kelola Konten</h2>
-        <p className="text-xs text-[#6E7485] leading-relaxed">
+        <h2 className="font-headline text-xl sm:text-2xl font-bold text-[#231A14]">
+          Kelola Konten 3IA01
+        </h2>
+        <p className="font-body text-xs sm:text-sm text-[#554337]">
           Buat tugas atau pengumuman baru, simpan sebagai draft, atau langsung terbitkan.
         </p>
       </div>
 
       {/* Overview Card */}
-      <div className="bg-white rounded-[22px] p-4 sm:p-5 border border-[#E4E7F0] shadow-2xs space-y-4">
+      <div className="bg-white rounded-[24px] p-5 sm:p-6 border border-[#DBC2B1] space-y-4">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#6E7485]">
+            <span className="font-label text-[11px] font-semibold uppercase tracking-wider text-[#8F4A00]">
               Ruang Publisher
             </span>
-            <h2 className="text-base font-extrabold text-[#111318] truncate">
+            <h3 className="font-headline text-lg font-bold text-[#231A14] truncate">
               {currentUser.full_name || currentUser.name}
-            </h2>
-            <p className="text-[11px] text-[#6E7485] mt-0.5">
+            </h3>
+            <p className="font-body text-xs text-[#554337] mt-0.5">
               {userRole === "ketua_kelas"
-                ? "Ketua Kelas · Bisa kelola semua postingan, jadwal, matkul & akun"
-                : "PJ Matkul · Kelola postingan sendiri dan jadwal"}
+                ? "Ketua Kelas • Kelola semua postingan, jadwal, matkul & akun"
+                : "PJ Matkul • Kelola postingan sendiri dan jadwal"}
             </p>
           </div>
 
-          <div className="flex items-center gap-1 shrink-0">
+          <div className="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               onClick={async () => {
                 await refreshData()
                 toast.success("Data berhasil diperbarui dari database")
               }}
-              className="w-11 h-11 rounded-xl text-[#6E7485] hover:text-[#111318] hover:bg-[#EEF1F6] flex items-center justify-center transition-colors cursor-pointer"
+              className="w-11 h-11 rounded-full bg-[#FFF1E9] text-[#554337] hover:text-[#231A14] hover:bg-[#FFEDE3] flex items-center justify-center transition-colors cursor-pointer"
               title="Perbarui Data Database"
               aria-label="Perbarui Data Database"
             >
@@ -129,7 +130,7 @@ export function PublisherDashboard() {
             <button
               type="button"
               onClick={() => logoutPublisher()}
-              className="min-h-[44px] px-3 rounded-xl text-[11px] font-bold text-[#6E7485] hover:text-[#F05252] hover:bg-[#F05252]/10 inline-flex items-center gap-1 transition-colors cursor-pointer"
+              className="min-h-[44px] px-3.5 rounded-full font-label text-xs font-semibold text-[#554337] hover:text-[#93000A] hover:bg-[#FFDAD6] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
               title="Keluar Sesi"
             >
               <LogOut className="w-4 h-4" />
@@ -139,14 +140,18 @@ export function PublisherDashboard() {
         </div>
 
         <div className="flex flex-col md:flex-row md:items-center gap-3">
-          <div className="grid grid-cols-2 gap-2.5 flex-1">
-            <div className="bg-[#EEF1F6] p-3.5 rounded-2xl">
-              <span className="text-[10px] font-semibold text-[#6E7485]">Sudah Terbit</span>
-              <p className="text-xl font-black text-[#111318] tabular-nums">{totalPublished}</p>
+          <div className="grid grid-cols-2 gap-3 flex-1">
+            <div className="bg-[#DCFCE7] p-4 rounded-[20px]">
+              <span className="font-label text-xs font-semibold text-[#14532D]">Sudah Terbit</span>
+              <p className="font-headline text-2xl font-bold text-[#14532D] tabular-nums mt-0.5">
+                {totalPublished}
+              </p>
             </div>
-            <div className="bg-[#F6C866]/35 p-3.5 rounded-2xl">
-              <span className="text-[10px] font-semibold text-[#111318]/80">Draft</span>
-              <p className="text-xl font-black text-[#111318] tabular-nums">{totalDrafts}</p>
+            <div className="bg-[#FFEDE3] p-4 rounded-[20px]">
+              <span className="font-label text-xs font-semibold text-[#2F1400]">Draft</span>
+              <p className="font-headline text-2xl font-bold text-[#2F1400] tabular-nums mt-0.5">
+                {totalDrafts}
+              </p>
             </div>
           </div>
 
@@ -155,10 +160,10 @@ export function PublisherDashboard() {
               <button
                 type="button"
                 onClick={() => setIsAdminOpen(true)}
-                className="w-full sm:w-auto px-4 min-h-[44px] rounded-full bg-[#EEF1F6] hover:bg-[#E4E7F0] border border-[#E4E7F0] text-[#111318] font-bold text-xs flex items-center justify-center gap-1.5 transition-transform active:scale-[0.98] cursor-pointer"
+                className="w-full sm:w-auto px-5 min-h-[44px] rounded-full bg-[#FFF1E9] hover:bg-[#FFEDE3] border border-[#DBC2B1] text-[#231A14] font-label font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors active:scale-[0.98] cursor-pointer"
               >
-                <Settings2 className="w-4 h-4" strokeWidth={2} />
-                <span>Matkul & Akun</span>
+                <Settings2 className="w-4 h-4 text-[#8F4A00]" strokeWidth={2} />
+                <span>Matkul &amp; Akun</span>
               </button>
             )}
 
@@ -168,7 +173,7 @@ export function PublisherDashboard() {
                 setEditingContent(null)
                 setIsEditorOpen(true)
               }}
-              className="w-full sm:w-auto sm:px-6 min-h-[44px] rounded-full bg-[#111318] hover:bg-[#111318]/90 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition-transform active:scale-[0.98] cursor-pointer"
+              className="w-full sm:w-auto sm:px-6 min-h-[44px] rounded-full bg-[#231A14] hover:bg-[#8F4A00] text-white font-label font-semibold text-xs flex items-center justify-center gap-2 transition-colors active:scale-[0.98] cursor-pointer"
             >
               <Plus className="w-4 h-4" strokeWidth={2} />
               <span>Buat Konten Baru</span>
@@ -178,15 +183,15 @@ export function PublisherDashboard() {
       </div>
 
       {/* Controls Toolbar */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
-        <div className="grid grid-cols-2 gap-1.5 p-1 bg-white rounded-2xl border border-[#E4E7F0] shadow-2xs md:w-72">
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div className="grid grid-cols-2 gap-1 p-1.5 bg-[#FFF1E9] rounded-full md:w-72">
           <button
             type="button"
             onClick={() => setActiveSegment("PUBLISHED")}
-            className={`min-h-[44px] rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+            className={`min-h-[44px] rounded-full font-label text-xs font-semibold transition-colors active:scale-[0.97] cursor-pointer ${
               activeSegment === "PUBLISHED"
-                ? "bg-[#111318] text-white shadow-2xs"
-                : "text-[#6E7485] hover:text-[#111318]"
+                ? "bg-[#231A14] text-white"
+                : "text-[#554337] hover:text-[#231A14]"
             }`}
           >
             Tayang ({totalPublished})
@@ -194,26 +199,26 @@ export function PublisherDashboard() {
           <button
             type="button"
             onClick={() => setActiveSegment("DRAFT")}
-            className={`min-h-[44px] rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+            className={`min-h-[44px] rounded-full font-label text-xs font-semibold transition-colors active:scale-[0.97] cursor-pointer ${
               activeSegment === "DRAFT"
-                ? "bg-[#111318] text-white shadow-2xs"
-                : "text-[#6E7485] hover:text-[#111318]"
+                ? "bg-[#231A14] text-white"
+                : "text-[#554337] hover:text-[#231A14]"
             }`}
           >
             Draft ({totalDrafts})
           </button>
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-2 flex-wrap">
           {(["ALL", "TASK", "ANNOUNCEMENT"] as const).map((filter) => (
             <button
               key={filter}
               type="button"
               onClick={() => setTypeFilter(filter)}
-              className={`min-h-[44px] md:min-h-[38px] px-3.5 rounded-full text-[11px] font-semibold transition-colors cursor-pointer ${
+              className={`min-h-[44px] px-4 rounded-full font-label text-xs font-semibold transition-colors active:scale-[0.97] cursor-pointer ${
                 typeFilter === filter
-                  ? "bg-[#111318] text-white"
-                  : "bg-white text-[#6E7485] border border-[#E4E7F0] hover:text-[#111318]"
+                  ? "bg-[#231A14] text-white"
+                  : "bg-white text-[#554337] border border-[#DBC2B1] hover:text-[#231A14]"
               }`}
             >
               {filter === "ALL" ? "Semua Tipe" : filter === "TASK" ? "Tugas Saja" : "Info Saja"}
@@ -223,7 +228,7 @@ export function PublisherDashboard() {
       </div>
 
       {/* Items List */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-3.5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
         {combinedItems.length > 0 ? (
           combinedItems.map((ci) => (
             <PublisherContentItem
@@ -236,12 +241,12 @@ export function PublisherDashboard() {
             />
           ))
         ) : (
-          <div className="md:col-span-2 bg-white rounded-[22px] p-8 border border-[#E4E7F0] text-center space-y-2.5 shadow-2xs">
-            <div className="w-12 h-12 rounded-2xl bg-[#EEF1F6] text-[#6E7485] flex items-center justify-center mx-auto">
+          <div className="md:col-span-2 bg-white rounded-[24px] p-8 border border-[#DBC2B1] text-center space-y-2.5">
+            <div className="w-12 h-12 rounded-full bg-[#FFF1E9] text-[#8F4A00] flex items-center justify-center mx-auto">
               <Inbox className="w-6 h-6" strokeWidth={1.75} />
             </div>
-            <h4 className="text-sm font-bold text-[#111318]">Tidak Ada Konten</h4>
-            <p className="text-xs text-[#6E7485] max-w-xs mx-auto leading-relaxed">
+            <h3 className="font-title text-base font-semibold text-[#231A14]">Tidak Ada Konten</h3>
+            <p className="font-body text-xs sm:text-sm text-[#554337] max-w-xs mx-auto leading-relaxed">
               Tidak ada konten berstatus {activeSegment === "PUBLISHED" ? "Tayang" : "Draft"}.
             </p>
           </div>

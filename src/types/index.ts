@@ -70,6 +70,6 @@ export interface Schedule {
   course?: Course
 }
 
-export type ActiveTab = "tasks" | "info" | "schedule" | "publisher"
+export type ActiveTab = "overview" | "tasks" | "info" | "schedule" | "publisher"
 
 export type TaskStatusFilter = "ALL" | "URGENT" | "UPCOMING" | "PAST"

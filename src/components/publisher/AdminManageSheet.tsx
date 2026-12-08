@@ -135,24 +135,24 @@ export function AdminManageSheet({ isOpen, onClose }: AdminManageSheetProps) {
     <Sheet open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <SheetContent
         side="bottom"
-        className="w-full sm:max-w-lg mx-auto rounded-t-[24px] sm:rounded-[24px] sm:mb-4 p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] max-h-[90dvh] overflow-y-auto overscroll-contain bg-white border border-[#E4E7F0] shadow-2xl"
+        className="w-full sm:max-w-lg mx-auto rounded-t-[32px] sm:rounded-[32px] sm:mb-4 p-6 sm:p-8 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] max-h-[90dvh] overflow-y-auto overscroll-contain bg-white border border-[#DBC2B1] shadow-lg"
       >
-        <SheetHeader className="text-left space-y-1">
-          <SheetTitle className="text-lg font-extrabold text-[#111318]">
-            Kelola Matkul & Akun Kelas
+        <SheetHeader className="text-left space-y-1.5">
+          <SheetTitle className="font-headline text-xl font-bold text-[#231A14]">
+            Kelola Matkul &amp; Akun Kelas
           </SheetTitle>
-          <SheetDescription className="text-xs text-[#6E7485]">
+          <SheetDescription className="font-body text-xs sm:text-sm text-[#554337]">
             Khusus Ketua Kelas: tambah atau ubah master mata kuliah serta atur akun anggota.
           </SheetDescription>
         </SheetHeader>
 
         {/* Tabs */}
-        <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#EEF1F6] rounded-2xl border border-[#E4E7F0] mt-4">
+        <div className="grid grid-cols-2 gap-1.5 p-1.5 bg-[#FFF1E9] rounded-full mt-4">
           <button
             type="button"
             onClick={() => setTab("courses")}
-            className={`min-h-[44px] rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer ${
-              tab === "courses" ? "bg-[#111318] text-white shadow-xs" : "text-[#6E7485]"
+            className={`min-h-[42px] rounded-full font-label text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer ${
+              tab === "courses" ? "bg-[#231A14] text-white" : "text-[#554337]"
             }`}
           >
             <BookOpen className="w-3.5 h-3.5" />
@@ -161,8 +161,8 @@ export function AdminManageSheet({ isOpen, onClose }: AdminManageSheetProps) {
           <button
             type="button"
             onClick={() => setTab("accounts")}
-            className={`min-h-[44px] rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer ${
-              tab === "accounts" ? "bg-[#111318] text-white shadow-xs" : "text-[#6E7485]"
+            className={`min-h-[42px] rounded-full font-label text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer ${
+              tab === "accounts" ? "bg-[#231A14] text-white" : "text-[#554337]"
             }`}
           >
             <Users className="w-3.5 h-3.5" />
@@ -172,8 +172,8 @@ export function AdminManageSheet({ isOpen, onClose }: AdminManageSheetProps) {
 
         {tab === "courses" ? (
           <div className="mt-4 space-y-4">
-            <form onSubmit={handleSaveCourse} className="space-y-2.5 bg-[#F6F7FB] p-3.5 rounded-2xl border border-[#E4E7F0]">
-              <p className="text-xs font-bold text-[#111318]">
+            <form onSubmit={handleSaveCourse} className="space-y-3 bg-[#FFF8F5] p-4 rounded-[20px] border border-[#DBC2B1]">
+              <p className="font-title text-xs font-semibold text-[#231A14]">
                 {editingCourse ? `Edit: ${editingCourse.name}` : "Tambah Mata Kuliah Baru"}
               </p>
               <Input
@@ -181,13 +181,13 @@ export function AdminManageSheet({ isOpen, onClose }: AdminManageSheetProps) {
                 value={courseName}
                 onChange={(e) => setCourseName(e.target.value)}
                 required
-                className="h-11 rounded-xl bg-white border-[#E4E7F0] text-base sm:text-xs"
+                className="h-11 px-3.5 rounded-[16px] bg-white border-[#DBC2B1] text-base sm:text-xs"
               />
               <Input
                 placeholder="Nama dosen pengampu (opsional)"
                 value={courseLecturer}
                 onChange={(e) => setCourseLecturer(e.target.value)}
-                className="h-11 rounded-xl bg-white border-[#E4E7F0] text-base sm:text-xs"
+                className="h-11 px-3.5 rounded-[16px] bg-white border-[#DBC2B1] text-base sm:text-xs"
               />
               <div className="flex gap-2">
                 {editingCourse && (
@@ -199,7 +199,7 @@ export function AdminManageSheet({ isOpen, onClose }: AdminManageSheetProps) {
                       setCourseName("")
                       setCourseLecturer("")
                     }}
-                    className="min-h-[44px] rounded-full text-xs font-bold"
+                    className="min-h-[44px] rounded-full border-[#DBC2B1] font-label text-xs font-semibold"
                   >
                     Batal
                   </Button>
@@ -207,7 +207,7 @@ export function AdminManageSheet({ isOpen, onClose }: AdminManageSheetProps) {
                 <Button
                   type="submit"
                   disabled={submitting}
-                  className="flex-1 min-h-[44px] rounded-full bg-[#111318] text-white text-xs font-bold flex items-center justify-center gap-1.5"
+                  className="flex-1 min-h-[44px] rounded-full bg-[#231A14] hover:bg-[#8F4A00] text-white font-label text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   {submitting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Plus className="w-3.5 h-3.5" />}
                   <span>{editingCourse ? "Simpan Perubahan" : "Tambah Mata Kuliah"}</span>
@@ -219,13 +219,13 @@ export function AdminManageSheet({ isOpen, onClose }: AdminManageSheetProps) {
               {courses.map((c) => (
                 <div
                   key={c.id}
-                  className="flex items-center justify-between gap-2 p-3 rounded-2xl border border-[#E4E7F0] bg-white"
+                  className="flex items-center justify-between gap-2 p-3.5 rounded-[18px] border border-[#DBC2B1] bg-white"
                 >
                   <div className="min-w-0">
-                    <p className="text-xs font-bold text-[#111318] truncate">
-                      {c.code} · {c.name}
+                    <p className="font-title text-xs font-semibold text-[#231A14] truncate">
+                      {c.code} • {c.name}
                     </p>
-                    <p className="text-[11px] text-[#6E7485] truncate">
+                    <p className="font-body text-xs text-[#554337] truncate">
                       {c.lecturer_name || "Dosen belum diatur"}
                     </p>
                   </div>
@@ -237,7 +237,7 @@ export function AdminManageSheet({ isOpen, onClose }: AdminManageSheetProps) {
                       setCourseLecturer(c.lecturer_name || "")
                     }}
                     aria-label={`Edit ${c.name}`}
-                    className="w-11 h-11 rounded-xl text-[#6E7485] hover:text-[#111318] hover:bg-[#EEF1F6] flex items-center justify-center shrink-0 cursor-pointer"
+                    className="w-11 h-11 rounded-full bg-[#FFF1E9] text-[#8F4A00] hover:bg-[#FFEDE3] flex items-center justify-center shrink-0 cursor-pointer"
                   >
                     <Edit3 className="w-4 h-4" />
                   </button>
@@ -247,20 +247,20 @@ export function AdminManageSheet({ isOpen, onClose }: AdminManageSheetProps) {
           </div>
         ) : (
           <div className="mt-4 space-y-4">
-            <form onSubmit={handleCreateAccount} className="space-y-2.5 bg-[#F6F7FB] p-3.5 rounded-2xl border border-[#E4E7F0]">
-              <p className="text-xs font-bold text-[#111318]">Buat Akun Anggota / PJ</p>
+            <form onSubmit={handleCreateAccount} className="space-y-3 bg-[#FFF8F5] p-4 rounded-[20px] border border-[#DBC2B1]">
+              <p className="font-title text-xs font-semibold text-[#231A14]">Buat Akun Anggota / PJ</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <Input
                   placeholder="Username (misal: andi)"
                   value={newUsername}
                   onChange={(e) => setNewUsername(e.target.value)}
                   required
-                  className="h-11 rounded-xl bg-white border-[#E4E7F0] text-base sm:text-xs"
+                  className="h-11 px-3.5 rounded-[16px] bg-white border-[#DBC2B1] text-base sm:text-xs"
                 />
                 <select
                   value={newRole}
                   onChange={(e) => setNewRole(e.target.value as "member" | "pj")}
-                  className="h-11 px-3 rounded-xl bg-white border border-[#E4E7F0] text-sm sm:text-xs font-semibold text-[#111318]"
+                  className="h-11 px-3.5 rounded-[16px] bg-white border border-[#DBC2B1] font-label text-sm sm:text-xs font-semibold text-[#231A14]"
                 >
                   <option value="member">Anggota Kelas (Read-Only)</option>
                   <option value="pj">PJ Matkul (Publisher)</option>
@@ -272,12 +272,12 @@ export function AdminManageSheet({ isOpen, onClose }: AdminManageSheetProps) {
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 required
-                className="h-11 rounded-xl bg-white border-[#E4E7F0] text-base sm:text-xs"
+                className="h-11 px-3.5 rounded-[16px] bg-white border-[#DBC2B1] text-base sm:text-xs"
               />
               <Button
                 type="submit"
                 disabled={submitting}
-                className="w-full min-h-[44px] rounded-full bg-[#111318] text-white text-xs font-bold flex items-center justify-center gap-1.5"
+                className="w-full min-h-[44px] rounded-full bg-[#231A14] hover:bg-[#8F4A00] text-white font-label text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 {submitting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Plus className="w-3.5 h-3.5" />}
                 <span>Buat Akun</span>
@@ -285,15 +285,15 @@ export function AdminManageSheet({ isOpen, onClose }: AdminManageSheetProps) {
             </form>
 
             {loadingAccounts ? (
-              <p className="text-xs text-[#6E7485] text-center py-4">Memuat daftar akun...</p>
+              <p className="font-body text-xs text-[#554337] text-center py-4">Memuat daftar akun...</p>
             ) : (
               <div className="space-y-2">
                 {accounts.map((acc) => (
-                  <div key={acc.id} className="p-3 rounded-2xl border border-[#E4E7F0] bg-white space-y-2">
+                  <div key={acc.id} className="p-3.5 rounded-[18px] border border-[#DBC2B1] bg-white space-y-2">
                     <div className="flex items-center justify-between gap-2">
                       <div className="min-w-0">
-                        <p className="text-xs font-bold text-[#111318] truncate">{acc.name}</p>
-                        <p className="text-[11px] text-[#6E7485] uppercase font-semibold">
+                        <p className="font-title text-xs font-semibold text-[#231A14] truncate">{acc.name}</p>
+                        <p className="font-label text-[11px] text-[#8F4A00] uppercase font-semibold">
                           {acc.role === "ketua_kelas"
                             ? "Ketua Kelas"
                             : acc.role === "pj"
@@ -307,9 +307,9 @@ export function AdminManageSheet({ isOpen, onClose }: AdminManageSheetProps) {
                           setResetTargetId(resetTargetId === acc.id ? null : acc.id)
                           setResetPasswordVal("")
                         }}
-                        className="min-h-[44px] px-3 rounded-full bg-[#EEF1F6] hover:bg-[#E4E7F0] text-[#111318] text-[11px] font-bold inline-flex items-center gap-1 shrink-0 cursor-pointer"
+                        className="min-h-[44px] px-3.5 rounded-full bg-[#FFF1E9] hover:bg-[#FFEDE3] text-[#231A14] font-label text-xs font-semibold inline-flex items-center gap-1 shrink-0 cursor-pointer"
                       >
-                        <KeyRound className="w-3.5 h-3.5" />
+                        <KeyRound className="w-3.5 h-3.5 text-[#8F4A00]" />
                         <span>Reset Sandi</span>
                       </button>
                     </div>
@@ -321,13 +321,13 @@ export function AdminManageSheet({ isOpen, onClose }: AdminManageSheetProps) {
                           placeholder="Kata sandi baru (min 6 karakter)"
                           value={resetPasswordVal}
                           onChange={(e) => setResetPasswordVal(e.target.value)}
-                          className="h-11 rounded-xl bg-[#F6F7FB] border-[#E4E7F0] text-base sm:text-xs"
+                          className="h-11 px-3.5 rounded-[16px] bg-[#FFF8F5] border-[#DBC2B1] text-base sm:text-xs"
                         />
                         <Button
                           type="button"
                           disabled={submitting || resetPasswordVal.length < 6}
                           onClick={() => handleResetPassword(acc.id)}
-                          className="min-h-[44px] px-4 rounded-full bg-[#111318] text-white text-xs font-bold shrink-0"
+                          className="min-h-[44px] px-4 rounded-full bg-[#231A14] hover:bg-[#8F4A00] text-white font-label text-xs font-semibold shrink-0 cursor-pointer"
                         >
                           Simpan
                         </Button>

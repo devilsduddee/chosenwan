@@ -5,8 +5,15 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-heading: var(--font-sans);
-    --font-sans: var(--font-sans);
+    --font-display: var(--font-instrument), "Instrument Sans", sans-serif;
+    --font-headline: var(--font-instrument), "Instrument Sans", sans-serif;
+    --font-title: var(--font-instrument), "Instrument Sans", sans-serif;
+    --font-label: var(--font-instrument), "Instrument Sans", sans-serif;
+    --font-heading: var(--font-instrument), "Instrument Sans", sans-serif;
+    --font-sans: var(--font-alata), "Alata", var(--font-instrument), sans-serif;
+    --font-body: var(--font-alata), "Alata", sans-serif;
+    --font-mono: var(--font-source-code), "Source Code Pro", monospace;
+
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -39,82 +46,95 @@
     --color-foreground: var(--foreground);
     --color-background: var(--background);
 
-    /* Playful Bento Tokens */
-    --color-bento-canvas: #F6F7FB;
-    --color-bento-card: #FFFFFF;
-    --color-bento-secondary: #EEF1F6;
-    --color-bento-dark: #111318;
-    --color-bento-muted: #6E7485;
-    --color-pastel-blue: #A8C0FF;
-    --color-pastel-amber: #F6C866;
-    --color-pastel-purple: #EA9DFB;
-    --color-status-safe: #4CD98B;
-    --color-status-alert: #F05252;
-    --color-border-mist: #E4E7F0;
+    /* Stitch Warm Editorial Bento Tokens */
+    --color-peach-tint: #FFEDE3;
+    --color-periwinkle-tint: #DEE1FF;
+    --color-lilac-tint: #F1DAFF;
+    --color-caramel-hover: #723A00;
+    --color-ink-dark: #231A14;
 
-    --radius-sm: 0.375rem; /* 6px */
-    --radius-md: 0.625rem; /* 10px */
-    --radius-lg: 0.875rem; /* 14px */
-    --radius-xl: 1.125rem; /* 18px */
-    --radius-2xl: 1.25rem; /* 20px */
-    --radius-3xl: 1.5rem;  /* 24px */
-    --radius-4xl: 1.75rem; /* 28px */
+    --color-success: #166534;
+    --color-on-success: #FFFFFF;
+    --color-success-container: #DCFCE7;
+    --color-on-success-container: #14532D;
+    --color-warning: #924C00;
+    --color-on-warning: #FFFFFF;
+    --color-warning-container: #FEF3C7;
+    --color-on-warning-container: #78350F;
+
+    --color-light-background: #FFF8F5;
+    --color-light-on-background: #231A14;
+    --color-light-surface: #FFF8F5;
+    --color-light-on-surface: #231A14;
+    --color-light-surface-dim: #E8D7CC;
+    --color-light-surface-bright: #FFFFFF;
+    --color-light-surface-container-lowest: #FFFFFF;
+    --color-light-surface-container-low: #FFF1E9;
+    --color-light-surface-container: #FDEAE0;
+    --color-light-surface-container-high: #F7E5DA;
+    --color-light-surface-container-highest: #F1DFD5;
+    --color-light-surface-variant: #F8DDCC;
+    --color-light-on-surface-variant: #554337;
+
+    --color-light-primary: #8F4A00;
+    --color-light-on-primary: #FFFFFF;
+    --color-light-primary-container: #FFDCC4;
+    --color-light-on-primary-container: #2F1400;
+    --color-light-secondary: #3B54C5;
+    --color-light-on-secondary: #FFFFFF;
+    --color-light-secondary-container: #DEE1FF;
+    --color-light-on-secondary-container: #001258;
+    --color-light-tertiary: #7C3BB3;
+    --color-light-on-tertiary: #FFFFFF;
+    --color-light-tertiary-container: #F1DAFF;
+    --color-light-on-tertiary-container: #2D004F;
+    --color-light-error: #BA1A1A;
+    --color-light-on-error: #FFFFFF;
+    --color-light-error-container: #FFDAD6;
+    --color-light-on-error-container: #93000A;
+    --color-light-outline: #6E5A4D;
+    --color-light-outline-variant: #DBC2B1;
+
+    --radius-sm: 0.5rem;   /* 8px */
+    --radius-md: 0.75rem;  /* 12px */
+    --radius-lg: 1rem;     /* 16px */
+    --radius-xl: 1.5rem;   /* 24px */
+    --radius-2xl: 1.5rem;  /* 24px */
+    --radius-3xl: 2rem;    /* 32px */
+    --radius-4xl: 2rem;    /* 32px */
 }
 
 :root {
-    --background: #F6F7FB;
-    --foreground: #111318;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    --background: #FFF8F5;
+    --foreground: #231A14;
     --card: #FFFFFF;
-    --card-foreground: #111318;
+    --card-foreground: #231A14;
     --popover: #FFFFFF;
-    --popover-foreground: #111318;
-    --primary: #111318;
+    --popover-foreground: #231A14;
+    --primary: #8F4A00;
     --primary-foreground: #FFFFFF;
-    --secondary: #EEF1F6;
-    --secondary-foreground: #111318;
-    --muted: #EEF1F6;
-    --muted-foreground: #6E7485;
-    --accent: #EEF1F6;
-    --accent-foreground: #111318;
-    --destructive: #F05252;
-    --border: #E4E7F0;
-    --input: #E4E7F0;
-    --ring: #111318;
-    --radius: 1.25rem;
-}
-
-.dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+    --secondary: #FFF1E9;
+    --secondary-foreground: #231A14;
+    --muted: #FFF1E9;
+    --muted-foreground: #554337;
+    --accent: #FFEDE3;
+    --accent-foreground: #2F1400;
+    --destructive: #BA1A1A;
+    --border: #DBC2B1;
+    --input: #DBC2B1;
+    --ring: #8F4A00;
+    --radius: 1rem;
+    --sidebar: #FFFFFF;
+    --sidebar-foreground: #231A14;
+    --sidebar-primary: #8F4A00;
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: #FFEDE3;
+    --sidebar-accent-foreground: #2F1400;
+    --sidebar-border: #DBC2B1;
+    --sidebar-ring: #8F4A00;
 }
 
 @layer base {
@@ -122,7 +142,7 @@
     @apply border-border outline-ring/50;
   }
   html {
-    @apply font-sans;
+    @apply font-body;
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
     -webkit-text-size-adjust: 100%;
@@ -134,16 +154,30 @@
     -moz-osx-font-smoothing: grayscale;
     overscroll-behavior: none;
   }
-  /* Mobile-native: eliminate 300ms click delay & protect control labels from selection */
+  button, [role="button"], a[href], select, summary {
+    cursor: pointer;
+  }
+  button:disabled, [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
   button, a, [role="button"], input, select, textarea, label {
     touch-action: manipulation;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
   button, [role="button"] {
     user-select: none;
     -webkit-user-select: none;
     -webkit-touch-callout: none;
   }
-  /* Mobile-native: prevent unwanted iOS auto-zoom on text inputs without breaking compact selects */
   @media (pointer: coarse) {
     input:not([type="checkbox"]):not([type="radio"]),
     textarea {
@@ -159,17 +193,5 @@
   }
   .no-scrollbar::-webkit-scrollbar {
     display: none;
-  }
-  .badge-pastel-blue {
-    background-color: var(--color-pastel-blue);
-    color: var(--color-bento-dark);
-  }
-  .badge-pastel-amber {
-    background-color: var(--color-pastel-amber);
-    color: var(--color-bento-dark);
-  }
-  .badge-pastel-purple {
-    background-color: var(--color-pastel-purple);
-    color: var(--color-bento-dark);
   }
 }

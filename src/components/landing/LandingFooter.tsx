@@ -1,57 +1,75 @@
+"use client"
+
 import React from "react"
 import Link from "next/link"
 import { BrandLogo } from "@/components/layout/BrandLogo"
-import { ArrowRight } from "lucide-react"
 
 export function LandingFooter() {
   return (
-    <footer className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 pb-12 space-y-10">
-      {/* Final CTA Bento Banner */}
-      <div className="bg-[#111318] text-white rounded-[24px] p-6 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-        <div className="space-y-1.5 max-w-lg">
-          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">
-            Butuh cek tugas atau jadwal kuliah hari ini?
-          </h2>
-          <p className="text-xs sm:text-sm text-white/75 leading-relaxed">
-            Cek jadwal kuliah publik seketika, atau masuk dengan akun kelas untuk melihat daftar tugas
-            dan tautan pengumpulan Google Drive secara privat.
-          </p>
-        </div>
+    <footer className="mt-4">
+      {/* Dark Banner CTA */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-10 sm:pb-14 pt-2">
+        <div className="rounded-[28px] sm:rounded-[32px] bg-[#231A14] text-white p-6 sm:p-8 lg:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="flex flex-col gap-2 max-w-xl">
+            <span className="font-label text-xs font-semibold text-[#FFB781]">
+              Khusus Anggota &amp; Pengurus 3IA01
+            </span>
+            <h2 className="font-headline text-xl sm:text-2xl font-bold text-white leading-snug">
+              Cek deadline tugas dan pengumuman dosen terbaru.
+            </h2>
+            <p className="font-body text-sm text-[#DBC2B1] leading-relaxed">
+              Masuk ke dashboard kelas 3IA01 untuk memantau daftar tugas aktif, tautan
+              pengumpulan, dan kabar resmi dari dosen maupun kampus.
+            </p>
+          </div>
 
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
-          <Link
-            href="/portal?tab=schedule"
-            className="min-h-[48px] px-6 rounded-full bg-[#F6C866] text-[#111318] text-sm font-extrabold inline-flex items-center justify-center gap-2 hover:bg-[#F6C866]/90 active:scale-[0.98] transition-transform duration-150 shrink-0 whitespace-nowrap"
-          >
-            <span>Buka Jadwal Publik</span>
-            <ArrowRight className="w-4 h-4" strokeWidth={2.2} />
-          </Link>
-          <Link
-            href="/login"
-            className="min-h-[48px] px-6 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 text-white text-sm font-bold inline-flex items-center justify-center gap-2 active:scale-[0.98] transition-transform duration-150 shrink-0 whitespace-nowrap"
-          >
-            <span>Masuk Akun Kelas</span>
-          </Link>
-        </div>
-      </div>
-
-      {/* Minimal Bottom Bar */}
-      <div className="pt-6 border-t border-[#E4E7F0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-2.5">
-          <BrandLogo className="w-7 h-7" />
-          <div className="text-xs">
-            <span className="font-extrabold text-[#111318]">Chosenwan</span>
-            <span className="text-[#6E7485]"> · Portal Informasi Kelas 3IA01</span>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto shrink-0">
+            <Link
+              href="/portal"
+              className="min-h-[46px] inline-flex items-center justify-center px-6 py-3 rounded-full bg-[#FFEDE3] text-[#231A14] hover:bg-[#8F4A00] hover:text-white transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] font-label text-sm font-semibold active:scale-[0.97]"
+            >
+              Buka Dashboard 3IA01
+            </Link>
+            <Link
+              href="/login"
+              className="min-h-[46px] inline-flex items-center justify-center px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white transition-[transform,background-color] duration-150 ease-[var(--ease-out)] font-label text-sm font-semibold active:scale-[0.97]"
+            >
+              Masuk Akun
+            </Link>
           </div>
         </div>
+      </section>
 
-        <div className="flex items-center gap-5 text-xs font-semibold text-[#6E7485]">
-          <Link href="/portal?tab=schedule" className="hover:text-[#111318] transition-colors">
-            Jadwal Publik
-          </Link>
-          <Link href="/login" className="hover:text-[#111318] transition-colors">
-            Masuk Akun Kelas
-          </Link>
+      {/* Clean Footer */}
+      <div className="border-t border-[#DBC2B1] bg-white pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] pt-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2.5">
+            <BrandLogo className="w-8 h-8" />
+            <p className="font-body text-xs sm:text-sm text-[#554337]">
+              Chosenwan • Portal Informasi Mahasiswa &amp; Kelas 3IA01
+            </p>
+          </div>
+
+          <div className="flex items-center gap-3 sm:gap-5">
+            <a
+              href="#jadwal-3ia01"
+              className="min-h-[44px] px-2 inline-flex items-center font-label text-xs font-semibold text-[#554337] hover:text-[#8F4A00] transition-colors"
+            >
+              Jadwal
+            </a>
+            <a
+              href="#info-mahasiswa"
+              className="min-h-[44px] px-2 inline-flex items-center font-label text-xs font-semibold text-[#554337] hover:text-[#8F4A00] transition-colors"
+            >
+              Info &amp; Acara
+            </a>
+            <Link
+              href="/portal"
+              className="min-h-[44px] px-2 inline-flex items-center font-label text-xs font-semibold text-[#8F4A00] hover:underline"
+            >
+              Portal 3IA01
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

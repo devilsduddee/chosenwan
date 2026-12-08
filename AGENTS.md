@@ -33,7 +33,7 @@ Dokumen ini adalah aturan wajib bagi coding agent (Antigravity atau coding agent
 - Komponen UI wajib menggunakan **shadcn/ui** berbasis Radix UI dan Tailwind CSS:
   - `Card`, `Button`, `Badge`, `Tabs`, `Dialog`, `Sheet` (drawer mobile), `Select`, `Input`, `Textarea`, `Toast` (`sonner`).
 - Seluruh ikon wajib menggunakan paket **`lucide-react`** dengan stroke outline seragam (1.75px).
-- **Animasi Landing Page:** Menggunakan **`motion`** (`motion/react`) dan komponen selektif Magic UI (`BlurFade`, `BorderBeam`, `AnimatedBeam`, `NumberTicker`) di `src/components/magicui/` dengan palet Playful Bento Chosenwan, khusus untuk gerakan/transisi **tanpa mengubah desain, tata letak, maupun warna dasar landing page**.
+- **Animasi Landing Page:** Menggunakan **`motion`** (`motion/react`) dan komponen `BlurFade` di `src/components/magicui/` dengan palet Warm Editorial Bento Chosenwan, menghormati `prefers-reduced-motion`.
 - Jangan memasang dependency library baru tanpa persetujuan eksplisit pengguna.
 
 ---
@@ -43,7 +43,7 @@ Dokumen ini adalah aturan wajib bagi coding agent (Antigravity atau coding agent
 ### 2.1 Spesifikasi Stack
 - **Framework:** Next.js 16 (App Router, TypeScript, React 19)
 - **Styling:** Tailwind CSS v4 + shadcn/ui
-- **Animasi Landing Page:** `motion` (`motion/react`) + komponen selektif Magic UI (`BlurFade`, `BorderBeam`, `AnimatedBeam`, `NumberTicker`)
+- **Animasi Landing Page:** `motion` (`motion/react`) + `BlurFade` (`src/components/magicui/blur-fade.tsx`)
 - **Icons:** Lucide React
 - **Backend & Database:** Turso (libSQL / Edge SQLite) + Drizzle ORM
 - **Autentikasi & Sesi:** PASETO `v3.local` encrypted HTTP-only cookie (`src/lib/auth.ts` + `src/lib/session-token.ts`) & `bcryptjs`
@@ -64,10 +64,11 @@ src/
 │       └── page.tsx            # Halaman portal mahasiswa & dashboard publisher
 ├── components/
 │   ├── ui/                     # Komponen shadcn/ui & ImageLightbox
-│   ├── magicui/                # Komponen animasi selektif landing page (BlurFade, BorderBeam, AnimatedBeam, NumberTicker)
+│   ├── magicui/                # Komponen animasi landing page (BlurFade)
 │   ├── auth/                   # LoginForm
 │   ├── landing/                # LandingNavbar, LandingHero, LandingFeatures, LandingWorkflow, LandingFooter
-│   ├── layout/                 # TopHeader, BottomNavigationBar, PortalHydrator, PortalStatusBanner, PwaInstallModal
+│   ├── layout/                 # DesktopSidebar, TopHeader, BottomNavigationBar, PortalHydrator, PortalStatusBanner, PwaInstallModal
+│   ├── portal/                 # PortalOverview, OverviewFeedColumns (Ringkasan Dashboard)
 │   ├── tasks/                  # BentoSummaryGrid, UrgentTaskCard, TaskList, TaskCard, TaskDetailSheet
 │   ├── info/                   # CategoryFilterPills, AnnouncementCard, AnnouncementList, AnnouncementDetailSheet
 │   ├── schedule/               # DaySelectorStrip, ScheduleSlotCard, ScheduleTimeline, ScheduleEditorDialog
@@ -93,15 +94,16 @@ src/
 ```
 
 ### 2.3 Aturan Komponen & Styling
-- **Tampilan Mobile-First:** Kontainer portal menggunakan pendekatan mobile-first (`max-w-5xl mx-auto` dengan grid responsif 1 kolom mobile → 2 kolom desktop) di atas background kanvas `#F6F7FB`.
-- **Token Warna Playful Bento (Wajib Ikuti `05-design.md`):**
-  - Kanvas Utama: `#F6F7FB` | Kartu Putih: `#FFFFFF` | Kontainer Sekunder: `#EEF1F6`
-  - Jangkar Gelap (Urgent / CTA Primer): `#111318` (Teks putih `#FFFFFF`)
-  - Pastel Akademik / Tugas: `#A8C0FF` (Teks wajib `#111318`)
-  - Pastel Berita Kampus: `#F6C866` (Teks wajib `#111318`)
-  - Pastel Info Lomba: `#EA9DFB` (Teks wajib `#111318`)
-  - Status Aman: `#4CD98B` | Status Mendesak/Error: `#F05252`
-- **Aturan Kontras:** Dilarang menggunakan teks putih di atas blok pastel (`#A8C0FF`, `#F6C866`, `#EA9DFB`). Teks di atas warna pastel wajib menggunakan `#111318` agar tajam dan terbaca.
+- **Tampilan Mobile-First:** Kontainer portal menggunakan pendekatan mobile-first dengan persistent left sidebar di desktop (`w-64`) dan top header + bottom navigation bar 5-tab di mobile di atas kanvas Warm Cream `#FFF8F5`.
+- **Token Warna Warm Editorial Bento (Wajib Ikuti `05-design.md`):**
+  - Kanvas Utama: `#FFF8F5` | Kartu Putih: `#FFFFFF` | Surface Sekunder: `#FFF1E9` | Border Halus: `#DBC2B1`
+  - Jangkar Espresso Gelap (CTA Aktif / Dark Banner): `#231A14` (Teks putih `#FFFFFF`)
+  - Aksen Karamel (Brand Primary): `#8F4A00` / Hover `#D77921`
+  - Pastel Peach (Berita Kampus / Urgent / Highlight Hari Ini): `#FFEDE3` (Teks wajib `#231A14`)
+  - Pastel Periwinkle (Tugas / Akademik): `#DEE1FF` (Teks wajib `#090F4B`)
+  - Pastel Lilac (Info Lomba): `#F1DAFF` (Teks wajib `#2D004F`)
+  - Status Aman: `#DCFCE7` (teks `#166534`) | Status Tenggat: `#FEF3C7` (teks `#924C00`) | Status Mendesak/Error: `#FFDAD6` (teks `#BA1A1A`)
+- **Aturan Kontras:** Dilarang menggunakan teks putih di atas blok pastel (`#FFEDE3`, `#DEE1FF`, `#F1DAFF`). Teks di atas warna pastel wajib menggunakan `#231A14`, `#090F4B`, atau `#2D004F` agar tajam dan terbaca.
 
 ### 2.4 Aturan Akses & Database (Turso + Server Actions Guard)
 - **Area Publik (Tanpa Login):**

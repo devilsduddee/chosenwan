@@ -189,49 +189,52 @@ export function ContentEditorDialog() {
     <Sheet open={isEditorOpen} onOpenChange={(open) => !open && handleClose()}>
       <SheetContent
         side="bottom"
-        className="w-full sm:max-w-lg mx-auto rounded-t-[24px] sm:rounded-[24px] sm:mb-4 p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] max-h-[92dvh] overflow-y-auto overscroll-contain bg-white border border-[#E4E7F0] shadow-2xl flex flex-col"
+        className="w-full sm:max-w-2xl mx-auto rounded-t-[32px] sm:rounded-[32px] sm:mb-4 p-6 sm:p-8 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] max-h-[92dvh] overflow-y-auto overscroll-contain bg-white border border-[#DBC2B1] shadow-lg flex flex-col"
       >
         <SheetHeader className="text-left space-y-2">
-          <SheetTitle className="text-lg font-extrabold text-[#111318]">
-            {editingContent ? "Edit Konten" : "Posting Informasi Kelas"}
+          <div className="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-[#FFEDE3] text-[#2F1400] font-label text-xs font-semibold">
+            <span>{contentType === "task" ? "Deadline Tugas 3IA01" : "Info & Acara 3IA01"}</span>
+          </div>
+          <SheetTitle className="font-headline text-xl sm:text-[24px] font-bold text-[#231A14]">
+            {editingContent ? "Edit Konten" : "Tambah / Edit Konten Kelas"}
           </SheetTitle>
-          <SheetDescription className="text-xs text-[#6E7485]">
-            Publisher: <strong className="text-[#111318]">{currentUser.full_name || currentUser.name}</strong>
+          <SheetDescription className="font-body text-xs sm:text-sm text-[#554337]">
+            Publisher: <strong className="text-[#231A14]">{currentUser.full_name || currentUser.name}</strong>
           </SheetDescription>
         </SheetHeader>
 
         {!editingContent && (
-          <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#EEF1F6] rounded-2xl border border-[#E4E7F0] mt-3">
+          <div className="grid grid-cols-2 gap-1.5 p-1.5 bg-[#FFF1E9] rounded-full mt-4">
             <button
               type="button"
               disabled={isSubmitting}
               onClick={() => setSelectedType("task")}
-              className={`min-h-[40px] rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-60 ${
+              className={`min-h-[42px] rounded-full font-label text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-60 ${
                 contentType === "task"
-                  ? "bg-[#111318] text-white shadow-xs"
-                  : "text-[#6E7485] hover:text-[#111318]"
+                  ? "bg-[#231A14] text-white"
+                  : "text-[#554337] hover:text-[#231A14]"
               }`}
             >
-              <CheckSquare className="w-3.5 h-3.5" />
+              <CheckSquare className="w-4 h-4" />
               <span>Tugas Kuliah</span>
             </button>
             <button
               type="button"
               disabled={isSubmitting}
               onClick={() => setSelectedType("announcement")}
-              className={`min-h-[40px] rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-60 ${
+              className={`min-h-[42px] rounded-full font-label text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-60 ${
                 contentType === "announcement"
-                  ? "bg-[#111318] text-white shadow-xs"
-                  : "text-[#6E7485] hover:text-[#111318]"
+                  ? "bg-[#231A14] text-white"
+                  : "text-[#554337] hover:text-[#231A14]"
               }`}
             >
-              <Megaphone className="w-3.5 h-3.5" />
+              <Megaphone className="w-4 h-4" />
               <span>Pengumuman / Info</span>
             </button>
           </div>
         )}
 
-        <div className="mt-4 flex-1">
+        <div className="mt-5 flex-1">
           {contentType === "task" ? (
             <TaskFormFields form={taskForm} courses={courses} />
           ) : (
@@ -239,18 +242,18 @@ export function ContentEditorDialog() {
           )}
         </div>
 
-        <div className="mt-6 pt-3 border-t border-[#E4E7F0] grid grid-cols-2 gap-2.5">
+        <div className="mt-6 pt-4 border-t border-[#DBC2B1] grid grid-cols-2 gap-3">
           <Button
             type="button"
             variant="secondary"
             disabled={isSubmitting}
             onClick={() => handleSubmitContent("DRAFT")}
-            className="min-h-[44px] rounded-full bg-[#EEF1F6] hover:bg-[#E4E7F0] text-[#111318] text-xs font-bold flex items-center justify-center gap-1.5 disabled:opacity-60"
+            className="min-h-[46px] rounded-full bg-[#FFF1E9] hover:bg-[#FFEDE3] border border-[#DBC2B1] text-[#231A14] font-label text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 disabled:opacity-60 cursor-pointer"
           >
             {submittingStatus === "DRAFT" ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              <Loader2 className="w-4 h-4 animate-spin" />
             ) : (
-              <Bookmark className="w-3.5 h-3.5" />
+              <Bookmark className="w-4 h-4" />
             )}
             <span>{submittingStatus === "DRAFT" ? "Menyimpan..." : "Simpan Draft"}</span>
           </Button>
@@ -259,12 +262,12 @@ export function ContentEditorDialog() {
             type="button"
             disabled={isSubmitting}
             onClick={() => handleSubmitContent("PUBLISHED")}
-            className="min-h-[44px] rounded-full bg-[#111318] hover:bg-[#111318]/90 text-white text-xs font-bold shadow-sm flex items-center justify-center gap-1.5 disabled:opacity-60"
+            className="min-h-[46px] rounded-full bg-[#231A14] hover:bg-[#8F4A00] text-white font-label text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 disabled:opacity-60 cursor-pointer"
           >
             {submittingStatus === "PUBLISHED" ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              <Loader2 className="w-4 h-4 animate-spin" />
             ) : (
-              <Send className="w-3.5 h-3.5" />
+              <Send className="w-4 h-4" />
             )}
             <span>{submittingStatus === "PUBLISHED" ? "Menerbitkan..." : "Terbitkan"}</span>
           </Button>

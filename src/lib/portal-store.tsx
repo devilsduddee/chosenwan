@@ -75,7 +75,7 @@ export function PortalStoreProvider({ children }: { children: React.ReactNode })
     if (data.currentUser.role !== "guest" && typeof window !== "undefined") {
       const tabParam = new URLSearchParams(window.location.search).get("tab")
       if (!tabParam) {
-        setActiveTab("tasks")
+        setActiveTab("overview")
       }
     }
   }, [])

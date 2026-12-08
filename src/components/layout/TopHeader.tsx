@@ -3,48 +3,36 @@
 import React from "react"
 import Link from "next/link"
 import { usePortalStore } from "@/lib/portal-store"
+import { useCurrentTime } from "@/lib/use-current-time"
+import { formatIndonesianDate } from "@/lib/date-utils"
 import { BrandLogo } from "@/components/layout/BrandLogo"
-import { Button } from "@/components/ui/button"
-import {
-  ShieldCheck,
-  LogIn,
-  LogOut,
-  Plus,
-  CheckSquare,
-  Megaphone,
-  Calendar,
-  SlidersHorizontal,
-} from "lucide-react"
-import { ActiveTab } from "@/types"
+import { LogIn, LogOut, Plus, SlidersHorizontal } from "lucide-react"
 
 export function TopHeader() {
   const {
     activeTab,
     setActiveTab,
     userRole,
+    currentUser,
     logoutPublisher,
     setIsEditorOpen,
     setEditingContent,
   } = usePortalStore()
-
-  const desktopNavItems: { id: ActiveTab; label: string; icon: React.ElementType }[] = [
-    { id: "tasks", label: "Tugas", icon: CheckSquare },
-    { id: "info", label: "Info", icon: Megaphone },
-    { id: "schedule", label: "Jadwal", icon: Calendar },
-  ]
+  const { now, mounted } = useCurrentTime()
 
   const isPublisher = userRole === "ketua_kelas" || userRole === "pj"
-  if (isPublisher) {
-    desktopNavItems.push({ id: "publisher", label: "Kelola", icon: SlidersHorizontal })
-  }
 
-  const handleCreateNew = () => {
-    setEditingContent(null)
-    setIsEditorOpen(true)
-  }
+  const todayFormatted =
+    mounted && now > 0
+      ? formatIndonesianDate(now, { showDayName: true, showYear: true })
+      : "Semester Ganjil 3IA01"
 
-  const handleLogout = async () => {
-    await logoutPublisher()
+  const tabHeadingMap = {
+    overview: userRole === "guest" ? "Portal Publik 3IA01" : `Dashboard ${currentUser.name}`,
+    tasks: "Deadline Tugas Kelas 3IA01",
+    info: "Info Terbaru Dosen & Kampus",
+    schedule: "Jadwal Mingguan Kelas 3IA01",
+    publisher: "Kelola Konten & Pengurus 3IA01",
   }
 
   const roleLabel =
@@ -53,98 +41,96 @@ export function TopHeader() {
       : userRole === "pj"
       ? "PJ Matkul"
       : userRole === "member"
-      ? "Anggota"
-      : "Tamu"
+      ? "Anggota Kelas"
+      : "Tamu Publik"
+
+  const initials = (currentUser.name || "3A")
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase() || "")
+    .join("") || "3A"
+
+  const handleCreateNew = () => {
+    setEditingContent(null)
+    setIsEditorOpen(true)
+  }
 
   return (
-    <header className="sticky top-0 z-40 bg-[#F6F7FB]/95 backdrop-blur-md border-b border-[#E4E7F0]/70 pt-[env(safe-area-inset-top,0px)]">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
-        {/* Left: Brand Identity linking back to Landing Page */}
-        <Link
-          href="/"
-          title="Kembali ke Beranda Chosenwan"
-          className="flex items-center gap-2.5 min-w-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111318] rounded-xl"
-        >
-          <BrandLogo className="w-9 h-9 group-hover:scale-[0.97] transition-transform" />
+    <header className="sticky top-0 z-30 bg-[#FFF8F5] border-b border-[#DBC2B1] pt-[env(safe-area-inset-top,0px)]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 lg:py-5 flex items-center justify-between gap-3">
+        {/* Left: Mobile/Tablet Identity vs Desktop Page Title */}
+        <div className="flex items-center gap-3 min-w-0">
+          {userRole === "guest" ? (
+            <Link href="/" className="lg:hidden shrink-0 rounded-[14px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F4A00]">
+              <BrandLogo className="w-10 h-10" />
+            </Link>
+          ) : (
+            <div className="lg:hidden w-10 h-10 rounded-full bg-[#8F4A00] text-white font-headline text-xs font-bold flex items-center justify-center shrink-0">
+              {initials}
+            </div>
+          )}
+
           <div className="min-w-0">
-            <h1 className="text-sm sm:text-base font-extrabold text-[#111318] tracking-tight leading-tight truncate">
-              Chosenwan
+            <h1 className="font-headline text-base sm:text-lg lg:text-[24px] lg:leading-[32px] font-bold text-[#231A14] tracking-tight truncate">
+              <span className="lg:hidden">
+                {userRole === "guest" ? "Chosenwan 3IA01" : `Halo, ${currentUser.name}`}
+              </span>
+              <span className="hidden lg:inline">{tabHeadingMap[activeTab]}</span>
             </h1>
-            <p className="text-[10px] sm:text-[11px] text-[#6E7485] font-medium leading-none mt-0.5 truncate">
-              Portal Informasi Kelas
+            <p className="font-body text-xs sm:text-sm text-[#554337] truncate" suppressHydrationWarning>
+              <span className="lg:hidden">Kelas 3IA01 • {roleLabel}</span>
+              <span className="hidden lg:inline">{todayFormatted} • Kelas 3IA01</span>
             </p>
           </div>
-        </Link>
+        </div>
 
-        {/* Center: Desktop / Tablet Inline Navigation */}
-        <nav
-          aria-label="Navigasi Desktop"
-          className="hidden md:flex items-center gap-1 bg-white p-1 rounded-full border border-[#E4E7F0] shadow-2xs"
-        >
-          {desktopNavItems.map((item) => {
-            const Icon = item.icon
-            const isActive = activeTab === item.id
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setActiveTab(item.id)}
-                className={`min-h-[38px] px-3.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111318] ${
-                  isActive
-                    ? "bg-[#111318] text-white shadow-2xs"
-                    : "text-[#6E7485] hover:text-[#111318] hover:bg-[#EEF1F6]"
-                }`}
-              >
-                <Icon className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
-                <span>{item.label}</span>
-              </button>
-            )
-          })}
-        </nav>
-
-        {/* Right: Auth / Actions (>= 44px touch targets on mobile) */}
-        <div className="flex items-center gap-1.5 shrink-0">
+        {/* Right: Publisher CTA / Auth Controls (>= 44px touch targets) */}
+        <div className="flex items-center gap-2 shrink-0">
           {userRole === "guest" ? (
             <Link
               href="/login"
-              aria-label="Masuk Akun Kelas"
-              title="Masuk Akun Kelas"
-              className="flex items-center justify-center w-11 h-11 rounded-full bg-white hover:bg-[#EEF1F6] border border-[#E4E7F0]/80 text-[#6E7485] hover:text-[#111318] transition-transform active:scale-95 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111318]"
+              className="min-h-[44px] px-4 sm:px-5 rounded-full bg-[#231A14] hover:bg-[#8F4A00] text-white font-label text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-[transform,background-color] duration-150 ease-[var(--ease-out)] active:scale-[0.97]"
             >
-              <LogIn className="w-4 h-4" strokeWidth={1.75} />
+              <LogIn className="w-4 h-4" strokeWidth={2} />
+              <span>Masuk Akun</span>
             </Link>
           ) : (
             <>
               {isPublisher && (
-                <Button
-                  size="sm"
-                  onClick={handleCreateNew}
-                  className="h-11 md:h-9 rounded-full bg-[#111318] hover:bg-[#111318]/90 text-white text-xs font-semibold px-3 shadow-2xs shrink-0 cursor-pointer"
-                  title="Buat Konten Baru"
-                >
-                  <Plus className="w-3.5 h-3.5 sm:mr-1" strokeWidth={2} />
-                  <span className="hidden sm:inline">Posting</span>
-                </Button>
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab(activeTab === "publisher" ? "overview" : "publisher")}
+                    aria-label="Buka Panel Kelola Publisher"
+                    className={`lg:hidden w-11 h-11 rounded-full border flex items-center justify-center transition-[transform,background-color] duration-150 active:scale-[0.97] cursor-pointer ${
+                      activeTab === "publisher"
+                        ? "bg-[#FFEDE3] border-[#8F4A00] text-[#8F4A00]"
+                        : "bg-white border-[#DBC2B1] text-[#554337]"
+                    }`}
+                  >
+                    <SlidersHorizontal className="w-4 h-4" strokeWidth={2} />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleCreateNew}
+                    aria-label="Tambah Info atau Tugas"
+                    className="min-h-[44px] w-11 lg:w-auto lg:px-5 rounded-full bg-[#231A14] hover:bg-[#8F4A00] text-white font-label text-sm font-semibold inline-flex items-center justify-center gap-2 transition-[transform,background-color] duration-150 ease-[var(--ease-out)] cursor-pointer active:scale-[0.97]"
+                  >
+                    <Plus className="w-4 h-4" strokeWidth={2.2} />
+                    <span className="hidden lg:inline">Tambah Info / Tugas</span>
+                  </button>
+                </>
               )}
 
               <button
                 type="button"
-                onClick={() => setActiveTab(isPublisher ? "publisher" : "tasks")}
-                className="flex items-center gap-1.5 h-11 md:h-9 px-3 rounded-full bg-[#EEF1F6] hover:bg-[#E4E7F0] border border-[#E4E7F0] text-[11px] font-bold text-[#111318] transition-colors shrink-0 cursor-pointer"
-                title={isPublisher ? "Buka Dashboard Kelola" : "Sesi Anggota Aktif"}
+                onClick={() => void logoutPublisher()}
+                aria-label="Keluar sesi"
+                title="Keluar sesi"
+                className="lg:hidden w-11 h-11 rounded-full bg-white border border-[#DBC2B1] text-[#554337] hover:text-[#BA1A1A] flex items-center justify-center transition-[transform,color] duration-150 active:scale-[0.97] cursor-pointer"
               >
-                <ShieldCheck className="w-3.5 h-3.5 text-[#4CD98B] shrink-0" strokeWidth={2} />
-                <span className="truncate max-w-[90px]">{roleLabel}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={handleLogout}
-                aria-label="Keluar dari sesi"
-                title="Keluar dari sesi"
-                className="flex items-center justify-center w-11 h-11 md:w-9 md:h-9 rounded-full bg-white hover:bg-[#F05252]/10 border border-[#E4E7F0] text-[#6E7485] hover:text-[#F05252] transition-colors shrink-0 cursor-pointer"
-              >
-                <LogOut className="w-4 h-4" strokeWidth={2} />
+                <LogOut className="w-4 h-4" strokeWidth={1.75} />
               </button>
             </>
           )}

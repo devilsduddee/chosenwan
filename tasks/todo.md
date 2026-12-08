@@ -247,3 +247,126 @@
 - [x] `LandingWorkflow` menggunakan `BlurFade` pada 3 kartu persona serta `AnimatedBeam` halus di balik gap grid desktop antar 3 peran tanpa mengubah tampilan kartu.
 **Verification:**
 - [x] `npm run lint` (0 warnings), `npx tsc --noEmit`, dan `npm run build` sukses.
+
+---
+
+## Phase 6: Stitch UI Redesign (UI-Only, Zero Backend Changes)
+
+### Task 16: Design Tokens, Typography & Global Styling (`globals.css`, `layout.tsx`)
+**Description:** Memperbarui variabel warna Tailwind v4 (`#FFF8F5`, `#231A14`, `#8F4A00`, `#FFEDE3`, `#DEE1FF`, `#F1DAFF`, `#DBC2B1`), radius (`16/24/32px`), serta memuat Google Fonts `Instrument Sans`, `Alata`, dan `Source Code Pro` di `src/app/layout.tsx`.
+**Acceptance criteria:**
+- [x] Seluruh token warna & font dari `reference/stitch_choosenwan_student_portal` tersedia di `globals.css` dan `layout.tsx`.
+- [x] Tidak ada perubahan pada server actions, auth, atau skema database.
+**Verification:**
+- [x] Build succeeds: `npx tsc --noEmit`
+**Dependencies:** Konfirmasi pertanyaan terbuka pengguna
+**Files likely touched:** `src/app/globals.css`, `src/app/layout.tsx`
+
+### Task 17: Sync Design Specs (`docs/05-design.md`, `AGENTS.md`)
+**Description:** Memperbarui dokumentasi warna, font, dan hierarki navigasi di `docs/05-design.md` & `AGENTS.md` agar sejalan dengan desain Stitch yang dipilih.
+**Acceptance criteria:**
+- [x] `docs/05-design.md` mencatat palet baru, font baru, dan shell sidebar desktop + 5-tab mobile.
+**Verification:**
+- [x] Markdown konsisten dengan implementasi UI.
+**Dependencies:** Task 16
+**Files likely touched:** `docs/05-design.md`, `AGENTS.md`
+
+### Task 18: Landing Page Hero, Navbar, Dark CTA & Footer (`/`)
+**Description:** Merombak `LandingNavbar.tsx`, `LandingHero.tsx` (kontainer peach `rounded-[32px]` + CTA + kartu preview), `LandingFooter.tsx`, dan banner gelap `#231A14`.
+**Acceptance criteria:**
+- [x] Layout Hero 12-kolom desktop dan 1-kolom mobile selaras dengan `choosenwan_landing_page_*`.
+- [x] Aset gambar hero aman tanpa broken external URL.
+**Verification:**
+- [x] Typecheck & visual check mobile (`360px`) + desktop (`1280px`).
+**Dependencies:** Task 16
+**Files likely touched:** `src/components/landing/LandingNavbar.tsx`, `src/components/landing/LandingHero.tsx`, `src/components/landing/LandingFooter.tsx`
+
+### Task 19: Landing Page Live Public Schedule & Event Showcase (`/`)
+**Description:** Menampilkan strip hari & grid jadwal kuliah publik + grid Lomba/Seminar/Acara publik (`status = 'PUBLISHED'`) di `src/app/page.tsx` dengan data riil server tanpa membocorkan `tasks` maupun `DRAFT`.
+**Acceptance criteria:**
+- [x] Pengunjung `/` dapat berpindah hari jadwal dan memfilter info/acara publik langsung di landing page.
+- [x] Data `tasks` dan `DRAFT` tetap 100% tidak pernah dikirim ke client `/`.
+**Verification:**
+- [x] Build succeeds: `npm run build`
+**Dependencies:** Task 18
+**Files likely touched:** `src/app/page.tsx`, `src/components/landing/LandingFeatures.tsx`, `src/components/landing/LandingWorkflow.tsx`
+
+### Task 20: Redesign Halaman Login (`/login`)
+**Description:** Memperbarui tampilan `LoginForm.tsx` dan `src/app/login/page.tsx` memakai palet Warm Cream `#FFF8F5`, Peach `#FFEDE3`, `rounded-[24px]`/`rounded-[32px]`, dan tombol `#231A14` / `#8F4A00`.
+**Acceptance criteria:**
+- [x] Alur autentikasi PASETO (`loginAction`) tetap berfungsi identik; hanya styling UI yang diperbarui.
+**Verification:**
+- [x] Typecheck passes & form login responsif di mobile.
+**Dependencies:** Task 16
+**Files likely touched:** `src/app/login/page.tsx`, `src/components/auth/LoginForm.tsx`
+
+### Task 21: Portal Navigation Shell (Desktop Sidebar, Top Header & 5-Tab Mobile Nav)
+**Description:** Menambahkan `DesktopSidebar.tsx` (`w-64`), memperbarui `TopHeader.tsx`, `BottomNavigationBar.tsx` (5 tab: Beranda, Ringkasan, Tugas, Info, Jadwal), `portal/layout.tsx`, `portal/page.tsx`, serta menambahkan tab UI `"overview"` di `portal-store.tsx` / `types/`.
+**Acceptance criteria:**
+- [x] Desktop menampilkan sidebar persisten + header sambutan; mobile menampilkan header ringkas + 5-tab fixed bottom nav.
+- [x] Role guard tetap berlaku (`guest` tidak dapat masuk dashboard publisher, dan tab `Ringkasan` tetap menyembunyikan data tugas dari tamu).
+**Verification:**
+- [x] `npx tsc --noEmit` & navigasi antar tab lancar tanpa hydration error.
+**Dependencies:** Task 16
+**Files likely touched:** `src/components/layout/DesktopSidebar.tsx`, `src/components/layout/TopHeader.tsx`, `src/components/layout/BottomNavigationBar.tsx`, `src/app/portal/layout.tsx`, `src/app/portal/page.tsx`, `src/types/index.ts`, `src/lib/portal-store.tsx`
+
+### Task 22: Ringkasan Dashboard (`PortalOverview`)
+**Description:** Membuat tampilan awal `Ringkasan` (`ia01_dashboard`) berisi 3 KPI card pastel (`Lilac`, `Periwinkle`, `Peach`), row acara/lomba aktif, serta workspace 2 kolom (Deadline Tugas + Info Terbaru).
+**Acceptance criteria:**
+- [x] Angka KPI dan daftar dihitung dinamis dari state `PortalStore` (`tasks`, `announcements`).
+- [x] Untuk `guest`, blok tugas tetap menampilkan state terkunci / ajakan login (tidak membocorkan tugas).
+**Verification:**
+- [x] Visual check desktop (`1280px`) & mobile (`360px`).
+**Dependencies:** Task 21
+**Files likely touched:** `src/components/portal/PortalOverview.tsx`, `src/app/portal/page.tsx`
+
+### Task 23: Redesign Tab Deadline Tugas
+**Description:** Memperbarui `TaskList.tsx`, `TaskFilterBar.tsx`, `UrgentTaskCard.tsx`, `TaskCard.tsx`, dan `TaskDetailSheet.tsx` sesuai `deadline_tugas_ia01` (filter tab pill dengan counter, dark priority card 2 kolom, grid tugas 2 kolom + tombol edit/hapus untuk publisher).
+**Acceptance criteria:**
+- [x] Filter status (`Semua`, `Mendesak`, `Aktif`, `Lewat`), search, WhatsApp copy, dan guard link aman `isSafeHttpUrl` tetap bekerja.
+**Verification:**
+- [x] Visual & build check lulus.
+**Dependencies:** Task 21
+**Files likely touched:** `src/components/tasks/*.tsx`
+
+### Task 24: Redesign Tab Info Dosen & Kampus
+**Description:** Memperbarui `AnnouncementList.tsx`, `CategoryFilterPills.tsx`, `AnnouncementCard.tsx`, dan `AnnouncementDetailSheet.tsx` sesuai `info_dosen_kampus` dengan filter pill, badge kategori pastel, metadata strip, dan lightbox poster.
+**Acceptance criteria:**
+- [x] Filter kategori, pin/unpin publisher, detail poster zoom, dan sanitasi URL tetap berfungsi normal.
+**Verification:**
+- [x] Visual & build check lulus.
+**Dependencies:** Task 21
+**Files likely touched:** `src/components/info/*.tsx`
+
+### Task 25: Redesign Tab Jadwal Kuliah
+**Description:** Memperbarui `ScheduleTimeline.tsx`, `DaySelectorStrip.tsx`, dan `ScheduleSlotCard.tsx` sesuai `jadwal_kelas_ia01` (grid mingguan bento di desktop dengan kartu Hari Ini berlatar Peach `#FFEDE3`, serta day strip + slot harian di mobile).
+**Acceptance criteria:**
+- [x] Mendukung seluruh hari Senin–Sabtu (`1..6`) dan tombol edit/hapus jadwal bagi `pj` & `ketua_kelas`.
+**Verification:**
+- [x] Visual & build check lulus.
+**Dependencies:** Task 21
+**Files likely touched:** `src/components/schedule/*.tsx`
+
+### Task 26: Redesign Modals, Upload Acara & Dashboard Publisher
+**Description:** Memperbarui `PublisherDashboard.tsx`, `ContentEditorDialog.tsx`, `TaskFormFields.tsx`, `AnnouncementFormFields.tsx`, `ScheduleEditorDialog.tsx`, `DeleteConfirmDialog.tsx`, dan `AdminManageSheet.tsx` dengan gaya dialog `rounded-[32px]`, switcher mode, dropzone poster peach, dan mobile bottom sheet tanpa menghilangkan field backend (`DRAFT/PUBLISHED`, `submission_url`, `event_date`, `is_pinned`, kelola matkul/akun ketua).
+**Acceptance criteria:**
+- [ ] Seluruh mutasi Server Actions (`create/update/delete` task, event, schedule, admin matkul/akun) berjalan tanpa error validasi.
+**Verification:**
+- [x] `npm run build` & `npx tsc --noEmit` lulus.
+**Dependencies:** Tasks 22–25
+**Files likely touched:** `src/components/publisher/*.tsx`, `src/components/schedule/ScheduleEditorDialog.tsx`
+
+### Task 27: Final QA, File Line-Count Check (< 500 Baris) & Visual Browser Audit
+**Description:** Menjalankan pemeriksaan akhir codebase dan inspeksi browser viewport desktop + mobile.
+**Acceptance criteria:**
+- [x] `npm run lint` (`0` errors, `0` warnings), `npx tsc --noEmit`, dan `npm run build` lulus.
+- [x] Tidak ada file `.ts`/`.tsx`/`.css` >= 500 baris.
+- [ ] Tidak ada horizontal overflow di mobile `360px` maupun desktop `1280px`.
+**Verification:**
+- [ ] Lint + tsc + build + browser visual check pass (lint/tsc/build lulus; audit visual browser dihentikan oleh user takeover di `http://localhost:3001`).
+**Dependencies:** Task 26
+
+## Checkpoint: After Redesign Complete
+- [x] `npm run lint`, `npx tsc --noEmit`, `npm run build` lulus
+- [x] Backend (`src/db`, `src/lib/actions`, `src/lib/auth.ts`, `src/proxy.ts`) 0 perubahan
+- [ ] Semua screen diuji di desktop & mobile viewport

@@ -19,15 +19,14 @@ export function TaskFormFields({ form, courses }: TaskFormFieldsProps) {
   } = form
 
   return (
-    <div className="space-y-3.5">
-      {/* Course */}
-      <div className="space-y-1">
-        <label className="text-xs font-bold text-[#111318]">
-          Mata Kuliah <span className="text-[#F05252]">*</span>
+    <div className="space-y-4">
+      <div className="space-y-1.5">
+        <label className="font-label text-xs font-semibold text-[#231A14]">
+          Mata Kuliah <span className="text-[#BA1A1A]">*</span>
         </label>
         <select
           {...register("course_id")}
-          className="w-full h-11 px-3 rounded-xl bg-[#EEF1F6] border border-[#E4E7F0] text-sm sm:text-xs font-semibold text-[#111318] focus:outline-none focus:border-[#111318]"
+          className="w-full h-11 px-3.5 rounded-[16px] bg-[#FFF1E9] border border-[#DBC2B1] font-label text-sm sm:text-xs font-semibold text-[#231A14] focus:outline-none focus:border-[#8F4A00]"
         >
           <option value="">Pilih Mata Kuliah</option>
           {courses.map((c) => (
@@ -37,59 +36,55 @@ export function TaskFormFields({ form, courses }: TaskFormFieldsProps) {
           ))}
         </select>
         {errors.course_id && (
-          <p className="text-[11px] text-[#F05252]">{errors.course_id.message}</p>
+          <p className="text-xs text-[#BA1A1A]">{errors.course_id.message}</p>
         )}
       </div>
 
-      {/* Task Title */}
-      <div className="space-y-1">
-        <label className="text-xs font-bold text-[#111318]">
-          Judul Tugas <span className="text-[#F05252]">*</span>
+      <div className="space-y-1.5">
+        <label className="font-label text-xs font-semibold text-[#231A14]">
+          Judul Tugas <span className="text-[#BA1A1A]">*</span>
         </label>
         <Input
           placeholder="Contoh: Tugas 3: ERD Sistem Kasir"
           {...register("title")}
-          className="h-11 rounded-xl bg-[#EEF1F6] border-[#E4E7F0] text-base sm:text-xs"
+          className="h-11 px-3.5 rounded-[16px] bg-[#FFF1E9] border-[#DBC2B1] text-base sm:text-xs text-[#231A14] focus-visible:border-[#8F4A00] focus-visible:ring-0"
         />
         {errors.title && (
-          <p className="text-[11px] text-[#F05252]">{errors.title.message}</p>
+          <p className="text-xs text-[#BA1A1A]">{errors.title.message}</p>
         )}
       </div>
 
-      {/* Due Date */}
-      <div className="space-y-1">
-        <label className="text-xs font-bold text-[#111318]">
-          Batas Waktu (Deadline) <span className="text-[#F05252]">*</span>
+      <div className="space-y-1.5">
+        <label className="font-label text-xs font-semibold text-[#231A14]">
+          Batas Waktu (Deadline) <span className="text-[#BA1A1A]">*</span>
         </label>
         <Input
           type="datetime-local"
           {...register("due_date")}
-          className="h-11 rounded-xl bg-[#EEF1F6] border-[#E4E7F0] text-base sm:text-xs"
+          className="h-11 px-3.5 rounded-[16px] bg-[#FFF1E9] border-[#DBC2B1] text-base sm:text-xs text-[#231A14] focus-visible:border-[#8F4A00] focus-visible:ring-0"
         />
         {errors.due_date && (
-          <p className="text-[11px] text-[#F05252]">{errors.due_date.message}</p>
+          <p className="text-xs text-[#BA1A1A]">{errors.due_date.message}</p>
         )}
       </div>
 
-      {/* Instructions */}
-      <div className="space-y-1">
-        <label className="text-xs font-bold text-[#111318]">
-          Instruksi & Rincian <span className="text-[#F05252]">*</span>
+      <div className="space-y-1.5">
+        <label className="font-label text-xs font-semibold text-[#231A14]">
+          Instruksi &amp; Rincian <span className="text-[#BA1A1A]">*</span>
         </label>
         <Textarea
           rows={3}
           placeholder="Jelaskan detail instruksi pengerjaan tugas dari dosen..."
           {...register("instructions")}
-          className="rounded-xl bg-[#EEF1F6] border-[#E4E7F0] text-base sm:text-xs resize-none"
+          className="px-3.5 py-2.5 rounded-[16px] bg-[#FFF1E9] border-[#DBC2B1] text-base sm:text-xs text-[#231A14] resize-none focus-visible:border-[#8F4A00] focus-visible:ring-0"
         />
         {errors.instructions && (
-          <p className="text-[11px] text-[#F05252]">{errors.instructions.message}</p>
+          <p className="text-xs text-[#BA1A1A]">{errors.instructions.message}</p>
         )}
       </div>
 
-      {/* Submission Link */}
-      <div className="space-y-1">
-        <label className="text-xs font-bold text-[#111318]">
+      <div className="space-y-1.5">
+        <label className="font-label text-xs font-semibold text-[#231A14]">
           Link Pengumpulan (Opsional)
         </label>
         <Input
@@ -99,10 +94,10 @@ export function TaskFormFields({ form, courses }: TaskFormFieldsProps) {
           autoCorrect="off"
           placeholder="https://drive.google.com/... atau classroom.google.com"
           {...register("submission_url")}
-          className="h-11 rounded-xl bg-[#EEF1F6] border-[#E4E7F0] text-base sm:text-xs"
+          className="h-11 px-3.5 rounded-[16px] bg-[#FFF1E9] border-[#DBC2B1] text-base sm:text-xs text-[#231A14] focus-visible:border-[#8F4A00] focus-visible:ring-0"
         />
         {errors.submission_url && (
-          <p className="text-[11px] text-[#F05252]">{errors.submission_url.message}</p>
+          <p className="text-xs text-[#BA1A1A]">{errors.submission_url.message}</p>
         )}
       </div>
     </div>

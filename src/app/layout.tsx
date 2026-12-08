@@ -1,16 +1,28 @@
 import type { Metadata, Viewport } from "next"
 import "./globals.css"
-import { Plus_Jakarta_Sans } from "next/font/google"
+import { Instrument_Sans, Alata, Source_Code_Pro } from "next/font/google"
 import { cn } from "@/lib/utils"
 import { PortalStoreProvider } from "@/lib/portal-store"
 import { PwaProvider } from "@/lib/pwa-context"
 import { Toaster } from "@/components/ui/sonner"
 import { PwaInstallModal } from "@/components/layout/PwaInstallModal"
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-sans",
-  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-instrument",
+  weight: ["400", "500", "600", "700"],
+})
+
+const alata = Alata({
+  subsets: ["latin"],
+  variable: "--font-alata",
+  weight: ["400"],
+})
+
+const sourceCodePro = Source_Code_Pro({
+  subsets: ["latin"],
+  variable: "--font-source-code",
+  weight: ["400", "500", "600"],
 })
 
 export const metadata: Metadata = {
@@ -48,15 +60,23 @@ export const viewport: Viewport = {
   viewportFit: "cover",
   interactiveWidget: "resizes-content",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F6F7FB" },
-    { media: "(prefers-color-scheme: dark)", color: "#F6F7FB" },
+    { media: "(prefers-color-scheme: light)", color: "#FFF8F5" },
+    { media: "(prefers-color-scheme: dark)", color: "#FFF8F5" },
   ],
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className={cn("font-sans antialiased", plusJakartaSans.variable)}>
-      <body className="bg-[#F6F7FB] min-h-dvh text-[#111318]">
+    <html
+      lang="id"
+      className={cn(
+        "antialiased",
+        instrumentSans.variable,
+        alata.variable,
+        sourceCodePro.variable
+      )}
+    >
+      <body className="bg-[#FFF8F5] min-h-dvh text-[#231A14] font-body">
         <PwaProvider>
           <PortalStoreProvider>
             {children}

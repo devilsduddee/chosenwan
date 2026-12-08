@@ -5,7 +5,7 @@ import { Announcement } from "@/types"
 import { formatIndonesianDate } from "@/lib/date-utils"
 import { isSafePosterSrc } from "@/lib/image-utils"
 import { getAnnouncementCategoryMeta, isSafeHttpUrl } from "@/lib/announcement-utils"
-import { Calendar, ChevronRight, Image as ImageIcon, Link2, Pin } from "lucide-react"
+import { Calendar, ChevronRight, Image as ImageIcon, Link2, Megaphone, Pin, School, Trophy } from "lucide-react"
 
 interface AnnouncementCardProps {
   announcement: Announcement
@@ -29,51 +29,65 @@ export function AnnouncementCard({ announcement, onSelect }: AnnouncementCardPro
   const categoryMeta = getAnnouncementCategoryMeta(announcement.category_type)
   const hasSourceUrl = isSafeHttpUrl(announcement.source_url)
 
+  const isAcademic = announcement.category_type === "ACADEMIC"
+  const isCompetition = announcement.category_type === "COMPETITION"
+  const Icon = isAcademic ? School : isCompetition ? Trophy : Megaphone
+  const iconTone = isAcademic
+    ? "bg-[#DEE1FF] text-[#3B54C5]"
+    : isCompetition
+    ? "bg-[#F1DAFF] text-[#7C3BB3]"
+    : "bg-[#FFEDE3] text-[#8F4A00]"
+
   return (
     <button
       type="button"
       onClick={() => onSelect(announcement)}
-      className={`w-full h-full flex flex-col justify-between text-left bg-white rounded-[22px] p-4 sm:p-5 border shadow-2xs transition-[transform,border-color] duration-150 cursor-pointer active:scale-[0.98] group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111318] ${
+      className={`w-full h-full flex flex-col justify-between text-left bg-white rounded-[24px] p-5 sm:p-6 border transition-colors duration-150 cursor-pointer active:scale-[0.99] group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F4A00] ${
         announcement.is_pinned
-          ? "border-[#111318] ring-1 ring-[#111318]/10"
-          : "border-[#E4E7F0] hover:border-[#111318]/30"
+          ? "border-[#8F4A00] ring-1 ring-[#8F4A00]/20"
+          : "border-[#DBC2B1] hover:border-[#8F4A00]"
       }`}
     >
-      <div className="w-full space-y-3">
-        {/* Header Row: Category Badge, Pin Badge & Date */}
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 flex-wrap">
-            {announcement.is_pinned && (
-              <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#111318] text-white">
-                <Pin className="w-2.5 h-2.5 fill-white" /> Dipin
-              </span>
-            )}
-            <span
-              className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${categoryMeta.bgClass} ${categoryMeta.textColor}`}
-            >
-              {categoryMeta.label}
+      <div className="w-full space-y-3.5">
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <span className={`w-11 h-11 rounded-full ${iconTone} flex items-center justify-center shrink-0`}>
+              <Icon className="w-5 h-5" strokeWidth={2} />
             </span>
-            {announcement.course && (
-              <span className="text-[11px] font-semibold text-[#6E7485] bg-[#EEF1F6] px-2 py-0.5 rounded-full">
-                {announcement.course.code}
-              </span>
-            )}
-          </div>
-
-          <div className="flex items-center gap-1 text-[11px] text-[#6E7485] shrink-0">
-            <Calendar className="w-3 h-3" />
-            <span suppressHydrationWarning>{formattedDate}</span>
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 flex-wrap">
+                {announcement.is_pinned && (
+                  <span className="inline-flex items-center gap-1 font-label text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#231A14] text-white">
+                    <Pin className="w-2.5 h-2.5 fill-white" /> Dipin
+                  </span>
+                )}
+                <span
+                  className={`font-label text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${categoryMeta.bgClass} ${categoryMeta.textColor}`}
+                >
+                  {categoryMeta.label}
+                </span>
+              </div>
+              <div className="flex items-center gap-2 text-xs text-[#554337] mt-1">
+                <span className="inline-flex items-center gap-1 font-mono tabular-nums" suppressHydrationWarning>
+                  <Calendar className="w-3 h-3 text-[#8F4A00]" />
+                  {formattedDate}
+                </span>
+                {announcement.course && (
+                  <span className="font-mono text-[11px] font-medium bg-[#FFF1E9] text-[#8F4A00] px-2 py-0.5 rounded-full">
+                    {announcement.course.code}
+                  </span>
+                )}
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Title */}
-        <h3 className="text-sm sm:text-base font-bold text-[#111318] leading-snug line-clamp-2">
+        <h3 className="font-title text-base sm:text-lg font-semibold text-[#231A14] leading-snug line-clamp-2">
           {announcement.title}
         </h3>
 
-        {/* Poster Thumbnail Preview */}
         {posterSrc && (
-          <div className="w-full rounded-2xl overflow-hidden border border-[#E4E7F0] bg-[#F6F7FB]">
+          <div className="w-full rounded-[16px] overflow-hidden border border-[#DBC2B1] bg-[#FFF8F5]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={posterSrc}
@@ -84,31 +98,29 @@ export function AnnouncementCard({ announcement, onSelect }: AnnouncementCardPro
           </div>
         )}
 
-        {/* Snippet */}
-        <p className="text-xs text-[#6E7485] leading-relaxed line-clamp-3">
+        <p className="font-body text-xs sm:text-sm text-[#554337] leading-relaxed line-clamp-3">
           {announcement.content}
         </p>
       </div>
 
-      {/* Card Footer */}
-      <div className="w-full mt-3 pt-2.5 border-t border-[#E4E7F0]/60 flex items-center justify-between gap-2 text-xs">
-        <div className="flex items-center gap-1.5 text-[#6E7485] flex-wrap">
+      <div className="w-full mt-4 pt-3 border-t border-[#DBC2B1]/70 flex items-center justify-between gap-2 text-xs">
+        <div className="flex items-center gap-1.5 text-[#554337] flex-wrap">
           {posterSrc && (
-            <span className="inline-flex items-center gap-1 text-[10px] bg-[#EA9DFB]/40 text-[#111318] px-2 py-0.5 rounded-md font-semibold">
-              <ImageIcon className="w-2.5 h-2.5" /> Poster
+            <span className="inline-flex items-center gap-1 text-[11px] bg-[#F1DAFF] text-[#2D004F] px-2.5 py-0.5 rounded-full font-label font-semibold">
+              <ImageIcon className="w-3 h-3" /> Poster
             </span>
           )}
           {hasSourceUrl && (
-            <span className="inline-flex items-center gap-1 text-[10px] bg-[#EEF1F6] text-[#111318] px-2 py-0.5 rounded-md font-medium">
-              <Link2 className="w-2.5 h-2.5" /> Sumber Resmi
+            <span className="inline-flex items-center gap-1 text-[11px] bg-[#FFF1E9] text-[#8F4A00] px-2.5 py-0.5 rounded-full font-label font-semibold">
+              <Link2 className="w-3 h-3" /> Sumber Resmi
             </span>
           )}
           {!posterSrc && !hasSourceUrl && (
-            <span className="text-[11px]">Ketuk untuk detail</span>
+            <span className="font-body text-xs text-[#554337]">Ketuk untuk detail</span>
           )}
         </div>
 
-        <div className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-[#6E7485] group-hover:text-[#111318] transition-colors shrink-0">
+        <div className="inline-flex items-center gap-1 font-label text-xs font-semibold text-[#8F4A00] shrink-0">
           <span>Detail</span>
           <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
         </div>

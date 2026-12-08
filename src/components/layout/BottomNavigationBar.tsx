@@ -1,46 +1,49 @@
 "use client"
 
 import React from "react"
+import Link from "next/link"
 import { usePortalStore } from "@/lib/portal-store"
 import { ActiveTab } from "@/types"
-import { CheckSquare, Megaphone, Calendar, SlidersHorizontal } from "lucide-react"
+import { CalendarDays, CheckSquare, Home, LayoutDashboard, Megaphone } from "lucide-react"
 
 export function BottomNavigationBar() {
-  const { activeTab, setActiveTab, userRole } = usePortalStore()
+  const { activeTab, setActiveTab } = usePortalStore()
 
   const navItems: { id: ActiveTab; label: string; icon: React.ElementType }[] = [
+    { id: "overview", label: "Ringkasan", icon: LayoutDashboard },
     { id: "tasks", label: "Tugas", icon: CheckSquare },
     { id: "info", label: "Info", icon: Megaphone },
-    { id: "schedule", label: "Jadwal", icon: Calendar },
+    { id: "schedule", label: "Jadwal", icon: CalendarDays },
   ]
-
-  if (userRole === "ketua_kelas" || userRole === "pj") {
-    navItems.push({ id: "publisher", label: "Kelola", icon: SlidersHorizontal })
-  }
 
   return (
     <nav
-      aria-label="Navigasi Utama"
-      className="md:hidden fixed bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] max-w-[430px] z-50 pointer-events-auto"
+      aria-label="Navigasi Mobile Portal"
+      className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-[#DBC2B1] px-2 pt-1.5 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))]"
     >
-      <div className="bg-white/95 backdrop-blur-lg border border-[#E4E7F0] shadow-[0_8px_30px_rgb(0,0,0,0.08)] rounded-full p-1 flex items-center justify-between gap-1">
+      <div className="flex items-center justify-around">
+        <Link
+          href="/"
+          className="min-w-[56px] min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-[#554337] hover:text-[#231A14] active:scale-[0.97]"
+        >
+          <Home className="w-5 h-5" strokeWidth={1.75} />
+          <span className="font-label text-[11px] font-semibold leading-none">Beranda</span>
+        </Link>
+
         {navItems.map((item) => {
           const Icon = item.icon
           const isActive = activeTab === item.id
-
           return (
             <button
               key={item.id}
               type="button"
               onClick={() => setActiveTab(item.id)}
-              className={`flex-1 min-w-0 min-h-[44px] h-[44px] flex items-center justify-center gap-1 sm:gap-1.5 px-2 py-1.5 rounded-full text-[11px] sm:text-xs font-bold transition-[background-color,color,transform] duration-150 select-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111318] ${
-                isActive
-                  ? "bg-[#111318] text-white shadow-xs"
-                  : "text-[#6E7485] hover:text-[#111318] hover:bg-[#EEF1F6]/80 active:scale-95"
+              className={`min-w-[56px] min-h-[44px] flex flex-col items-center justify-center gap-0.5 transition-colors active:scale-[0.97] cursor-pointer ${
+                isActive ? "text-[#8F4A00]" : "text-[#554337] hover:text-[#231A14]"
               }`}
             >
-              <Icon className="w-4 h-4 shrink-0" strokeWidth={1.75} />
-              <span className="leading-none truncate">{item.label}</span>
+              <Icon className="w-5 h-5" strokeWidth={isActive ? 2.25 : 1.75} />
+              <span className="font-label text-[11px] font-semibold leading-none">{item.label}</span>
             </button>
           )
         })}

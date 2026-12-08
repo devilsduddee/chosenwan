@@ -71,15 +71,15 @@ export function ImageLightbox({
       role="dialog"
       aria-modal="true"
       aria-label={title || "Tampilan gambar penuh"}
-      className="fixed inset-0 z-[100] bg-[#111318]/95 backdrop-blur-md flex flex-col select-none animate-in fade-in duration-150"
+      className="fixed inset-0 z-[100] bg-[#231A14]/95 backdrop-blur-md flex flex-col select-none animate-in fade-in duration-150"
     >
       {/* Top Bar Header */}
-      <div className="w-full px-4 py-3 sm:py-3.5 pt-[calc(0.75rem+env(safe-area-inset-top,0px))] flex items-center justify-between gap-3 bg-[#111318]/80 border-b border-white/10 shrink-0 z-10">
+      <div className="w-full px-4 py-3 sm:py-3.5 pt-[calc(0.75rem+env(safe-area-inset-top,0px))] flex items-center justify-between gap-3 bg-[#231A14]/85 border-b border-white/10 shrink-0 z-10">
         <div className="min-w-0 pr-2">
-          <h4 className="text-white text-xs sm:text-sm font-bold truncate">
+          <h2 className="text-white text-xs sm:text-sm font-bold truncate">
             {title || "Gambar Pengumuman"}
-          </h4>
-          <p className="text-white/60 text-[10px] hidden sm:block">
+          </h2>
+          <p className="text-[#DBC2B1] text-[10px] hidden sm:block">
             Ketuk 2x untuk memperbesar · Geser untuk menggeser gambar
           </p>
         </div>
@@ -92,7 +92,7 @@ export function ImageLightbox({
               rel="noopener noreferrer"
               title="Buka ukuran penuh di tab baru"
               aria-label="Buka ukuran penuh di tab baru"
-              className="h-9 px-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="min-h-[44px] px-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <ExternalLink className="w-3.5 h-3.5" strokeWidth={2} />
               <span className="hidden sm:inline">Ukuran Penuh</span>
@@ -104,7 +104,7 @@ export function ImageLightbox({
             onClick={onClose}
             title="Tutup (Esc)"
             aria-label="Tutup"
-            className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#F05252] text-white flex items-center justify-center transition-colors cursor-pointer"
+            className="w-11 h-11 rounded-full bg-white/10 hover:bg-[#BA1A1A] text-white flex items-center justify-center transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" strokeWidth={2} />
           </button>
@@ -140,14 +140,14 @@ export function ImageLightbox({
 
       {/* Bottom Floating Zoom Controls */}
       <div className="w-full pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:pb-6 flex items-center justify-center shrink-0 z-10 pointer-events-none">
-        <div className="pointer-events-auto bg-[#111318]/90 backdrop-blur-md border border-white/15 rounded-full px-3 py-1.5 flex items-center gap-2 sm:gap-3 shadow-xl">
+        <div className="pointer-events-auto bg-[#231A14]/90 backdrop-blur-md border border-white/15 rounded-full px-3 py-1.5 flex items-center gap-2 sm:gap-3 shadow-xl">
           <button
             type="button"
             onClick={zoomOut}
             disabled={scale <= 0.75}
             title="Perkecil"
             aria-label="Perkecil"
-            className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center disabled:opacity-40 transition-colors cursor-pointer"
+            className="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center disabled:opacity-40 transition-colors cursor-pointer"
           >
             <ZoomOut className="w-4 h-4" />
           </button>
@@ -156,7 +156,7 @@ export function ImageLightbox({
             type="button"
             onClick={resetZoom}
             title="Reset Zoom ke 100%"
-            className="px-2 py-1 rounded-md text-[11px] font-bold text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="min-h-[44px] px-3 rounded-full text-xs font-bold text-white hover:bg-white/10 transition-colors cursor-pointer"
           >
             {Math.round(scale * 100)}%
           </button>
@@ -167,7 +167,7 @@ export function ImageLightbox({
             disabled={scale >= 3}
             title="Perbesar"
             aria-label="Perbesar"
-            className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center disabled:opacity-40 transition-colors cursor-pointer"
+            className="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center disabled:opacity-40 transition-colors cursor-pointer"
           >
             <ZoomIn className="w-4 h-4" />
           </button>
@@ -179,9 +179,9 @@ export function ImageLightbox({
             onClick={resetZoom}
             title="Reset Ukuran"
             aria-label="Reset Ukuran"
-            className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+            className="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
+            <RotateCcw className="w-4 h-4" />
           </button>
         </div>
       </div>

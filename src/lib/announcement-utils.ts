@@ -7,27 +7,27 @@ export function getAnnouncementCategoryMeta(cat: string) {
   switch (cat) {
     case "ACADEMIC":
       return {
-        label: "Akademik / Jadwal",
-        bgClass: "bg-[#A8C0FF]",
-        textColor: "text-[#111318]",
+        label: "Info Dosen / Akademik",
+        bgClass: "bg-[#DEE1FF]",
+        textColor: "text-[#001258]",
       }
     case "CAMPUS_NEWS":
       return {
         label: "Berita Kampus",
-        bgClass: "bg-[#F6C866]",
-        textColor: "text-[#111318]",
+        bgClass: "bg-[#FFEDE3]",
+        textColor: "text-[#2F1400]",
       }
     case "COMPETITION":
       return {
         label: "Info Lomba",
-        bgClass: "bg-[#EA9DFB]",
-        textColor: "text-[#111318]",
+        bgClass: "bg-[#F1DAFF]",
+        textColor: "text-[#2D004F]",
       }
     default:
       return {
         label: "Pengumuman",
-        bgClass: "bg-[#EEF1F6]",
-        textColor: "text-[#111318]",
+        bgClass: "bg-[#FFF1E9]",
+        textColor: "text-[#231A14]",
       }
   }
 }

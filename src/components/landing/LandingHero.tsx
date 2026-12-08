@@ -2,251 +2,183 @@
 
 import React from "react"
 import Link from "next/link"
-import { BrandLogo } from "@/components/layout/BrandLogo"
+import { usePortalStore } from "@/lib/portal-store"
+import { useCurrentTime } from "@/lib/use-current-time"
 import { usePwa } from "@/lib/pwa-context"
 import { BlurFade } from "@/components/magicui/blur-fade"
-import { BorderBeam } from "@/components/magicui/border-beam"
-import { NumberTicker } from "@/components/magicui/number-ticker"
-import {
-  ArrowRight,
-  CheckSquare,
-  AlertCircle,
-  Megaphone,
-  Trophy,
-  Clock,
-  ArrowUpRight,
-  User,
-  Smartphone,
-  Lock,
-} from "lucide-react"
+import { ArrowDown, Lock, MapPin, Smartphone } from "lucide-react"
+
+const DAY_NAMES: Record<number, string> = {
+  1: "Senin",
+  2: "Selasa",
+  3: "Rabu",
+  4: "Kamis",
+  5: "Jumat",
+  6: "Sabtu",
+}
 
 export function LandingHero() {
+  const { schedules, announcements } = usePortalStore()
+  const { currentDay } = useCurrentTime()
   const { isStandalone, triggerInstall, openModal } = usePwa()
 
+  const todaySlots = schedules
+    .filter((s) => s.day_of_week === currentDay)
+    .sort((a, b) => a.start_time.localeCompare(b.start_time))
+
+  // If today has no slots, fall back to the earliest day in schedules so the preview shows real class data
+  const fallbackDay =
+    todaySlots.length > 0
+      ? currentDay
+      : schedules.length > 0
+      ? Math.min(...schedules.map((s) => s.day_of_week))
+      : currentDay
+
+  const previewSlots = (
+    todaySlots.length > 0
+      ? todaySlots
+      : schedules
+          .filter((s) => s.day_of_week === fallbackDay)
+          .sort((a, b) => a.start_time.localeCompare(b.start_time))
+  ).slice(0, 3)
+
+  const previewDayName = DAY_NAMES[fallbackDay] || "Senin"
+  const isTodayShown = fallbackDay === currentDay
+
+  const latestEvent = announcements.find((a) => a.status === "PUBLISHED") || null
+
   return (
-    <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-12 pb-14 sm:pb-20">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        {/* Left Column: Copy & Actions */}
-        <div className="lg:col-span-7 space-y-6">
-          {/* Status Badge */}
-          <BlurFade delay={0.04} inView={false}>
-            <div className="inline-flex items-center gap-2.5 bg-white border border-[#E4E7F0] px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#111318] shadow-2xs hover:border-[#111318]/25 transition-colors">
-              <span className="flex h-2 w-2 relative shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#4CD98B] opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#4CD98B]" />
-              </span>
-              <span className="font-bold text-[#111318]">Portal Kelas 3IA01</span>
-              <span className="text-[#D3D8E2]">·</span>
-              <span className="text-[#6E7485] font-medium">Universitas Gunadarma</span>
-            </div>
-          </BlurFade>
-
-          {/* Headline */}
-          <BlurFade delay={0.1} inView={false}>
-            <h1 className="text-[28px] sm:text-4xl lg:text-[46px] font-extrabold text-[#111318] tracking-[-0.035em] leading-[1.16] sm:leading-[1.14]">
-              Cari tugas dan jadwal kuliah tanpa menggali grup WhatsApp.
-            </h1>
-          </BlurFade>
-
-          {/* Subtitle */}
-          <BlurFade delay={0.16} inView={false}>
-            <p className="text-sm sm:text-base lg:text-[17px] text-[#6E7485] leading-relaxed max-w-xl font-normal">
-              Cek jadwal kuliah dan info kampus seketika tanpa login. Akses tugas serta tautan
-              pengumpulan diamankan khusus untuk mahasiswa kelas 3IA01.
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-5 sm:pt-8 pb-6 sm:pb-10">
+      <div className="rounded-[28px] sm:rounded-[32px] bg-[#FFEDE3] p-5 sm:p-8 lg:p-11 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+        {/* Left Column: Direct Editorial Headline & Actions */}
+        <div className="lg:col-span-7 flex flex-col gap-5 sm:gap-6">
+          <BlurFade delay={0.03} inView={false}>
+            <p className="font-label text-xs sm:text-sm font-semibold text-[#8F4A00]">
+              Portal Informasi Kelas 3IA01
             </p>
           </BlurFade>
 
-          {/* Action CTAs & Secondary Links */}
-          <BlurFade delay={0.22} inView={false} className="space-y-3.5 pt-1">
-            {/* Action Buttons Row */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-              <Link
-                href="/portal?tab=schedule"
-                className="min-h-[48px] h-12 px-6 rounded-full bg-[#111318] hover:bg-[#111318]/90 text-white text-sm font-bold inline-flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] transition-transform duration-150 whitespace-nowrap cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111318] focus-visible:ring-offset-2"
-              >
-                <span>Buka Jadwal & Portal</span>
-                <ArrowRight className="w-4 h-4" strokeWidth={2} />
-              </Link>
+          <BlurFade delay={0.08} inView={false}>
+            <h1 className="font-headline text-[30px] leading-[36px] tracking-[-0.5px] sm:text-[40px] sm:leading-[46px] lg:text-[46px] lg:leading-[52px] lg:tracking-[-0.75px] font-bold text-[#2F1400] text-balance">
+              Jadwal kuliah 3IA01, info lomba, dan tugas kelas di satu tempat.
+            </h1>
+          </BlurFade>
 
-              {!isStandalone && (
+          <BlurFade delay={0.13} inView={false}>
+            <p className="font-body text-sm sm:text-base text-[#554337] leading-relaxed max-w-prose text-pretty">
+              Pantau jadwal harian kelas dan agenda lomba kampus secara langsung tanpa login. Masuk
+              akun kelas untuk memeriksa tenggat tugas dan tautan pengumpulan.
+            </p>
+          </BlurFade>
+
+          <BlurFade delay={0.18} inView={false} className="space-y-2.5 pt-1">
+            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
+              <a
+                href="#jadwal-3ia01"
+                className="min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#231A14] text-white hover:bg-[#8F4A00] transition-[transform,background-color] duration-150 ease-[var(--ease-out)] font-label text-sm font-semibold active:scale-[0.97]"
+              >
+                <span>Cek Jadwal Hari Ini</span>
+                <ArrowDown className="w-4 h-4" strokeWidth={2} />
+              </a>
+
+              <Link
+                href="/login"
+                className="min-h-[48px] inline-flex items-center justify-center px-6 py-3 rounded-full bg-white text-[#231A14] border border-[#DBC2B1] hover:bg-[#FFF1E9] transition-[transform,background-color] duration-150 ease-[var(--ease-out)] font-label text-sm font-semibold active:scale-[0.97]"
+              >
+                Masuk Akun Kelas
+              </Link>
+            </div>
+
+            {!isStandalone && (
+              <div className="flex flex-wrap items-center gap-2 pt-0.5 text-xs text-[#554337]">
                 <button
                   type="button"
                   onClick={triggerInstall}
-                  className="min-h-[48px] h-12 px-5 rounded-full bg-white hover:bg-[#EEF1F6] border border-[#E4E7F0] text-[#111318] text-sm font-bold inline-flex items-center justify-center gap-2 shadow-2xs active:scale-[0.98] transition-transform duration-150 whitespace-nowrap cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111318]"
+                  className="min-h-[44px] px-2 inline-flex items-center gap-1.5 font-label font-semibold text-[#8F4A00] hover:underline cursor-pointer"
                 >
-                  <Smartphone className="w-4 h-4 text-[#111318]" strokeWidth={2} />
-                  <span>Pasang Aplikasi di HP</span>
+                  <Smartphone className="w-3.5 h-3.5 shrink-0" strokeWidth={2} />
+                  <span>Pasang di HP</span>
                 </button>
-              )}
-            </div>
-
-            {/* Helper row on mobile & desktop */}
-            <div className="space-y-2 pt-0.5 text-xs text-[#6E7485]">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="inline-flex items-center gap-1 font-semibold text-[#111318] bg-white px-2.5 py-1 rounded-full border border-[#E4E7F0] shadow-2xs">
-                  Jadwal Publik
-                </span>
-                <span className="inline-flex items-center gap-1 text-[#111318] font-semibold bg-white px-2.5 py-1 rounded-full border border-[#E4E7F0] shadow-2xs">
-                  <Lock className="w-3 h-3 text-[#6E7485]" />
-                  Tugas Privat Kelas
-                </span>
-              </div>
-              <div className="flex items-center gap-3 pt-0.5">
-                <a
-                  href="#alur-kerja"
-                  className="inline-flex items-center gap-1 font-bold text-[#111318] hover:text-[#4CD98B] transition-colors"
+                <span aria-hidden="true" className="text-[#DBC2B1]">•</span>
+                <button
+                  type="button"
+                  onClick={openModal}
+                  className="min-h-[44px] px-2 font-body underline underline-offset-2 hover:text-[#231A14] cursor-pointer"
                 >
-                  <span>Lihat alur pakai</span>
-                  <ArrowRight className="w-3 h-3" />
-                </a>
-                {!isStandalone && (
-                  <>
-                    <span className="text-[#D3D8E2]">·</span>
-                    <button
-                      type="button"
-                      onClick={openModal}
-                      className="text-[#6E7485] hover:text-[#111318] font-medium underline underline-offset-2 transition-colors cursor-pointer"
-                    >
-                      Panduan Pasang iOS & Android
-                    </button>
-                  </>
-                )}
+                  Panduan iOS &amp; Android
+                </button>
               </div>
-            </div>
+            )}
           </BlurFade>
         </div>
 
-        {/* Right Column: Authentic Playful Bento Window Preview */}
+        {/* Right Column: Live Schedule & Notice Preview Card */}
         <div className="lg:col-span-5">
-          <BlurFade delay={0.18} inView={false}>
-            <div className="bg-white rounded-[22px] sm:rounded-[26px] border border-[#E4E7F0] p-3.5 sm:p-5 shadow-[0_16px_40px_rgba(17,19,24,0.06)] max-w-[420px] mx-auto lg:ml-auto space-y-3 sm:space-y-3.5">
-            {/* Window Top Bar */}
-            <div className="flex items-center justify-between pb-2.5 sm:pb-3 border-b border-[#E4E7F0]/70">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <BrandLogo className="w-8 h-8 shrink-0" />
+          <BlurFade delay={0.14} inView={false}>
+            <div className="w-full max-w-md mx-auto lg:ml-auto rounded-[24px] bg-white border border-[#DBC2B1] p-4 sm:p-5 shadow-sm space-y-3.5">
+              <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#DBC2B1]/70">
                 <div className="min-w-0">
-                  <p className="text-xs font-extrabold text-[#111318] leading-none truncate">Chosenwan</p>
-                  <p className="text-[10px] text-[#6E7485] mt-0.5 truncate">Portal Informasi Kelas 3IA01</p>
-                </div>
-              </div>
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EEF1F6] text-[10px] font-bold text-[#111318] shrink-0">
-                <User className="w-3 h-3 text-[#6E7485]" strokeWidth={1.75} />
-                Mahasiswa
-              </span>
-            </div>
-
-            {/* 2x2 Bento Metric Grid */}
-            <div className="grid grid-cols-2 gap-2 sm:gap-2.5">
-              {/* Metric 1: Semua Tugas */}
-              <div className="bg-[#EEF1F6] p-2.5 sm:p-3 rounded-[16px] sm:rounded-[18px] border border-[#E4E7F0]/60 flex flex-col justify-between min-h-[86px] sm:min-h-[92px] hover:-translate-y-0.5 transition-transform duration-200">
-                <div className="flex items-center justify-between">
-                  <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-white flex items-center justify-center shadow-2xs">
-                    <CheckSquare className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#111318]" strokeWidth={2} />
-                  </div>
-                  <span className="text-[9px] font-extrabold uppercase text-[#6E7485] bg-white px-2 py-0.5 rounded-full shadow-2xs">
-                    Semua
-                  </span>
-                </div>
-                <div className="mt-2">
-                  <p className="text-[10px] font-bold text-[#6E7485]">Semua Tugas</p>
-                  <p className="text-xl font-extrabold text-[#111318] leading-none mt-0.5 tabular-nums">
-                    <NumberTicker value={4} delay={0.25} />
+                  <p className="font-label text-xs font-semibold text-[#8F4A00]">
+                    {isTodayShown ? `Jadwal Hari Ini (${previewDayName})` : `Jadwal ${previewDayName}`}
+                  </p>
+                  <p className="font-title text-sm font-bold text-[#231A14] truncate">
+                    Kelas 3IA01
                   </p>
                 </div>
-              </div>
-
-              {/* Metric 2: Tugas Mendesak */}
-              <div className="bg-[#F6C866] p-2.5 sm:p-3 rounded-[16px] sm:rounded-[18px] flex flex-col justify-between min-h-[86px] sm:min-h-[92px] text-[#111318] hover:-translate-y-0.5 transition-transform duration-200">
-                <div className="flex items-center justify-between">
-                  <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-white flex items-center justify-center shadow-2xs">
-                    <AlertCircle className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#111318]" strokeWidth={2.2} />
-                  </div>
-                  <span className="text-[9px] font-extrabold uppercase bg-[#111318] text-white px-2 py-0.5 rounded-full">
-                    Hari Ini
-                  </span>
-                </div>
-                <div className="mt-2">
-                  <p className="text-[10px] font-bold text-[#111318]/85">Tugas Mendesak</p>
-                  <p className="text-xl font-extrabold text-[#111318] leading-none mt-0.5 tabular-nums">
-                    <NumberTicker value={1} delay={0.32} />
-                  </p>
-                </div>
-              </div>
-
-              {/* Metric 3: Berita Kampus */}
-              <div className="bg-[#A8C0FF] p-2.5 sm:p-3 rounded-[16px] sm:rounded-[18px] flex flex-col justify-between min-h-[86px] sm:min-h-[92px] text-[#111318] hover:-translate-y-0.5 transition-transform duration-200">
-                <div className="flex items-center justify-between">
-                  <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-white flex items-center justify-center shadow-2xs">
-                    <Megaphone className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#111318]" strokeWidth={2} />
-                  </div>
-                  <span className="inline-flex items-center gap-0.5 text-[9px] font-extrabold bg-white/90 px-1.5 py-0.5 rounded-full">
-                    Info <ArrowUpRight className="w-2.5 h-2.5" />
-                  </span>
-                </div>
-                <div className="mt-2">
-                  <p className="text-[10px] font-bold text-[#111318]/85">Berita Kampus</p>
-                  <p className="text-xl font-extrabold text-[#111318] leading-none mt-0.5 tabular-nums">
-                    <NumberTicker value={1} delay={0.38} />
-                  </p>
-                </div>
-              </div>
-
-              {/* Metric 4: Info Lomba */}
-              <div className="bg-[#EA9DFB] p-2.5 sm:p-3 rounded-[16px] sm:rounded-[18px] flex flex-col justify-between min-h-[86px] sm:min-h-[92px] text-[#111318] hover:-translate-y-0.5 transition-transform duration-200">
-                <div className="flex items-center justify-between">
-                  <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-white flex items-center justify-center shadow-2xs">
-                    <Trophy className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#111318]" strokeWidth={2} />
-                  </div>
-                  <span className="inline-flex items-center gap-0.5 text-[9px] font-extrabold bg-white/90 px-1.5 py-0.5 rounded-full">
-                    Lomba <ArrowUpRight className="w-2.5 h-2.5" />
-                  </span>
-                </div>
-                <div className="mt-2">
-                  <p className="text-[10px] font-bold text-[#111318]/85">Info Lomba</p>
-                  <p className="text-xl font-extrabold text-[#111318] leading-none mt-0.5 tabular-nums">
-                    <NumberTicker value={1} delay={0.44} />
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Urgent Task Card (Dark Anchor) */}
-            <div className="relative overflow-hidden bg-[#111318] text-white rounded-[18px] sm:rounded-[20px] p-3 sm:p-3.5 space-y-2 sm:space-y-2.5 hover:-translate-y-0.5 transition-transform duration-200">
-              <BorderBeam size={56} duration={10} colorFrom="#F6C866" colorTo="#EA9DFB" borderWidth={1.5} />
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-[10px] font-extrabold bg-[#A8C0FF] text-[#111318] px-2 py-0.5 rounded-full">
-                    IMK
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-[9px] font-bold text-white/75 bg-white/10 px-2 py-0.5 rounded-full">
-                    <Lock className="w-2.5 h-2.5 text-white/60" />
-                    Khusus Anggota
-                  </span>
-                </div>
-                <span className="inline-flex items-center gap-1 bg-[#F05252] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
-                  <Clock className="w-2.5 h-2.5" strokeWidth={2.5} />
-                  Hari Ini
+                <span className="px-3 py-1 rounded-full bg-[#FFF1E9] text-[#2F1400] font-label text-xs font-semibold shrink-0">
+                  {previewSlots.length} Matkul
                 </span>
               </div>
-              <p className="text-xs font-bold leading-snug line-clamp-2">
-                Tugas 3: Perancangan UI Mobile High-Fidelity
-              </p>
-              <div className="pt-2 border-t border-white/10 flex items-center justify-between text-[10px]">
-                <span className="text-white/65">Tenggat: 23:59 WIB</span>
-                <span className="text-[#F6C866] font-semibold flex items-center gap-1">
-                  Buka Detail <ArrowRight className="w-2.5 h-2.5" />
-                </span>
-              </div>
-            </div>
 
-            {/* Direct Interactive CTA */}
-            <Link
-              href="/portal?tab=schedule"
-              className="w-full min-h-[44px] h-11 rounded-full bg-[#EEF1F6] hover:bg-[#E4E7F0] text-[#111318] text-xs font-bold flex items-center justify-center gap-2 transition-transform duration-150 active:scale-[0.98] select-none"
-            >
-              <span>Buka Portal Sekarang</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+              {previewSlots.length > 0 ? (
+                <div className="space-y-2.5">
+                  {previewSlots.map((slot) => (
+                    <div
+                      key={slot.id}
+                      className="rounded-[16px] bg-[#FFF8F5] border border-[#DBC2B1]/70 px-3.5 py-2.5 flex items-center justify-between gap-3"
+                    >
+                      <div className="min-w-0">
+                        <p className="font-mono text-[11px] font-medium text-[#8F4A00] tabular-nums">
+                          {slot.start_time} - {slot.end_time}
+                        </p>
+                        <p className="font-title text-xs sm:text-sm font-semibold text-[#231A14] truncate mt-0.5">
+                          {slot.course?.name || "Mata Kuliah"}
+                        </p>
+                      </div>
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#DEE1FF] text-[#001258] font-label text-[11px] font-semibold shrink-0">
+                        <MapPin className="w-3 h-3 shrink-0" strokeWidth={2} />
+                        {slot.room}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="rounded-[16px] bg-[#FFF8F5] border border-[#DBC2B1]/70 p-4 text-center">
+                  <p className="font-body text-xs text-[#554337]">
+                    Buka bagian jadwal di bawah untuk memilih hari kuliah.
+                  </p>
+                </div>
+              )}
+
+              <div className="rounded-[18px] bg-[#231A14] text-white p-3.5 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FFEDE3] text-[#231A14] font-label text-[11px] font-semibold">
+                    <Lock className="w-3 h-3" strokeWidth={2} />
+                    <span>Tugas Privat 3IA01</span>
+                  </span>
+                  <Link
+                    href="/portal"
+                    className="font-label text-xs font-semibold text-[#FFB781] hover:underline"
+                  >
+                    Buka Portal
+                  </Link>
+                </div>
+                <p className="font-body text-xs text-[#DBC2B1] leading-snug line-clamp-1">
+                  {latestEvent
+                    ? `Info terbaru: ${latestEvent.title}`
+                    : "Daftar tugas & link pengumpulan dilindungi sesi login."}
+                </p>
+              </div>
             </div>
           </BlurFade>
         </div>

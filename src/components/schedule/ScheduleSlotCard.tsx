@@ -7,6 +7,7 @@ import { Clock, MapPin, User, Edit3, Trash2 } from "lucide-react"
 interface ScheduleSlotCardProps {
   schedule: Schedule
   canManage?: boolean
+  nestedInPeach?: boolean
   onEdit?: () => void
   onDelete?: () => void
 }
@@ -14,45 +15,47 @@ interface ScheduleSlotCardProps {
 export function ScheduleSlotCard({
   schedule,
   canManage = false,
+  nestedInPeach = false,
   onEdit,
   onDelete,
 }: ScheduleSlotCardProps) {
   return (
-    <div className="bg-white rounded-[22px] p-4 sm:p-5 border border-[#E4E7F0] shadow-2xs hover:border-[#111318]/30 transition-[border-color] duration-150 h-full flex flex-col justify-between gap-3">
-      <div className="space-y-3">
-        {/* Top Row: Time Range & Room Badge */}
+    <div
+      className={`rounded-[16px] p-4 border border-[#DBC2B1]/80 transition-colors duration-150 h-full flex flex-col justify-between gap-3 ${
+        nestedInPeach ? "bg-white" : "bg-[#FFF1E9]"
+      }`}
+    >
+      <div className="space-y-2">
         <div className="flex items-center justify-between gap-2 flex-wrap">
-          <div className="inline-flex items-center gap-1.5 bg-[#EEF1F6] text-[#111318] text-xs font-bold px-3 py-1 rounded-full shrink-0">
-            <Clock className="w-3.5 h-3.5 text-[#6E7485]" strokeWidth={2} />
+          <div className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#8F4A00]">
+            <Clock className="w-3.5 h-3.5 shrink-0" strokeWidth={2} />
             <span>
-              {schedule.start_time} - {schedule.end_time} WIB
+              {schedule.start_time} – {schedule.end_time}
             </span>
           </div>
 
-          <div className="inline-flex items-center gap-1 text-[11px] font-bold bg-[#A8C0FF] text-[#111318] px-2.5 py-1 rounded-full shrink-0 max-w-[160px]">
-            <MapPin className="w-3 h-3 text-[#111318] shrink-0" strokeWidth={2} />
+          <div className="inline-flex items-center gap-1 font-label text-xs font-semibold bg-[#DEE1FF] text-[#001258] px-2.5 py-0.5 rounded-full max-w-[160px]">
+            <MapPin className="w-3 h-3 shrink-0" strokeWidth={2} />
             <span className="truncate">{schedule.room}</span>
           </div>
         </div>
 
-        {/* Middle Row: Course Name */}
         <div className="space-y-0.5">
-          <span className="text-[10px] font-bold tracking-wider text-[#6E7485] uppercase">
+          <span className="font-mono text-[11px] font-medium text-[#554337] uppercase">
             {schedule.course?.code}
           </span>
-          <h4 className="text-sm font-bold text-[#111318] leading-tight">
+          <h4 className="font-title text-base font-semibold text-[#231A14] leading-snug">
             {schedule.course?.name}
           </h4>
         </div>
       </div>
 
-      {/* Bottom Row: Lecturer Name & Publisher Controls */}
       {(schedule.lecturer_name || canManage) && (
-        <div className="pt-2.5 border-t border-[#E4E7F0]/60 flex items-center justify-between gap-2 text-xs text-[#6E7485]">
+        <div className="pt-2.5 border-t border-[#DBC2B1]/60 flex items-center justify-between gap-2 text-xs text-[#554337]">
           {schedule.lecturer_name ? (
             <div className="flex items-start gap-1.5 min-w-0">
-              <User className="w-3.5 h-3.5 shrink-0 mt-0.5" strokeWidth={1.75} />
-              <span className="text-[11px] font-medium leading-snug break-words">
+              <User className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#8F4A00]" strokeWidth={1.75} />
+              <span className="font-body text-xs leading-snug break-words">
                 {schedule.lecturer_name}
               </span>
             </div>
@@ -61,11 +64,11 @@ export function ScheduleSlotCard({
           )}
 
           {canManage && (
-            <div className="flex items-center gap-0.5 shrink-0">
+            <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={onEdit}
-                className="w-11 h-11 rounded-xl flex items-center justify-center text-[#6E7485] hover:text-[#111318] hover:bg-[#EEF1F6] transition-colors cursor-pointer"
+                className="w-11 h-11 rounded-full flex items-center justify-center bg-white hover:bg-[#FFEDE3] text-[#8F4A00] transition-colors active:scale-[0.97] cursor-pointer"
                 title="Edit Slot Jadwal"
                 aria-label="Edit Slot Jadwal"
               >
@@ -74,7 +77,7 @@ export function ScheduleSlotCard({
               <button
                 type="button"
                 onClick={onDelete}
-                className="w-11 h-11 rounded-xl flex items-center justify-center text-[#6E7485] hover:text-[#F05252] hover:bg-[#F05252]/10 transition-colors cursor-pointer"
+                className="w-11 h-11 rounded-full flex items-center justify-center bg-white hover:bg-[#FFDAD6] text-[#554337] hover:text-[#BA1A1A] transition-colors active:scale-[0.97] cursor-pointer"
                 title="Hapus Slot Jadwal"
                 aria-label="Hapus Slot Jadwal"
               >

@@ -8,13 +8,21 @@ import { DaySelectorStrip } from "@/components/schedule/DaySelectorStrip"
 import { ScheduleSlotCard } from "@/components/schedule/ScheduleSlotCard"
 import { ScheduleEditorDialog } from "@/components/schedule/ScheduleEditorDialog"
 import { DeleteConfirmDialog } from "@/components/publisher/DeleteConfirmDialog"
-import { Calendar, Coffee, Plus } from "lucide-react"
+import { Coffee, Plus } from "lucide-react"
+
+const WEEK_DAYS = [
+  { id: 1, name: "Senin" },
+  { id: 2, name: "Selasa" },
+  { id: 3, name: "Rabu" },
+  { id: 4, name: "Kamis" },
+  { id: 5, name: "Jumat" },
+  { id: 6, name: "Sabtu" },
+]
 
 export function ScheduleTimeline() {
   const { schedules, userRole, deleteSchedule } = usePortalStore()
   const { currentDay } = useCurrentTime()
 
-  // If user hasn't manually selected a day, default to currentDay
   const [userSelectedDay, setUserSelectedDay] = useState<number | null>(null)
   const selectedDay = userSelectedDay ?? currentDay
 
@@ -24,20 +32,17 @@ export function ScheduleTimeline() {
 
   const canManageSchedule = userRole === "ketua_kelas" || userRole === "pj"
 
-  const dayNames = ["", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"]
-
-  // Count scheduled classes per day for DaySelectorStrip indicators
   const classCounts = schedules.reduce<Record<number, number>>((acc, s) => {
     acc[s.day_of_week] = (acc[s.day_of_week] ?? 0) + 1
     return acc
   }, {})
 
-  // Filter schedules for the selected day and sort by start_time
-  const daySchedules = schedules
+  const mobileDaySchedules = schedules
     .filter((s) => s.day_of_week === selectedDay)
     .sort((a, b) => a.start_time.localeCompare(b.start_time))
 
-  const handleOpenCreate = () => {
+  const handleOpenCreate = (dayNum?: number) => {
+    if (dayNum) setUserSelectedDay(dayNum)
     setEditingSchedule(null)
     setIsScheduleEditorOpen(true)
   }
@@ -56,77 +61,173 @@ export function ScheduleTimeline() {
     }
   }
 
+  // Place Today first at top as full-width Peach card, and other days in balanced 2-column grid
+  const todayDayObj = WEEK_DAYS.find((d) => d.id === currentDay) || WEEK_DAYS[0]
+  const otherDays = WEEK_DAYS.filter(
+    (d) => d.id !== todayDayObj.id && ((classCounts[d.id] ?? 0) > 0 || d.id <= 5)
+  )
+  const todaySlots = schedules
+    .filter((s) => s.day_of_week === todayDayObj.id)
+    .sort((a, b) => a.start_time.localeCompare(b.start_time))
+  const todayGridCols =
+    todaySlots.length === 1
+      ? "grid-cols-1 max-w-2xl"
+      : todaySlots.length === 2
+      ? "grid-cols-1 md:grid-cols-2"
+      : "grid-cols-1 md:grid-cols-2 xl:grid-cols-3"
+
   return (
-    <div className="space-y-4">
-      {/* Header */}
-      <div className="flex items-start justify-between gap-3">
+    <div className="space-y-5 sm:space-y-6">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
-          <h2 className="text-xl font-bold text-[#111318] tracking-tight">
-            Jadwal Kuliah
+          <h2 className="font-headline text-xl sm:text-2xl font-bold text-[#231A14]">
+            Jadwal Kuliah 3IA01
           </h2>
-          <p className="text-xs text-[#6E7485] leading-relaxed">
-            Jadwal Perkuliahan Ganjil (PTA) 2026/2027 · Kelas 3IA01. Perubahan ruang tampil di tab Info.
+          <p className="font-body text-xs sm:text-sm text-[#554337]">
+            Jadwal Perkuliahan Semester Ganjil. Perubahan ruangan tampil di tab Info.
           </p>
         </div>
 
         {canManageSchedule && (
           <button
             type="button"
-            onClick={handleOpenCreate}
-            className="min-h-[44px] px-4 rounded-full bg-[#111318] hover:bg-[#111318]/90 text-white text-xs font-bold inline-flex items-center gap-1.5 shrink-0 transition-transform active:scale-95 cursor-pointer"
+            onClick={() => handleOpenCreate()}
+            className="min-h-[44px] px-5 rounded-full bg-[#231A14] hover:bg-[#8F4A00] text-white font-label text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 shrink-0 transition-colors active:scale-95 cursor-pointer"
           >
-            <Plus className="w-3.5 h-3.5" strokeWidth={2} />
+            <Plus className="w-4 h-4" strokeWidth={2} />
             <span>Tambah Jadwal</span>
           </button>
         )}
       </div>
 
-      {/* Horizontal Day Selector */}
-      <DaySelectorStrip
-        selectedDay={selectedDay}
-        onSelectDay={setUserSelectedDay}
-        classCounts={classCounts}
-      />
+      {/* MOBILE VIEW: Day Selector Strip + Active Day Peach Bento Card */}
+      <div className="md:hidden space-y-4">
+        <DaySelectorStrip
+          selectedDay={selectedDay}
+          onSelectDay={setUserSelectedDay}
+          classCounts={classCounts}
+        />
 
-      {/* Active Day Title & Count */}
-      <div className="flex items-center justify-between px-1">
-        <span className="text-xs font-bold text-[#111318] flex items-center gap-1.5">
-          <Calendar className="w-3.5 h-3.5" />
-          Hari {dayNames[selectedDay]}
-        </span>
-        <span className="text-[11px] text-[#6E7485] font-medium">
-          {daySchedules.length} Kelas Terjadwal
-        </span>
-      </div>
-
-      {/* Schedule Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-3.5">
-        {daySchedules.length > 0 ? (
-          daySchedules.map((slot) => (
-            <ScheduleSlotCard
-              key={slot.id}
-              schedule={slot}
-              canManage={canManageSchedule}
-              onEdit={() => handleOpenEdit(slot)}
-              onDelete={() => setDeleteTarget(slot)}
-            />
-          ))
-        ) : (
-          <div className="md:col-span-2 bg-white rounded-[22px] p-8 border border-[#E4E7F0] text-center space-y-2.5 shadow-2xs">
-            <div className="w-12 h-12 rounded-2xl bg-[#EEF1F6] text-[#6E7485] flex items-center justify-center mx-auto">
-              <Coffee className="w-6 h-6 text-[#F6C866]" strokeWidth={2} />
-            </div>
-            <h4 className="text-sm font-bold text-[#111318]">
-              Tidak Ada Perkuliahan
-            </h4>
-            <p className="text-xs text-[#6E7485] max-w-xs mx-auto leading-relaxed">
-              Tidak ada mata kuliah terjadwal pada hari {dayNames[selectedDay]}.
-            </p>
+        <section className="rounded-[24px] bg-[#FFEDE3] p-5 border border-[#DBC2B1] space-y-4">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="font-title text-lg font-semibold text-[#2F1400]">
+              {WEEK_DAYS.find((d) => d.id === selectedDay)?.name}
+              {selectedDay === currentDay ? " (Hari Ini)" : ""}
+            </h3>
+            <span className="px-3 py-1 rounded-full bg-[#231A14] text-white font-label text-xs font-semibold">
+              {mobileDaySchedules.length} Matkul
+            </span>
           </div>
-        )}
+
+          {mobileDaySchedules.length > 0 ? (
+            <div className="flex flex-col gap-3">
+              {mobileDaySchedules.map((slot) => (
+                <ScheduleSlotCard
+                  key={slot.id}
+                  schedule={slot}
+                  nestedInPeach
+                  canManage={canManageSchedule}
+                  onEdit={() => handleOpenEdit(slot)}
+                  onDelete={() => setDeleteTarget(slot)}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="rounded-[16px] bg-white p-6 text-center space-y-2">
+              <div className="w-10 h-10 rounded-full bg-[#FFF1E9] text-[#8F4A00] flex items-center justify-center mx-auto">
+                <Coffee className="w-5 h-5" />
+              </div>
+              <p className="font-title text-sm font-semibold text-[#231A14]">
+                Tidak Ada Perkuliahan
+              </p>
+              <p className="font-body text-xs text-[#554337]">
+                Tidak ada mata kuliah terjadwal di hari{" "}
+                {WEEK_DAYS.find((d) => d.id === selectedDay)?.name}.
+              </p>
+            </div>
+          )}
+        </section>
       </div>
 
-      {/* Schedule Editor Sheet */}
+      {/* DESKTOP VIEW: Featured Today Peach Bento + Balanced 2-Column Weekly Grid */}
+      <div className="hidden md:flex flex-col gap-5">
+        <section className="rounded-[24px] p-6 border border-[#DBC2B1] bg-[#FFEDE3] flex flex-col gap-4">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="font-title text-lg font-semibold text-[#2F1400]">
+              {todayDayObj.name} (Hari Ini)
+            </h3>
+            <span className="px-3 py-1 rounded-full bg-[#231A14] text-white font-label text-xs font-semibold">
+              Aktif • {todaySlots.length} Matkul
+            </span>
+          </div>
+
+          {todaySlots.length > 0 ? (
+            <div className={`grid ${todayGridCols} gap-4`}>
+              {todaySlots.map((slot) => (
+                <ScheduleSlotCard
+                  key={slot.id}
+                  schedule={slot}
+                  nestedInPeach
+                  canManage={canManageSchedule}
+                  onEdit={() => handleOpenEdit(slot)}
+                  onDelete={() => setDeleteTarget(slot)}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="rounded-[16px] p-5 text-center border border-dashed border-[#DBC2B1] bg-white">
+              <p className="font-body text-xs sm:text-sm text-[#554337]">
+                Tidak ada perkuliahan rutin pada hari {todayDayObj.name}.
+              </p>
+            </div>
+          )}
+        </section>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+          {otherDays.map((day) => {
+            const slots = schedules
+              .filter((s) => s.day_of_week === day.id)
+              .sort((a, b) => a.start_time.localeCompare(b.start_time))
+
+            return (
+              <section
+                key={day.id}
+                className="rounded-[24px] p-6 border border-[#DBC2B1] bg-white flex flex-col gap-4"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-title text-lg font-semibold text-[#231A14]">
+                    {day.name}
+                  </h3>
+                  <span className="px-3 py-1 rounded-full font-label text-xs font-semibold bg-[#FFF1E9] text-[#8F4A00]">
+                    {slots.length} Matkul
+                  </span>
+                </div>
+
+                {slots.length > 0 ? (
+                  <div className="flex flex-col gap-3 flex-1">
+                    {slots.map((slot) => (
+                      <ScheduleSlotCard
+                        key={slot.id}
+                        schedule={slot}
+                        canManage={canManageSchedule}
+                        onEdit={() => handleOpenEdit(slot)}
+                        onDelete={() => setDeleteTarget(slot)}
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <div className="rounded-[16px] p-5 text-center border border-dashed border-[#DBC2B1] bg-[#FFF8F5]">
+                    <p className="font-body text-xs sm:text-sm text-[#554337]">
+                      Tidak ada perkuliahan rutin pada hari {day.name}.
+                    </p>
+                  </div>
+                )}
+              </section>
+            )
+          })}
+        </div>
+      </div>
+
       <ScheduleEditorDialog
         isOpen={isScheduleEditorOpen}
         onClose={() => setIsScheduleEditorOpen(false)}
@@ -134,7 +235,6 @@ export function ScheduleTimeline() {
         editingSchedule={editingSchedule}
       />
 
-      {/* Delete Schedule Confirmation */}
       <DeleteConfirmDialog
         isOpen={!!deleteTarget}
         onClose={() => setDeleteTarget(null)}

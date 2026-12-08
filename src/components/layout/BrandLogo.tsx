@@ -5,12 +5,12 @@ interface BrandLogoProps {
 }
 
 /**
- * Concept C: Bento Spark Portal logo mark (without class code text).
+ * Chosenwan Bento Spark brand mark (4-module playful bento emblem).
  */
 export function BrandLogo({ className = "w-9 h-9" }: BrandLogoProps) {
   return (
     <div
-      className={`${className} rounded-2xl bg-[#111318] p-1.5 flex items-center justify-center text-white shadow-xs shrink-0`}
+      className={`${className} rounded-[14px] bg-[#231A14] p-1.5 flex items-center justify-center text-white shadow-xs shrink-0`}
       aria-hidden="true"
     >
       <svg viewBox="0 0 256 256" className="w-full h-full" fill="none">

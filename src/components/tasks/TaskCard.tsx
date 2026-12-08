@@ -19,28 +19,6 @@ export function TaskCard({ task }: TaskCardProps) {
   const isPast = mounted && now > 0 ? isTaskPast(dueDate, now) : false
   const isUrgent = mounted && now > 0 ? isTaskUrgent(dueDate, now) : false
 
-  // Status Badge Logic
-  let statusBadge = (
-    <span className="text-[10px] font-bold bg-[#4CD98B] text-[#111318] px-2 py-0.5 rounded-full">
-      Aman
-    </span>
-  )
-
-  if (isPast) {
-    statusBadge = (
-      <span className="text-[10px] font-semibold bg-[#EEF1F6] text-[#6E7485] px-2 py-0.5 rounded-full">
-        Tenggat Lewat
-      </span>
-    )
-  } else if (isUrgent) {
-    statusBadge = (
-      <span className="text-[10px] font-bold bg-[#F05252] text-white px-2 py-0.5 rounded-full shadow-xs">
-        Mendesak
-      </span>
-    )
-  }
-
-  // Format date: "Kam, 20 Nov • 23:59"
   const formattedDate = formatIndonesianDate(dueDate, {
     showDayName: true,
     shortDayName: true,
@@ -52,46 +30,57 @@ export function TaskCard({ task }: TaskCardProps) {
     <button
       type="button"
       onClick={() => setSelectedTaskForDetail(task)}
-      className="w-full h-full flex flex-col justify-between text-left bg-white rounded-[22px] p-4 sm:p-5 border border-[#E4E7F0] shadow-2xs hover:border-[#111318]/30 transition-[transform,border-color] duration-150 cursor-pointer active:scale-[0.98] group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111318]"
+      className={`w-full h-full flex flex-col justify-between text-left rounded-[24px] p-5 border transition-colors duration-150 cursor-pointer active:scale-[0.99] group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F4A00] ${
+        isPast
+          ? "bg-[#FFF1E9] border-[#DBC2B1]/80 opacity-90"
+          : "bg-white border-[#DBC2B1] hover:border-[#8F4A00]"
+      }`}
     >
-      <div>
-        {/* Top Header Row */}
-        <div className="flex items-center justify-between gap-2 mb-2">
-          <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="text-[11px] font-bold bg-[#A8C0FF] text-[#111318] px-2 py-0.5 rounded-full">
-              {task.course?.code || "MK"}
+      <div className="space-y-2.5 w-full">
+        <div className="flex items-center justify-between gap-2 flex-wrap">
+          {isPast ? (
+            <span className="font-label text-xs font-semibold bg-[#DCFCE7] text-[#14532D] px-3 py-1 rounded-full">
+              Tenggat Lewat
             </span>
-          </div>
-          {statusBadge}
+          ) : isUrgent ? (
+            <span className="font-label text-xs font-semibold bg-[#FFDAD6] text-[#93000A] px-3 py-1 rounded-full">
+              Mendesak
+            </span>
+          ) : (
+            <span className="font-label text-xs font-semibold bg-[#FEF3C7] text-[#78350F] px-3 py-1 rounded-full">
+              Aktif
+            </span>
+          )}
+
+          <span className="font-mono text-xs font-medium text-[#554337]">
+            {task.course?.code || "3IA01"}
+          </span>
         </div>
 
-        {/* Task Title */}
-        <h4 className="text-sm font-bold text-[#111318] leading-snug line-clamp-2">
+        <h3 className="font-title text-base sm:text-lg font-semibold text-[#231A14] leading-snug line-clamp-2">
           {task.title}
-        </h4>
+        </h3>
 
-        {/* Instructions snippet */}
-        <p className="text-xs text-[#6E7485] mt-1 line-clamp-2 leading-relaxed">
+        <p className="font-body text-xs sm:text-sm text-[#554337] line-clamp-2 leading-relaxed">
           {task.instructions}
         </p>
       </div>
 
-      {/* Card Footer: Deadline & Link Indicator */}
-      <div className="w-full mt-3 pt-2.5 border-t border-[#E4E7F0]/70 flex items-center justify-between text-xs">
-        <div className="flex items-center gap-1.5 text-[#6E7485]">
-          <Calendar className="w-3.5 h-3.5" strokeWidth={1.75} />
-          <span className="font-medium text-[11px]" suppressHydrationWarning>
-            {formattedDate} • {formattedTime} WIB
+      <div className="w-full mt-4 pt-3 border-t border-[#DBC2B1]/70 flex items-center justify-between gap-2 text-xs">
+        <div className="flex items-center gap-1.5 text-[#554337] min-w-0">
+          <Calendar className="w-3.5 h-3.5 text-[#8F4A00] shrink-0" strokeWidth={1.75} />
+          <span className="font-mono text-xs tabular-nums truncate" suppressHydrationWarning>
+            {formattedDate} • {formattedTime}
           </span>
         </div>
 
-        <div className="flex items-center gap-1 text-[#6E7485] group-hover:text-[#111318] transition-colors">
+        <div className="flex items-center gap-1.5 shrink-0">
           {task.submission_url && (
-            <span className="inline-flex items-center gap-0.5 text-[10px] bg-[#EEF1F6] text-[#111318] px-1.5 py-0.5 rounded-md font-medium">
-              <Link2 className="w-2.5 h-2.5" /> Ada Link
+            <span className="inline-flex items-center gap-1 text-[11px] bg-[#DEE1FF] text-[#001258] px-2.5 py-0.5 rounded-full font-label font-semibold">
+              <Link2 className="w-3 h-3" /> Link
             </span>
           )}
-          <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+          <ChevronRight className="w-4 h-4 text-[#8F4A00] group-hover:translate-x-0.5 transition-transform" />
         </div>
       </div>
     </button>

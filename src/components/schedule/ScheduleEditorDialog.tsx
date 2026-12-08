@@ -107,13 +107,16 @@ export function ScheduleEditorDialog({
     <Sheet open={isOpen} onOpenChange={(open) => !open && !isSubmitting && onClose()}>
       <SheetContent
         side="bottom"
-        className="w-full sm:max-w-lg mx-auto rounded-t-[24px] sm:rounded-[24px] sm:mb-4 p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] max-h-[90dvh] overflow-y-auto overscroll-contain bg-white border border-[#E4E7F0] shadow-2xl"
+        className="w-full sm:max-w-lg mx-auto rounded-t-[32px] sm:rounded-[32px] sm:mb-4 p-6 sm:p-8 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] max-h-[90dvh] overflow-y-auto overscroll-contain bg-white border border-[#DBC2B1] shadow-lg"
       >
-        <SheetHeader className="text-left space-y-1.5">
-          <SheetTitle className="text-lg font-extrabold text-[#111318]">
+        <SheetHeader className="text-left space-y-2">
+          <div className="inline-flex items-center self-start px-3 py-1 rounded-full bg-[#FFEDE3] text-[#2F1400] font-label text-xs font-semibold">
+            Jadwal Kelas 3IA01
+          </div>
+          <SheetTitle className="font-headline text-xl font-bold text-[#231A14]">
             {editingSchedule ? "Edit Jadwal Kuliah" : "Tambah Jadwal Kuliah"}
           </SheetTitle>
-          <SheetDescription className="text-xs text-[#6E7485]">
+          <SheetDescription className="font-body text-xs sm:text-sm text-[#554337]">
             Jadwal statis per semester. Untuk perubahan kelas satu kali pertemuan, posting di tab Info.
           </SheetDescription>
         </SheetHeader>
@@ -121,10 +124,10 @@ export function ScheduleEditorDialog({
         <form onSubmit={form.handleSubmit(onSubmit)} className="mt-5 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[#111318]">Hari Kuliah</label>
+              <label className="font-label text-xs font-semibold text-[#231A14]">Hari Kuliah</label>
               <select
                 {...form.register("day_of_week")}
-                className="w-full h-11 px-3 rounded-[14px] bg-[#EEF1F6] border border-[#E4E7F0] text-sm sm:text-xs font-semibold text-[#111318] focus:outline-none focus:border-[#111318]"
+                className="w-full h-11 px-3.5 rounded-[16px] bg-[#FFF1E9] border border-[#DBC2B1] font-label text-sm sm:text-xs font-semibold text-[#231A14] focus:outline-none focus:border-[#8F4A00]"
               >
                 {DAY_OPTIONS.map((d) => (
                   <option key={d.value} value={d.value}>
@@ -135,10 +138,10 @@ export function ScheduleEditorDialog({
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[#111318]">Mata Kuliah</label>
+              <label className="font-label text-xs font-semibold text-[#231A14]">Mata Kuliah</label>
               <select
                 {...form.register("course_id")}
-                className="w-full h-11 px-3 rounded-[14px] bg-[#EEF1F6] border border-[#E4E7F0] text-sm sm:text-xs font-semibold text-[#111318] focus:outline-none focus:border-[#111318]"
+                className="w-full h-11 px-3.5 rounded-[16px] bg-[#FFF1E9] border border-[#DBC2B1] font-label text-sm sm:text-xs font-semibold text-[#231A14] focus:outline-none focus:border-[#8F4A00]"
               >
                 <option value="">Pilih Mata Kuliah...</option>
                 {courses.map((c) => (
@@ -148,74 +151,74 @@ export function ScheduleEditorDialog({
                 ))}
               </select>
               {form.formState.errors.course_id && (
-                <p className="text-[11px] text-[#F05252]">{form.formState.errors.course_id.message}</p>
+                <p className="text-xs text-[#BA1A1A]">{form.formState.errors.course_id.message}</p>
               )}
             </div>
           </div>
 
           {selectedCourse && (
-            <div className="rounded-xl bg-[#F6F7FB] border border-[#E4E7F0] px-3 py-2 flex items-center gap-2 text-xs text-[#6E7485]">
-              <User className="w-3.5 h-3.5 shrink-0" />
-              <span className="truncate">
-                Dosen: <strong className="text-[#111318]">{selectedCourse.lecturer_name || "Belum diisi"}</strong>
+            <div className="rounded-[16px] bg-[#FFF8F5] border border-[#DBC2B1] px-3.5 py-2.5 flex items-center gap-2 text-xs text-[#554337]">
+              <User className="w-4 h-4 text-[#8F4A00] shrink-0" />
+              <span className="truncate font-body">
+                Dosen: <strong className="text-[#231A14]">{selectedCourse.lecturer_name || "Belum diisi"}</strong>
               </span>
             </div>
           )}
 
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[#111318]">Jam Mulai</label>
+              <label className="font-label text-xs font-semibold text-[#231A14]">Jam Mulai</label>
               <Input
                 type="time"
                 {...form.register("start_time")}
-                className="h-11 rounded-[14px] bg-[#F6F7FB] border-[#E4E7F0] text-base sm:text-sm"
+                className="h-11 px-3.5 rounded-[16px] bg-[#FFF1E9] border-[#DBC2B1] text-base sm:text-sm text-[#231A14] focus-visible:border-[#8F4A00] focus-visible:ring-0"
               />
               {form.formState.errors.start_time && (
-                <p className="text-[11px] text-[#F05252]">{form.formState.errors.start_time.message}</p>
+                <p className="text-xs text-[#BA1A1A]">{form.formState.errors.start_time.message}</p>
               )}
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[#111318]">Jam Selesai</label>
+              <label className="font-label text-xs font-semibold text-[#231A14]">Jam Selesai</label>
               <Input
                 type="time"
                 {...form.register("end_time")}
-                className="h-11 rounded-[14px] bg-[#F6F7FB] border-[#E4E7F0] text-base sm:text-sm"
+                className="h-11 px-3.5 rounded-[16px] bg-[#FFF1E9] border-[#DBC2B1] text-base sm:text-sm text-[#231A14] focus-visible:border-[#8F4A00] focus-visible:ring-0"
               />
               {form.formState.errors.end_time && (
-                <p className="text-[11px] text-[#F05252]">{form.formState.errors.end_time.message}</p>
+                <p className="text-xs text-[#BA1A1A]">{form.formState.errors.end_time.message}</p>
               )}
             </div>
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-bold text-[#111318]">Ruangan / Lab</label>
+            <label className="font-label text-xs font-semibold text-[#231A14]">Ruangan / Lab</label>
             <Input
               placeholder="Contoh: Lab Komputer 2 / Ruang 302"
               {...form.register("room")}
-              className="h-11 rounded-[14px] bg-[#F6F7FB] border-[#E4E7F0] text-base sm:text-sm"
+              className="h-11 px-3.5 rounded-[16px] bg-[#FFF1E9] border-[#DBC2B1] text-base sm:text-sm text-[#231A14] focus-visible:border-[#8F4A00] focus-visible:ring-0"
             />
             {form.formState.errors.room && (
-              <p className="text-[11px] text-[#F05252]">{form.formState.errors.room.message}</p>
+              <p className="text-xs text-[#BA1A1A]">{form.formState.errors.room.message}</p>
             )}
           </div>
 
-          <div className="pt-2 flex items-center gap-2.5">
+          <div className="pt-3 flex items-center gap-3">
             <Button
               type="button"
               variant="outline"
               disabled={isSubmitting}
               onClick={onClose}
-              className="flex-1 min-h-[44px] rounded-full border-[#E4E7F0] bg-[#EEF1F6] text-xs font-bold text-[#111318] disabled:opacity-60"
+              className="flex-1 min-h-[46px] rounded-full border-[#DBC2B1] bg-[#FFF1E9] hover:bg-[#FFEDE3] font-label text-xs sm:text-sm font-semibold text-[#231A14] disabled:opacity-60 cursor-pointer"
             >
               Batal
             </Button>
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="flex-1 min-h-[44px] rounded-full bg-[#111318] hover:bg-[#111318]/90 text-white text-xs font-bold flex items-center justify-center gap-1.5 disabled:opacity-60"
+              className="flex-1 min-h-[46px] rounded-full bg-[#231A14] hover:bg-[#8F4A00] text-white font-label text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 disabled:opacity-60 cursor-pointer"
             >
-              {isSubmitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+              {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
               <span>
                 {isSubmitting
                   ? "Menyimpan..."
