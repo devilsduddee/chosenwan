@@ -41,6 +41,7 @@ export function ScheduleEditorDialog({
 }: ScheduleEditorDialogProps) {
   const { courses, currentUser, addSchedule, updateSchedule } = usePortalStore()
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [showDiscardConfirm, setShowDiscardConfirm] = useState(false)
 
   const form = useForm<ScheduleFormValues>({
     resolver: zodResolver(scheduleFormSchema),
@@ -58,6 +59,7 @@ export function ScheduleEditorDialog({
 
   useEffect(() => {
     if (!isOpen) return
+    setShowDiscardConfirm(false)
     if (editingSchedule) {
       form.reset({
         course_id: editingSchedule.course_id,
@@ -103,8 +105,18 @@ export function ScheduleEditorDialog({
     }
   }
 
+  const handleRequestClose = () => {
+    if (isSubmitting) return
+    if (form.formState.isDirty && !showDiscardConfirm) {
+      setShowDiscardConfirm(true)
+      return
+    }
+    setShowDiscardConfirm(false)
+    onClose()
+  }
+
   return (
-    <Sheet open={isOpen} onOpenChange={(open) => !open && !isSubmitting && onClose()}>
+    <Sheet open={isOpen} onOpenChange={(open) => !open && handleRequestClose()}>
       <SheetContent
         side="bottom"
         className="w-full sm:max-w-lg mx-auto rounded-t-[32px] sm:rounded-[32px] sm:mb-4 p-6 sm:p-8 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] max-h-[90dvh] overflow-y-auto overscroll-contain bg-white border border-[#DBC2B1] shadow-lg"
@@ -121,11 +133,42 @@ export function ScheduleEditorDialog({
           </SheetDescription>
         </SheetHeader>
 
+        {showDiscardConfirm && (
+          <div
+            role="alert"
+            className="mt-4 rounded-[20px] bg-[#FEF3C7] border border-[#924C00]/30 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          >
+            <p className="font-body text-xs text-[#78350F] leading-relaxed">
+              Perubahan jadwal belum disimpan. Tutup dan buang perubahan ini?
+            </p>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setShowDiscardConfirm(false)}
+                className="min-h-[44px] px-4 rounded-full bg-white text-[#231A14] font-label text-xs font-semibold cursor-pointer"
+              >
+                Lanjut Edit
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowDiscardConfirm(false)
+                  onClose()
+                }}
+                className="min-h-[44px] px-4 rounded-full bg-[#BA1A1A] text-white font-label text-xs font-semibold cursor-pointer"
+              >
+                Ya, Buang
+              </button>
+            </div>
+          </div>
+        )}
+
         <form onSubmit={form.handleSubmit(onSubmit)} className="mt-5 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <label className="font-label text-xs font-semibold text-[#231A14]">Hari Kuliah</label>
+              <label htmlFor="sched-day" className="font-label text-xs font-semibold text-[#231A14] block">Hari Kuliah</label>
               <select
+                id="sched-day"
                 {...form.register("day_of_week")}
                 className="w-full h-11 px-3.5 rounded-[16px] bg-[#FFF1E9] border border-[#DBC2B1] font-label text-sm sm:text-xs font-semibold text-[#231A14] focus:outline-none focus:border-[#8F4A00]"
               >
@@ -138,8 +181,9 @@ export function ScheduleEditorDialog({
             </div>
 
             <div className="space-y-1.5">
-              <label className="font-label text-xs font-semibold text-[#231A14]">Mata Kuliah</label>
+              <label htmlFor="sched-course" className="font-label text-xs font-semibold text-[#231A14] block">Mata Kuliah</label>
               <select
+                id="sched-course"
                 {...form.register("course_id")}
                 className="w-full h-11 px-3.5 rounded-[16px] bg-[#FFF1E9] border border-[#DBC2B1] font-label text-sm sm:text-xs font-semibold text-[#231A14] focus:outline-none focus:border-[#8F4A00]"
               >
@@ -167,8 +211,9 @@ export function ScheduleEditorDialog({
 
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <label className="font-label text-xs font-semibold text-[#231A14]">Jam Mulai</label>
+              <label htmlFor="sched-start" className="font-label text-xs font-semibold text-[#231A14] block">Jam Mulai</label>
               <Input
+                id="sched-start"
                 type="time"
                 {...form.register("start_time")}
                 className="h-11 px-3.5 rounded-[16px] bg-[#FFF1E9] border-[#DBC2B1] text-base sm:text-sm text-[#231A14] focus-visible:border-[#8F4A00] focus-visible:ring-0"
@@ -179,8 +224,9 @@ export function ScheduleEditorDialog({
             </div>
 
             <div className="space-y-1.5">
-              <label className="font-label text-xs font-semibold text-[#231A14]">Jam Selesai</label>
+              <label htmlFor="sched-end" className="font-label text-xs font-semibold text-[#231A14] block">Jam Selesai</label>
               <Input
+                id="sched-end"
                 type="time"
                 {...form.register("end_time")}
                 className="h-11 px-3.5 rounded-[16px] bg-[#FFF1E9] border-[#DBC2B1] text-base sm:text-sm text-[#231A14] focus-visible:border-[#8F4A00] focus-visible:ring-0"
@@ -192,8 +238,9 @@ export function ScheduleEditorDialog({
           </div>
 
           <div className="space-y-1.5">
-            <label className="font-label text-xs font-semibold text-[#231A14]">Ruangan / Lab</label>
+            <label htmlFor="sched-room" className="font-label text-xs font-semibold text-[#231A14] block">Ruangan / Lab</label>
             <Input
+              id="sched-room"
               placeholder="Contoh: Lab Komputer 2 / Ruang 302"
               {...form.register("room")}
               className="h-11 px-3.5 rounded-[16px] bg-[#FFF1E9] border-[#DBC2B1] text-base sm:text-sm text-[#231A14] focus-visible:border-[#8F4A00] focus-visible:ring-0"
@@ -208,7 +255,7 @@ export function ScheduleEditorDialog({
               type="button"
               variant="outline"
               disabled={isSubmitting}
-              onClick={onClose}
+              onClick={handleRequestClose}
               className="flex-1 min-h-[46px] rounded-full border-[#DBC2B1] bg-[#FFF1E9] hover:bg-[#FFEDE3] font-label text-xs sm:text-sm font-semibold text-[#231A14] disabled:opacity-60 cursor-pointer"
             >
               Batal

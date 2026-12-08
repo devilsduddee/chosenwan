@@ -28,11 +28,11 @@ export function TopHeader() {
       : "Semester Ganjil 3IA01"
 
   const tabHeadingMap = {
-    overview: userRole === "guest" ? "Portal Publik 3IA01" : `Dashboard ${currentUser.name}`,
-    tasks: "Deadline Tugas Kelas 3IA01",
-    info: "Info Terbaru Dosen & Kampus",
-    schedule: "Jadwal Mingguan Kelas 3IA01",
-    publisher: "Kelola Konten & Pengurus 3IA01",
+    overview: userRole === "guest" ? "Ringkasan 3IA01" : `Ringkasan ${currentUser.name}`,
+    tasks: "Deadline Tugas",
+    info: "Info Dosen & Kampus",
+    schedule: "Jadwal 3IA01",
+    publisher: "Kelola & Draft",
   }
 
   const roleLabel =
@@ -101,14 +101,15 @@ export function TopHeader() {
                   <button
                     type="button"
                     onClick={() => setActiveTab(activeTab === "publisher" ? "overview" : "publisher")}
-                    aria-label="Buka Panel Kelola Publisher"
-                    className={`lg:hidden w-11 h-11 rounded-full border flex items-center justify-center transition-[transform,background-color] duration-150 active:scale-[0.97] cursor-pointer ${
+                    aria-label="Buka Kelola & Draft"
+                    className={`lg:hidden min-h-[44px] px-3 rounded-full border inline-flex items-center gap-1.5 font-label text-xs font-semibold transition-[transform,background-color] duration-150 active:scale-[0.97] cursor-pointer ${
                       activeTab === "publisher"
                         ? "bg-[#FFEDE3] border-[#8F4A00] text-[#8F4A00]"
                         : "bg-white border-[#DBC2B1] text-[#554337]"
                     }`}
                   >
-                    <SlidersHorizontal className="w-4 h-4" strokeWidth={2} />
+                    <SlidersHorizontal className="w-4 h-4 shrink-0" strokeWidth={2} />
+                    <span className="hidden sm:inline">Kelola</span>
                   </button>
 
                   <button

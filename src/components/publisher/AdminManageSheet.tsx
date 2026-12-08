@@ -9,6 +9,7 @@ import {
   resetClassAccountPasswordAction,
 } from "@/lib/actions/admin"
 import { Course } from "@/types"
+import { AdminAccountsPanel, AdminAccountRow } from "@/components/publisher/AdminAccountsPanel"
 import {
   Sheet,
   SheetContent,
@@ -19,14 +20,7 @@ import {
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { toast } from "sonner"
-import { BookOpen, KeyRound, Loader2, Plus, Users, Edit3 } from "lucide-react"
-
-interface AccountRow {
-  id: string
-  name: string
-  role: "member" | "pj" | "ketua_kelas"
-  createdAt: string
-}
+import { BookOpen, Loader2, Plus, Users, Edit3 } from "lucide-react"
 
 interface AdminManageSheetProps {
   isOpen: boolean
@@ -36,7 +30,7 @@ interface AdminManageSheetProps {
 export function AdminManageSheet({ isOpen, onClose }: AdminManageSheetProps) {
   const { courses, refreshData } = usePortalStore()
   const [tab, setTab] = useState<"courses" | "accounts">("courses")
-  const [accounts, setAccounts] = useState<AccountRow[]>([])
+  const [accounts, setAccounts] = useState<AdminAccountRow[]>([])
   const [loadingAccounts, setLoadingAccounts] = useState(false)
   const [submitting, setSubmitting] = useState(false)
 
@@ -44,13 +38,6 @@ export function AdminManageSheet({ isOpen, onClose }: AdminManageSheetProps) {
   const [editingCourse, setEditingCourse] = useState<Course | null>(null)
   const [courseName, setCourseName] = useState("")
   const [courseLecturer, setCourseLecturer] = useState("")
-
-  // Account state
-  const [newUsername, setNewUsername] = useState("")
-  const [newPassword, setNewPassword] = useState("")
-  const [newRole, setNewRole] = useState<"member" | "pj">("member")
-  const [resetTargetId, setResetTargetId] = useState<string | null>(null)
-  const [resetPasswordVal, setResetPasswordVal] = useState("")
 
   const loadAccounts = useCallback(async () => {
     setLoadingAccounts(true)
@@ -92,40 +79,36 @@ export function AdminManageSheet({ isOpen, onClose }: AdminManageSheetProps) {
     }
   }
 
-  const handleCreateAccount = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (submitting) return
+  const handleCreateAccount = async (payload: {
+    name: string
+    password: string
+    role: "member" | "pj"
+  }): Promise<boolean> => {
+    if (submitting) return false
     setSubmitting(true)
     try {
-      await createClassAccountAction({
-        name: newUsername,
-        password: newPassword,
-        role: newRole,
-      })
-      toast.success(`Akun ${newUsername} berhasil dibuat`)
-      setNewUsername("")
-      setNewPassword("")
+      await createClassAccountAction(payload)
+      toast.success(`Akun ${payload.name} berhasil dibuat`)
       await loadAccounts()
+      return true
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Gagal membuat akun")
+      return false
     } finally {
       setSubmitting(false)
     }
   }
 
-  const handleResetPassword = async (accountId: string) => {
-    if (submitting) return
+  const handleResetPassword = async (accountId: string, newPassword: string): Promise<boolean> => {
+    if (submitting) return false
     setSubmitting(true)
     try {
-      const updated = await resetClassAccountPasswordAction({
-        accountId,
-        newPassword: resetPasswordVal,
-      })
+      const updated = await resetClassAccountPasswordAction({ accountId, newPassword })
       toast.success(`Kata sandi ${updated.name} berhasil direset`)
-      setResetTargetId(null)
-      setResetPasswordVal("")
+      return true
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Gagal mereset kata sandi")
+      return false
     } finally {
       setSubmitting(false)
     }
@@ -151,7 +134,7 @@ export function AdminManageSheet({ isOpen, onClose }: AdminManageSheetProps) {
           <button
             type="button"
             onClick={() => setTab("courses")}
-            className={`min-h-[42px] rounded-full font-label text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer ${
+            className={`min-h-[44px] rounded-full font-label text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer ${
               tab === "courses" ? "bg-[#231A14] text-white" : "text-[#554337]"
             }`}
           >
@@ -161,7 +144,7 @@ export function AdminManageSheet({ isOpen, onClose }: AdminManageSheetProps) {
           <button
             type="button"
             onClick={() => setTab("accounts")}
-            className={`min-h-[42px] rounded-full font-label text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer ${
+            className={`min-h-[44px] rounded-full font-label text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer ${
               tab === "accounts" ? "bg-[#231A14] text-white" : "text-[#554337]"
             }`}
           >
@@ -176,19 +159,31 @@ export function AdminManageSheet({ isOpen, onClose }: AdminManageSheetProps) {
               <p className="font-title text-xs font-semibold text-[#231A14]">
                 {editingCourse ? `Edit: ${editingCourse.name}` : "Tambah Mata Kuliah Baru"}
               </p>
-              <Input
-                placeholder="Nama mata kuliah (misal: Pemrograman Web)"
-                value={courseName}
-                onChange={(e) => setCourseName(e.target.value)}
-                required
-                className="h-11 px-3.5 rounded-[16px] bg-white border-[#DBC2B1] text-base sm:text-xs"
-              />
-              <Input
-                placeholder="Nama dosen pengampu (opsional)"
-                value={courseLecturer}
-                onChange={(e) => setCourseLecturer(e.target.value)}
-                className="h-11 px-3.5 rounded-[16px] bg-white border-[#DBC2B1] text-base sm:text-xs"
-              />
+              <div className="space-y-1">
+                <label htmlFor="admin-course-name" className="font-label text-xs font-semibold text-[#231A14] block">
+                  Nama Mata Kuliah
+                </label>
+                <Input
+                  id="admin-course-name"
+                  placeholder="Misal: Pemrograman Web"
+                  value={courseName}
+                  onChange={(e) => setCourseName(e.target.value)}
+                  required
+                  className="h-11 px-3.5 rounded-[16px] bg-white border-[#DBC2B1] text-base sm:text-xs"
+                />
+              </div>
+              <div className="space-y-1">
+                <label htmlFor="admin-course-lecturer" className="font-label text-xs font-semibold text-[#231A14] block">
+                  Dosen Pengampu (Opsional)
+                </label>
+                <Input
+                  id="admin-course-lecturer"
+                  placeholder="Nama dosen pengampu"
+                  value={courseLecturer}
+                  onChange={(e) => setCourseLecturer(e.target.value)}
+                  className="h-11 px-3.5 rounded-[16px] bg-white border-[#DBC2B1] text-base sm:text-xs"
+                />
+              </div>
               <div className="flex gap-2">
                 {editingCourse && (
                   <Button
@@ -246,98 +241,13 @@ export function AdminManageSheet({ isOpen, onClose }: AdminManageSheetProps) {
             </div>
           </div>
         ) : (
-          <div className="mt-4 space-y-4">
-            <form onSubmit={handleCreateAccount} className="space-y-3 bg-[#FFF8F5] p-4 rounded-[20px] border border-[#DBC2B1]">
-              <p className="font-title text-xs font-semibold text-[#231A14]">Buat Akun Anggota / PJ</p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <Input
-                  placeholder="Username (misal: andi)"
-                  value={newUsername}
-                  onChange={(e) => setNewUsername(e.target.value)}
-                  required
-                  className="h-11 px-3.5 rounded-[16px] bg-white border-[#DBC2B1] text-base sm:text-xs"
-                />
-                <select
-                  value={newRole}
-                  onChange={(e) => setNewRole(e.target.value as "member" | "pj")}
-                  className="h-11 px-3.5 rounded-[16px] bg-white border border-[#DBC2B1] font-label text-sm sm:text-xs font-semibold text-[#231A14]"
-                >
-                  <option value="member">Anggota Kelas (Read-Only)</option>
-                  <option value="pj">PJ Matkul (Publisher)</option>
-                </select>
-              </div>
-              <Input
-                type="password"
-                placeholder="Kata sandi awal (minimal 6 karakter)"
-                value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)}
-                required
-                className="h-11 px-3.5 rounded-[16px] bg-white border-[#DBC2B1] text-base sm:text-xs"
-              />
-              <Button
-                type="submit"
-                disabled={submitting}
-                className="w-full min-h-[44px] rounded-full bg-[#231A14] hover:bg-[#8F4A00] text-white font-label text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
-              >
-                {submitting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Plus className="w-3.5 h-3.5" />}
-                <span>Buat Akun</span>
-              </Button>
-            </form>
-
-            {loadingAccounts ? (
-              <p className="font-body text-xs text-[#554337] text-center py-4">Memuat daftar akun...</p>
-            ) : (
-              <div className="space-y-2">
-                {accounts.map((acc) => (
-                  <div key={acc.id} className="p-3.5 rounded-[18px] border border-[#DBC2B1] bg-white space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="min-w-0">
-                        <p className="font-title text-xs font-semibold text-[#231A14] truncate">{acc.name}</p>
-                        <p className="font-label text-[11px] text-[#8F4A00] uppercase font-semibold">
-                          {acc.role === "ketua_kelas"
-                            ? "Ketua Kelas"
-                            : acc.role === "pj"
-                            ? "PJ Matkul"
-                            : "Anggota"}
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setResetTargetId(resetTargetId === acc.id ? null : acc.id)
-                          setResetPasswordVal("")
-                        }}
-                        className="min-h-[44px] px-3.5 rounded-full bg-[#FFF1E9] hover:bg-[#FFEDE3] text-[#231A14] font-label text-xs font-semibold inline-flex items-center gap-1 shrink-0 cursor-pointer"
-                      >
-                        <KeyRound className="w-3.5 h-3.5 text-[#8F4A00]" />
-                        <span>Reset Sandi</span>
-                      </button>
-                    </div>
-
-                    {resetTargetId === acc.id && (
-                      <div className="flex items-center gap-2 pt-1">
-                        <Input
-                          type="password"
-                          placeholder="Kata sandi baru (min 6 karakter)"
-                          value={resetPasswordVal}
-                          onChange={(e) => setResetPasswordVal(e.target.value)}
-                          className="h-11 px-3.5 rounded-[16px] bg-[#FFF8F5] border-[#DBC2B1] text-base sm:text-xs"
-                        />
-                        <Button
-                          type="button"
-                          disabled={submitting || resetPasswordVal.length < 6}
-                          onClick={() => handleResetPassword(acc.id)}
-                          className="min-h-[44px] px-4 rounded-full bg-[#231A14] hover:bg-[#8F4A00] text-white font-label text-xs font-semibold shrink-0 cursor-pointer"
-                        >
-                          Simpan
-                        </Button>
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
+          <AdminAccountsPanel
+            accounts={accounts}
+            loadingAccounts={loadingAccounts}
+            submitting={submitting}
+            onCreateAccount={handleCreateAccount}
+            onResetPassword={handleResetPassword}
+          />
         )}
       </SheetContent>
     </Sheet>

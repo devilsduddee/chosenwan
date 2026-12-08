@@ -55,11 +55,15 @@ export function AnnouncementDetailSheet({
     ? announcement.source_url
     : null
 
-  const handleCopyWhatsApp = () => {
-    navigator.clipboard.writeText(buildAnnouncementWhatsAppText(announcement))
-    setCopied(true)
-    toast.success("Info berhasil disalin untuk WhatsApp!")
-    setTimeout(() => setCopied(false), 2000)
+  const handleCopyWhatsApp = async () => {
+    try {
+      await navigator.clipboard.writeText(buildAnnouncementWhatsAppText(announcement))
+      setCopied(true)
+      toast.success("Info berhasil disalin untuk WhatsApp!")
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      toast.error("Gagal menyalin otomatis. Silakan salin info secara manual.")
+    }
   }
 
   return (

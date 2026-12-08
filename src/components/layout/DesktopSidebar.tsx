@@ -6,9 +6,9 @@ import { usePortalStore } from "@/lib/portal-store"
 import { BrandLogo } from "@/components/layout/BrandLogo"
 import { ActiveTab } from "@/types"
 import {
+  ArrowUpRight,
   CalendarDays,
   CheckSquare,
-  Globe,
   LayoutDashboard,
   LogIn,
   LogOut,
@@ -108,19 +108,20 @@ export function DesktopSidebar() {
               <span className="truncate">Upload Info / Tugas</span>
             </button>
           )}
-
-          <Link
-            href="/"
-            className="w-full min-h-[44px] flex items-center gap-3 px-4 py-2.5 rounded-full text-[#554337] hover:bg-[#FFF1E9] hover:text-[#231A14] font-label text-sm font-semibold transition-colors duration-150"
-          >
-            <Globe className="w-4 h-4 shrink-0" strokeWidth={1.75} />
-            <span className="truncate">Halaman Publik</span>
-          </Link>
         </nav>
       </div>
 
-      {/* User Profile Card */}
-      <div className="rounded-[24px] bg-[#FFF1E9] p-4 space-y-3 border border-[#DBC2B1]/60">
+      {/* Bottom: External Link to Landing & User Profile Card */}
+      <div className="space-y-3">
+        <Link
+          href="/"
+          className="w-full min-h-[44px] flex items-center justify-between gap-2 px-4 py-2 rounded-full border border-[#DBC2B1]/80 bg-[#FFF8F5] text-[#554337] hover:bg-[#FFF1E9] hover:text-[#231A14] font-label text-xs font-semibold transition-colors duration-150"
+        >
+          <span className="truncate">Ke Beranda Landing</span>
+          <ArrowUpRight className="w-4 h-4 shrink-0 text-[#8F4A00]" strokeWidth={1.75} />
+        </Link>
+
+        <div className="rounded-[24px] bg-[#FFF1E9] p-4 space-y-3 border border-[#DBC2B1]/60">
         <div className="flex items-center gap-3 min-w-0">
           <div className="w-10 h-10 rounded-full bg-[#8F4A00] text-white font-headline text-sm font-bold flex items-center justify-center shrink-0">
             {initials}
@@ -151,6 +152,7 @@ export function DesktopSidebar() {
             <span>Keluar Sesi</span>
           </button>
         )}
+        </div>
       </div>
     </aside>
   )

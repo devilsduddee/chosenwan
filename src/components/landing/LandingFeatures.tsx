@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useState } from "react"
+import Link from "next/link"
 import { usePortalStore } from "@/lib/portal-store"
 import { useCurrentTime } from "@/lib/use-current-time"
 import { formatIndonesianDate } from "@/lib/date-utils"
@@ -192,93 +193,106 @@ export function LandingFeatures() {
         </BlurFade>
 
         {filteredEvents.length > 0 ? (
-          <div className={`grid ${eventGridCols} gap-5 items-stretch`}>
-            {filteredEvents.slice(0, 6).map((item) => {
-              const theme =
-                item.category_type === "ACADEMIC"
-                  ? {
-                      cardBg: "bg-[#DEE1FF]",
-                      textColor: "text-[#001258]",
-                      badgeLabel: "Akademik",
-                      iconColor: "text-[#3B54C5]",
-                      Icon: School,
-                    }
-                  : item.category_type === "COMPETITION"
-                  ? {
-                      cardBg: "bg-[#F1DAFF]",
-                      textColor: "text-[#2D004F]",
-                      badgeLabel: "Info Lomba",
-                      iconColor: "text-[#7C3BB3]",
-                      Icon: Trophy,
-                    }
-                  : {
-                      cardBg: "bg-[#FFEDE3]",
-                      textColor: "text-[#2F1400]",
-                      badgeLabel: "Berita Kampus",
-                      iconColor: "text-[#8F4A00]",
-                      Icon: Megaphone,
-                    }
+          <div className="space-y-6">
+            <div className={`grid ${eventGridCols} gap-5 items-stretch`}>
+              {filteredEvents.slice(0, 6).map((item) => {
+                const theme =
+                  item.category_type === "ACADEMIC"
+                    ? {
+                        cardBg: "bg-[#DEE1FF]",
+                        textColor: "text-[#001258]",
+                        badgeLabel: "Akademik",
+                        iconColor: "text-[#3B54C5]",
+                        Icon: School,
+                      }
+                    : item.category_type === "COMPETITION"
+                    ? {
+                        cardBg: "bg-[#F1DAFF]",
+                        textColor: "text-[#2D004F]",
+                        badgeLabel: "Info Lomba",
+                        iconColor: "text-[#7C3BB3]",
+                        Icon: Trophy,
+                      }
+                    : {
+                        cardBg: "bg-[#FFEDE3]",
+                        textColor: "text-[#2F1400]",
+                        badgeLabel: "Berita Kampus",
+                        iconColor: "text-[#8F4A00]",
+                        Icon: Megaphone,
+                      }
 
-              const poster = item.poster_url && isSafePosterSrc(item.poster_url) ? item.poster_url : null
-              const dateLabel = formatIndonesianDate(item.event_date || item.created_at, {
-                shortMonth: true,
-                showYear: true,
-              })
-              const Icon = theme.Icon
+                const poster = item.poster_url && isSafePosterSrc(item.poster_url) ? item.poster_url : null
+                const dateLabel = formatIndonesianDate(item.event_date || item.created_at, {
+                  shortMonth: true,
+                  showYear: true,
+                })
+                const Icon = theme.Icon
 
-              return (
-                <article
-                  key={item.id}
-                  className={`h-full rounded-[24px] ${theme.cardBg} p-5 sm:p-6 flex flex-col justify-between gap-4`}
-                >
-                  <div className="flex flex-col gap-3.5">
-                    {poster && (
-                      <div className="rounded-[16px] overflow-hidden bg-white aspect-video">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={poster}
-                          alt={`Poster ${item.title}`}
-                          width={640}
-                          height={360}
-                          className="w-full h-full object-cover"
-                        />
+                return (
+                  <article
+                    key={item.id}
+                    className={`h-full rounded-[24px] ${theme.cardBg} p-5 sm:p-6 flex flex-col justify-between gap-4`}
+                  >
+                    <div className="flex flex-col gap-3.5">
+                      {poster && (
+                        <div className="rounded-[16px] overflow-hidden bg-white aspect-video">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={poster}
+                            alt={`Poster ${item.title}`}
+                            width={640}
+                            height={360}
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                      )}
+
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white ${theme.textColor} font-label text-xs font-semibold`}>
+                          <Icon className={`w-3.5 h-3.5 ${theme.iconColor}`} strokeWidth={2} />
+                          <span>{theme.badgeLabel}</span>
+                        </span>
+                        <span className={`font-label text-xs font-semibold ${theme.textColor} tabular-nums inline-flex items-center gap-1`}>
+                          <CalendarDays className="w-3.5 h-3.5" strokeWidth={1.75} />
+                          {dateLabel}
+                        </span>
                       </div>
-                    )}
 
-                    <div className="flex items-center justify-between gap-2 flex-wrap">
-                      <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white ${theme.textColor} font-label text-xs font-semibold`}>
-                        <Icon className={`w-3.5 h-3.5 ${theme.iconColor}`} strokeWidth={2} />
-                        <span>{theme.badgeLabel}</span>
-                      </span>
-                      <span className={`font-label text-xs font-semibold ${theme.textColor} tabular-nums inline-flex items-center gap-1`}>
-                        <CalendarDays className="w-3.5 h-3.5" strokeWidth={1.75} />
-                        {dateLabel}
-                      </span>
+                      <h3 className={`font-title text-lg font-semibold leading-snug ${theme.textColor}`}>
+                        {item.title}
+                      </h3>
+                      <p className={`font-body text-sm ${theme.textColor}/90 line-clamp-3 leading-relaxed`}>
+                        {item.content}
+                      </p>
                     </div>
 
-                    <h3 className={`font-title text-lg font-semibold leading-snug ${theme.textColor}`}>
-                      {item.title}
-                    </h3>
-                    <p className={`font-body text-sm ${theme.textColor}/90 line-clamp-3 leading-relaxed`}>
-                      {item.content}
-                    </p>
-                  </div>
+                    <footer className="flex items-center justify-between gap-3 pt-2 border-t border-black/10">
+                      <span className={`font-label text-xs font-semibold ${theme.textColor} truncate`}>
+                        {item.course?.name || (item.source_url ? "Tersedia tautan sumber" : "Info Resmi 3IA01")}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setDetailAnnouncement(item)}
+                        className="min-h-[44px] inline-flex items-center justify-center px-4 rounded-full bg-[#231A14] text-white hover:bg-[#8F4A00] transition-[transform,background-color] duration-150 ease-[var(--ease-out)] active:scale-[0.97] font-label text-xs font-semibold shrink-0 cursor-pointer"
+                      >
+                        Baca Rincian
+                      </button>
+                    </footer>
+                  </article>
+                )
+              })}
+            </div>
 
-                  <footer className="flex items-center justify-between gap-3 pt-2 border-t border-black/10">
-                    <span className={`font-label text-xs font-semibold ${theme.textColor} truncate`}>
-                      {item.course?.name || (item.source_url ? "Tersedia tautan sumber" : "Info Resmi 3IA01")}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setDetailAnnouncement(item)}
-                      className="min-h-[44px] inline-flex items-center justify-center px-4 rounded-full bg-[#231A14] text-white hover:bg-[#8F4A00] transition-[transform,background-color] duration-150 ease-[var(--ease-out)] active:scale-[0.97] font-label text-xs font-semibold shrink-0 cursor-pointer"
-                    >
-                      Baca Rincian
-                    </button>
-                  </footer>
-                </article>
-              )
-            })}
+            {filteredEvents.length > 6 && (
+              <div className="flex justify-center">
+                <Link
+                  href="/portal?tab=info"
+                  className="min-h-[44px] px-6 rounded-full bg-white border border-[#DBC2B1] hover:bg-[#FFF1E9] text-[#231A14] font-label text-sm font-semibold inline-flex items-center justify-center transition-colors active:scale-[0.97]"
+                >
+                  Lihat Semua {filteredEvents.length} Info di Portal
+                </Link>
+              </div>
+            )}
           </div>
         ) : (
           <div className="rounded-[24px] bg-[#FFF1E9] border border-[#DBC2B1] p-7 text-center">

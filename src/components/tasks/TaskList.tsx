@@ -14,10 +14,20 @@ import { TaskDetailSheet } from "@/components/tasks/TaskDetailSheet"
 import { CheckCircle2, Lock, ArrowRight, CalendarDays, Megaphone } from "lucide-react"
 
 export function TaskList() {
-  const { tasks, searchQuery, selectedCourseFilter, userRole, isTasksGated, setActiveTab } =
-    usePortalStore()
+  const {
+    tasks,
+    searchQuery,
+    setSearchQuery,
+    selectedCourseFilter,
+    setSelectedCourseFilter,
+    userRole,
+    isTasksGated,
+    setActiveTab,
+  } = usePortalStore()
   const { now, mounted } = useCurrentTime()
   const [statusFilter, setStatusFilter] = useState<TaskStatusFilter>("ALL")
+  const hasActiveFilter =
+    Boolean(searchQuery.trim()) || selectedCourseFilter !== "ALL" || statusFilter !== "ALL"
 
   const publishedSorted = useMemo(() => {
     return tasks
@@ -169,7 +179,7 @@ export function TaskList() {
         {filtered.length > 0 ? (
           filtered.map((task) => <TaskCard key={task.id} task={task} />)
         ) : (
-          <div className="md:col-span-2 bg-white rounded-[24px] p-8 border border-[#DBC2B1] text-center space-y-2.5">
+          <div className="md:col-span-2 bg-white rounded-[24px] p-8 border border-[#DBC2B1] text-center space-y-3">
             <div className="w-12 h-12 rounded-full bg-[#DCFCE7] text-[#14532D] flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-6 h-6" strokeWidth={2} />
             </div>
@@ -177,8 +187,23 @@ export function TaskList() {
               Tidak Ada Tugas Ditemukan
             </h3>
             <p className="font-body text-xs sm:text-sm text-[#554337] max-w-xs mx-auto leading-relaxed">
-              Tidak ada tugas yang cocok dengan filter atau kata kunci ini.
+              {hasActiveFilter
+                ? "Tidak ada tugas yang cocok dengan filter atau kata kunci pencarian saat ini."
+                : "Belum ada tugas yang diterbitkan."}
             </p>
+            {hasActiveFilter && (
+              <button
+                type="button"
+                onClick={() => {
+                  setStatusFilter("ALL")
+                  setSearchQuery("")
+                  setSelectedCourseFilter("ALL")
+                }}
+                className="min-h-[44px] px-5 rounded-full bg-[#231A14] hover:bg-[#8F4A00] text-white font-label text-xs font-semibold inline-flex items-center justify-center transition-colors active:scale-[0.97] cursor-pointer"
+              >
+                Reset Semua Filter
+              </button>
+            )}
           </div>
         )}
       </div>

@@ -35,7 +35,7 @@ export function TaskDetailSheet() {
   const formattedTime = formatIndonesianTime(dueDate)
   const safeSubmissionUrl = isSafeHttpUrl(task.submission_url) ? task.submission_url : null
 
-  const handleCopyWhatsApp = () => {
+  const handleCopyWhatsApp = async () => {
     const text =
       `📢 *TUGAS KELAS: ${task.course?.name || task.course?.code}*\n` +
       `📌 *Judul:* ${task.title}\n` +
@@ -44,10 +44,14 @@ export function TaskDetailSheet() {
       (safeSubmissionUrl ? `🔗 *Link Pengumpulan:* ${safeSubmissionUrl}\n` : "") +
       `\n_Info via Chosenwan Portal_`
 
-    navigator.clipboard.writeText(text)
-    setCopied(true)
-    toast.success("Format pesan berhasil disalin untuk WhatsApp!")
-    setTimeout(() => setCopied(false), 2000)
+    try {
+      await navigator.clipboard.writeText(text)
+      setCopied(true)
+      toast.success("Format pesan berhasil disalin untuk WhatsApp!")
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      toast.error("Gagal menyalin otomatis. Silakan salin teks secara manual.")
+    }
   }
 
   return (

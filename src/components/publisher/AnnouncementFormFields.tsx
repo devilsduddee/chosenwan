@@ -68,10 +68,10 @@ export function AnnouncementFormFields({ form, courses }: AnnouncementFormFields
   return (
     <div className="space-y-4">
       <div className="space-y-1.5">
-        <label className="font-label text-xs font-semibold text-[#231A14]">
+        <span id="ann-category-label" className="font-label text-xs font-semibold text-[#231A14] block">
           Kategori Info <span className="text-[#BA1A1A]">*</span>
-        </label>
-        <div className="grid grid-cols-3 gap-1.5 p-1.5 bg-[#FFF1E9] rounded-full">
+        </span>
+        <div role="group" aria-labelledby="ann-category-label" className="grid grid-cols-3 gap-1.5 p-1.5 bg-[#FFF1E9] rounded-full">
           {categories.map((c) => {
             const isSelected = selectedCategory === c.id
             return (
@@ -97,10 +97,11 @@ export function AnnouncementFormFields({ form, courses }: AnnouncementFormFields
 
       {selectedCategory === "ACADEMIC" && (
         <div className="space-y-1.5">
-          <label className="font-label text-xs font-semibold text-[#231A14]">
+          <label htmlFor="ann-course" className="font-label text-xs font-semibold text-[#231A14] block">
             Terkait Mata Kuliah (Opsional)
           </label>
           <select
+            id="ann-course"
             {...register("course_id")}
             className="w-full h-11 px-3.5 rounded-[16px] bg-[#FFF1E9] border border-[#DBC2B1] font-label text-sm sm:text-xs font-semibold text-[#231A14] focus:outline-none focus:border-[#8F4A00]"
           >
@@ -116,10 +117,11 @@ export function AnnouncementFormFields({ form, courses }: AnnouncementFormFields
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div className="sm:col-span-2 space-y-1.5">
-          <label className="font-label text-xs font-semibold text-[#231A14]">
+          <label htmlFor="ann-title" className="font-label text-xs font-semibold text-[#231A14] block">
             Judul Informasi <span className="text-[#BA1A1A]">*</span>
           </label>
           <Input
+            id="ann-title"
             placeholder="Contoh: Perubahan Ruangan Kuliah Kamis"
             {...register("title")}
             className="h-11 px-3.5 rounded-[16px] bg-[#FFF1E9] border-[#DBC2B1] text-base sm:text-xs text-[#231A14] focus-visible:border-[#8F4A00] focus-visible:ring-0"
@@ -130,10 +132,11 @@ export function AnnouncementFormFields({ form, courses }: AnnouncementFormFields
         </div>
 
         <div className="space-y-1.5">
-          <label className="font-label text-xs font-semibold text-[#231A14]">
+          <label htmlFor="ann-event-date" className="font-label text-xs font-semibold text-[#231A14] block">
             Tanggal Acara / Info
           </label>
           <Input
+            id="ann-event-date"
             type="date"
             {...register("event_date")}
             className="h-11 px-3.5 rounded-[16px] bg-[#FFF1E9] border-[#DBC2B1] text-base sm:text-xs text-[#231A14] focus-visible:border-[#8F4A00] focus-visible:ring-0"
@@ -145,10 +148,11 @@ export function AnnouncementFormFields({ form, courses }: AnnouncementFormFields
       </div>
 
       <div className="space-y-1.5">
-        <label className="font-label text-xs font-semibold text-[#231A14]">
+        <label htmlFor="ann-content" className="font-label text-xs font-semibold text-[#231A14] block">
           Isi Ringkas Informasi <span className="text-[#BA1A1A]">*</span>
         </label>
         <Textarea
+          id="ann-content"
           rows={3}
           placeholder="Tuliskan detail pengumuman yang jelas dan ringkas..."
           {...register("content")}
@@ -162,7 +166,7 @@ export function AnnouncementFormFields({ form, courses }: AnnouncementFormFields
       {showPosterField && (
         <div className="space-y-2.5 rounded-[20px] bg-[#FFEDE3]/70 border-2 border-dashed border-[#DBC2B1] p-4">
           <div className="flex items-center justify-between gap-2">
-            <label className="font-label text-xs font-semibold text-[#2F1400]">
+            <label htmlFor="ann-poster-url" className="font-label text-xs font-semibold text-[#2F1400]">
               {posterLabel}
             </label>
             <span className="font-mono text-[11px] font-medium text-[#554337]">PNG / JPG / WebP</span>
@@ -208,6 +212,7 @@ export function AnnouncementFormFields({ form, courses }: AnnouncementFormFields
             </button>
 
             <Input
+              id="ann-poster-url"
               type="url"
               inputMode="url"
               autoCapitalize="none"
@@ -226,10 +231,11 @@ export function AnnouncementFormFields({ form, courses }: AnnouncementFormFields
       )}
 
       <div className="space-y-1.5">
-        <label className="font-label text-xs font-semibold text-[#231A14]">
+        <label htmlFor="ann-source-url" className="font-label text-xs font-semibold text-[#231A14] block">
           Tautan Sumber Resmi (Opsional)
         </label>
         <Input
+          id="ann-source-url"
           type="url"
           inputMode="url"
           autoCapitalize="none"
@@ -243,13 +249,16 @@ export function AnnouncementFormFields({ form, courses }: AnnouncementFormFields
         )}
       </div>
 
-      <div className="rounded-[20px] bg-[#FFF1E9] border border-[#DBC2B1] p-4 flex items-start justify-between gap-3">
+      <label
+        htmlFor="is_pinned"
+        className="rounded-[20px] bg-[#FFF1E9] hover:bg-[#FFEDE3] border border-[#DBC2B1] p-4 flex items-start justify-between gap-3 cursor-pointer transition-colors"
+      >
         <div className="space-y-0.5">
           <div className="flex items-center gap-1.5">
             <Pin className="w-3.5 h-3.5 text-[#8F4A00]" strokeWidth={2} />
-            <label htmlFor="is_pinned" className="font-label text-xs font-semibold text-[#231A14] cursor-pointer">
+            <span className="font-label text-xs font-semibold text-[#231A14]">
               Sematkan di Paling Atas (Pin)
-            </label>
+            </span>
           </div>
           <p className="font-body text-xs text-[#554337] leading-relaxed">
             Aktifkan agar pengumuman penting selalu tampil di urutan teratas feed Info &amp; Kampus.
@@ -261,7 +270,7 @@ export function AnnouncementFormFields({ form, courses }: AnnouncementFormFields
           {...register("is_pinned")}
           className="w-5 h-5 rounded-md accent-[#8F4A00] cursor-pointer mt-0.5 shrink-0"
         />
-      </div>
+      </label>
     </div>
   )
 }

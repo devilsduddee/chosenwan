@@ -59,31 +59,39 @@ export function PortalOverview() {
 
   return (
     <div className="flex flex-col gap-7 sm:gap-8">
-      {/* 1. Status Summary Grid: 3 Core Metrics */}
+      {/* 1. Status Summary Grid: 3 Core Metrics (Clickable Shortcuts) */}
       <section aria-label="Ringkasan Status" className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
         {/* KPI 1: Lilac */}
-        <div className="rounded-[24px] bg-[#F1DAFF] p-5 sm:p-6 flex flex-col justify-between gap-4">
-          <div className="flex items-center justify-between gap-2">
+        <button
+          type="button"
+          onClick={() => setActiveTab("tasks")}
+          className="w-full text-left rounded-[24px] bg-[#F1DAFF] p-5 sm:p-6 flex flex-col justify-between gap-4 border border-transparent hover:border-[#7C3BB3]/50 transition-[transform,border-color] duration-150 active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3BB3]"
+        >
+          <div className="flex items-center justify-between gap-2 w-full">
             <span className="w-11 h-11 rounded-full bg-white flex items-center justify-center text-[#BA1A1A]">
               <CalendarClock className="w-5 h-5" strokeWidth={2} />
             </span>
             <span className="px-3 py-1 rounded-full bg-white text-[#2D004F] font-label text-xs font-semibold">
-              7 Hari Kedepan
+              {isTasksGated ? "Perlu Login" : "7 Hari Kedepan"}
             </span>
           </div>
-          <div className="flex items-baseline justify-between gap-2">
+          <div className="flex items-baseline justify-between gap-2 w-full">
             <span className="font-title text-base font-semibold text-[#2D004F]">
               Deadline 1 Minggu
             </span>
             <span className="font-headline text-2xl sm:text-3xl font-bold text-[#2D004F] tabular-nums leading-none">
-              {isTasksGated ? "Privat" : tasksDueInWeek.length}
+              {isTasksGated ? "Terkunci" : tasksDueInWeek.length}
             </span>
           </div>
-        </div>
+        </button>
 
         {/* KPI 2: Periwinkle */}
-        <div className="rounded-[24px] bg-[#DEE1FF] p-5 sm:p-6 flex flex-col justify-between gap-4">
-          <div className="flex items-center justify-between gap-2">
+        <button
+          type="button"
+          onClick={() => setActiveTab("info")}
+          className="w-full text-left rounded-[24px] bg-[#DEE1FF] p-5 sm:p-6 flex flex-col justify-between gap-4 border border-transparent hover:border-[#3B54C5]/50 transition-[transform,border-color] duration-150 active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B54C5]"
+        >
+          <div className="flex items-center justify-between gap-2 w-full">
             <span className="w-11 h-11 rounded-full bg-white flex items-center justify-center text-[#3B54C5]">
               <PartyPopper className="w-5 h-5" strokeWidth={2} />
             </span>
@@ -91,7 +99,7 @@ export function PortalOverview() {
               Info &amp; Lomba
             </span>
           </div>
-          <div className="flex items-baseline justify-between gap-2">
+          <div className="flex items-baseline justify-between gap-2 w-full">
             <span className="font-title text-base font-semibold text-[#001258]">
               Acara Tersedia
             </span>
@@ -99,11 +107,15 @@ export function PortalOverview() {
               {publishedEvents.length}
             </span>
           </div>
-        </div>
+        </button>
 
         {/* KPI 3: Peach */}
-        <div className="rounded-[24px] bg-[#FFEDE3] p-5 sm:p-6 flex flex-col justify-between gap-4">
-          <div className="flex items-center justify-between gap-2">
+        <button
+          type="button"
+          onClick={() => setActiveTab("tasks")}
+          className="w-full text-left rounded-[24px] bg-[#FFEDE3] p-5 sm:p-6 flex flex-col justify-between gap-4 border border-transparent hover:border-[#8F4A00]/50 transition-[transform,border-color] duration-150 active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8F4A00]"
+        >
+          <div className="flex items-center justify-between gap-2 w-full">
             <span className="w-11 h-11 rounded-full bg-white flex items-center justify-center text-[#8F4A00]">
               <CheckSquare className="w-5 h-5" strokeWidth={2} />
             </span>
@@ -111,15 +123,15 @@ export function PortalOverview() {
               {isTasksGated ? "Khusus Anggota" : "Belum Deadline"}
             </span>
           </div>
-          <div className="flex items-baseline justify-between gap-2">
+          <div className="flex items-baseline justify-between gap-2 w-full">
             <span className="font-title text-base font-semibold text-[#2F1400]">
               Total Tugas Aktif
             </span>
             <span className="font-headline text-2xl sm:text-3xl font-bold text-[#2F1400] tabular-nums leading-none">
-              {isTasksGated ? "Privat" : activeTasks.length}
+              {isTasksGated ? "Masuk" : activeTasks.length}
             </span>
           </div>
-        </div>
+        </button>
       </section>
 
       {/* 2. Acara, Lomba & Info Pilihan */}

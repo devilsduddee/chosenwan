@@ -6,7 +6,7 @@ import { Task, Announcement } from "@/types"
 import { PublisherContentItem } from "@/components/publisher/PublisherContentItem"
 import { DeleteConfirmDialog } from "@/components/publisher/DeleteConfirmDialog"
 import { AdminManageSheet } from "@/components/publisher/AdminManageSheet"
-import { Plus, Inbox, RotateCcw, LogOut, Settings2 } from "lucide-react"
+import { Plus, Inbox, RotateCcw, LogOut, Settings2, Search, X } from "lucide-react"
 import { toast } from "sonner"
 
 export function PublisherDashboard() {
@@ -26,6 +26,7 @@ export function PublisherDashboard() {
 
   const [activeSegment, setActiveSegment] = useState<"PUBLISHED" | "DRAFT">("PUBLISHED")
   const [typeFilter, setTypeFilter] = useState<"ALL" | "TASK" | "ANNOUNCEMENT">("ALL")
+  const [searchQuery, setSearchQuery] = useState("")
   const [isAdminOpen, setIsAdminOpen] = useState(false)
   const [isDeleting, setIsDeleting] = useState(false)
 
@@ -44,15 +45,34 @@ export function PublisherDashboard() {
   }
 
   const combinedItems: CombinedItem[] = []
+  const query = searchQuery.trim().toLowerCase()
 
   if (typeFilter === "ALL" || typeFilter === "TASK") {
-    filteredTasks.forEach((t) => combinedItems.push({ type: "task", item: t, created_at: t.created_at }))
+    filteredTasks
+      .filter(
+        (t) =>
+          !query ||
+          t.title.toLowerCase().includes(query) ||
+          t.instructions.toLowerCase().includes(query) ||
+          Boolean(t.course?.code?.toLowerCase().includes(query)) ||
+          Boolean(t.course?.name.toLowerCase().includes(query))
+      )
+      .forEach((t) => combinedItems.push({ type: "task", item: t, created_at: t.created_at }))
   }
 
   if (typeFilter === "ALL" || typeFilter === "ANNOUNCEMENT") {
-    filteredAnnouncements.forEach((a) =>
-      combinedItems.push({ type: "announcement", item: a, created_at: a.created_at })
-    )
+    filteredAnnouncements
+      .filter(
+        (a) =>
+          !query ||
+          a.title.toLowerCase().includes(query) ||
+          a.content.toLowerCase().includes(query) ||
+          Boolean(a.course?.code?.toLowerCase().includes(query)) ||
+          Boolean(a.course?.name.toLowerCase().includes(query))
+      )
+      .forEach((a) =>
+        combinedItems.push({ type: "announcement", item: a, created_at: a.created_at })
+      )
   }
 
   combinedItems.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
@@ -183,47 +203,73 @@ export function PublisherDashboard() {
       </div>
 
       {/* Controls Toolbar */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        <div className="grid grid-cols-2 gap-1 p-1.5 bg-[#FFF1E9] rounded-full md:w-72">
-          <button
-            type="button"
-            onClick={() => setActiveSegment("PUBLISHED")}
-            className={`min-h-[44px] rounded-full font-label text-xs font-semibold transition-colors active:scale-[0.97] cursor-pointer ${
-              activeSegment === "PUBLISHED"
-                ? "bg-[#231A14] text-white"
-                : "text-[#554337] hover:text-[#231A14]"
-            }`}
-          >
-            Tayang ({totalPublished})
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveSegment("DRAFT")}
-            className={`min-h-[44px] rounded-full font-label text-xs font-semibold transition-colors active:scale-[0.97] cursor-pointer ${
-              activeSegment === "DRAFT"
-                ? "bg-[#231A14] text-white"
-                : "text-[#554337] hover:text-[#231A14]"
-            }`}
-          >
-            Draft ({totalDrafts})
-          </button>
-        </div>
-
-        <div className="flex items-center gap-2 flex-wrap">
-          {(["ALL", "TASK", "ANNOUNCEMENT"] as const).map((filter) => (
+      <div className="flex flex-col gap-3">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div className="grid grid-cols-2 gap-1 p-1.5 bg-[#FFF1E9] rounded-full md:w-72">
             <button
-              key={filter}
               type="button"
-              onClick={() => setTypeFilter(filter)}
-              className={`min-h-[44px] px-4 rounded-full font-label text-xs font-semibold transition-colors active:scale-[0.97] cursor-pointer ${
-                typeFilter === filter
+              onClick={() => setActiveSegment("PUBLISHED")}
+              className={`min-h-[44px] rounded-full font-label text-xs font-semibold transition-colors active:scale-[0.97] cursor-pointer ${
+                activeSegment === "PUBLISHED"
                   ? "bg-[#231A14] text-white"
-                  : "bg-white text-[#554337] border border-[#DBC2B1] hover:text-[#231A14]"
+                  : "text-[#554337] hover:text-[#231A14]"
               }`}
             >
-              {filter === "ALL" ? "Semua Tipe" : filter === "TASK" ? "Tugas Saja" : "Info Saja"}
+              Tayang ({totalPublished})
             </button>
-          ))}
+            <button
+              type="button"
+              onClick={() => setActiveSegment("DRAFT")}
+              className={`min-h-[44px] rounded-full font-label text-xs font-semibold transition-colors active:scale-[0.97] cursor-pointer ${
+                activeSegment === "DRAFT"
+                  ? "bg-[#231A14] text-white"
+                  : "text-[#554337] hover:text-[#231A14]"
+              }`}
+            >
+              Draft ({totalDrafts})
+            </button>
+          </div>
+
+          <div className="flex items-center gap-2 flex-wrap">
+            {(["ALL", "TASK", "ANNOUNCEMENT"] as const).map((filter) => (
+              <button
+                key={filter}
+                type="button"
+                onClick={() => setTypeFilter(filter)}
+                className={`min-h-[44px] px-4 rounded-full font-label text-xs font-semibold transition-colors active:scale-[0.97] cursor-pointer ${
+                  typeFilter === filter
+                    ? "bg-[#231A14] text-white"
+                    : "bg-white text-[#554337] border border-[#DBC2B1] hover:text-[#231A14]"
+                }`}
+              >
+                {filter === "ALL" ? "Semua Tipe" : filter === "TASK" ? "Tugas Saja" : "Info Saja"}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="relative w-full md:max-w-sm">
+          <Search className="w-4 h-4 text-[#554337] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <input
+            type="search"
+            enterKeyHint="search"
+            autoComplete="off"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            aria-label="Cari konten publisher"
+            placeholder="Cari judul konten atau MK..."
+            className="w-full h-11 pl-10 pr-11 rounded-[16px] bg-white border border-[#DBC2B1] text-base sm:text-xs text-[#231A14] placeholder:text-[#6E5A4D] focus:outline-none focus:border-[#8F4A00] transition-colors [&::-webkit-search-cancel-button]:hidden"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery("")}
+              className="absolute right-0 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center text-[#554337] hover:text-[#231A14] cursor-pointer"
+              aria-label="Hapus pencarian konten"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
         </div>
       </div>
 
@@ -241,14 +287,28 @@ export function PublisherDashboard() {
             />
           ))
         ) : (
-          <div className="md:col-span-2 bg-white rounded-[24px] p-8 border border-[#DBC2B1] text-center space-y-2.5">
+          <div className="md:col-span-2 bg-white rounded-[24px] p-8 border border-[#DBC2B1] text-center space-y-3">
             <div className="w-12 h-12 rounded-full bg-[#FFF1E9] text-[#8F4A00] flex items-center justify-center mx-auto">
               <Inbox className="w-6 h-6" strokeWidth={1.75} />
             </div>
             <h3 className="font-title text-base font-semibold text-[#231A14]">Tidak Ada Konten</h3>
             <p className="font-body text-xs sm:text-sm text-[#554337] max-w-xs mx-auto leading-relaxed">
-              Tidak ada konten berstatus {activeSegment === "PUBLISHED" ? "Tayang" : "Draft"}.
+              {query || typeFilter !== "ALL"
+                ? "Tidak ada konten yang cocok dengan kata kunci atau filter tipe ini."
+                : `Tidak ada konten berstatus ${activeSegment === "PUBLISHED" ? "Tayang" : "Draft"}.`}
             </p>
+            {(query || typeFilter !== "ALL") && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery("")
+                  setTypeFilter("ALL")
+                }}
+                className="min-h-[44px] px-5 rounded-full bg-[#231A14] hover:bg-[#8F4A00] text-white font-label text-xs font-semibold inline-flex items-center justify-center transition-colors active:scale-[0.97] cursor-pointer"
+              >
+                Reset Pencarian
+              </button>
+            )}
           </div>
         )}
       </div>

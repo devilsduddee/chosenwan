@@ -21,10 +21,11 @@ export function TaskFormFields({ form, courses }: TaskFormFieldsProps) {
   return (
     <div className="space-y-4">
       <div className="space-y-1.5">
-        <label className="font-label text-xs font-semibold text-[#231A14]">
+        <label htmlFor="task-course" className="font-label text-xs font-semibold text-[#231A14] block">
           Mata Kuliah <span className="text-[#BA1A1A]">*</span>
         </label>
         <select
+          id="task-course"
           {...register("course_id")}
           className="w-full h-11 px-3.5 rounded-[16px] bg-[#FFF1E9] border border-[#DBC2B1] font-label text-sm sm:text-xs font-semibold text-[#231A14] focus:outline-none focus:border-[#8F4A00]"
         >
@@ -41,10 +42,11 @@ export function TaskFormFields({ form, courses }: TaskFormFieldsProps) {
       </div>
 
       <div className="space-y-1.5">
-        <label className="font-label text-xs font-semibold text-[#231A14]">
+        <label htmlFor="task-title" className="font-label text-xs font-semibold text-[#231A14] block">
           Judul Tugas <span className="text-[#BA1A1A]">*</span>
         </label>
         <Input
+          id="task-title"
           placeholder="Contoh: Tugas 3: ERD Sistem Kasir"
           {...register("title")}
           className="h-11 px-3.5 rounded-[16px] bg-[#FFF1E9] border-[#DBC2B1] text-base sm:text-xs text-[#231A14] focus-visible:border-[#8F4A00] focus-visible:ring-0"
@@ -55,10 +57,11 @@ export function TaskFormFields({ form, courses }: TaskFormFieldsProps) {
       </div>
 
       <div className="space-y-1.5">
-        <label className="font-label text-xs font-semibold text-[#231A14]">
+        <label htmlFor="task-due-date" className="font-label text-xs font-semibold text-[#231A14] block">
           Batas Waktu (Deadline) <span className="text-[#BA1A1A]">*</span>
         </label>
         <Input
+          id="task-due-date"
           type="datetime-local"
           {...register("due_date")}
           className="h-11 px-3.5 rounded-[16px] bg-[#FFF1E9] border-[#DBC2B1] text-base sm:text-xs text-[#231A14] focus-visible:border-[#8F4A00] focus-visible:ring-0"
@@ -69,10 +72,11 @@ export function TaskFormFields({ form, courses }: TaskFormFieldsProps) {
       </div>
 
       <div className="space-y-1.5">
-        <label className="font-label text-xs font-semibold text-[#231A14]">
+        <label htmlFor="task-instructions" className="font-label text-xs font-semibold text-[#231A14] block">
           Instruksi &amp; Rincian <span className="text-[#BA1A1A]">*</span>
         </label>
         <Textarea
+          id="task-instructions"
           rows={3}
           placeholder="Jelaskan detail instruksi pengerjaan tugas dari dosen..."
           {...register("instructions")}
@@ -84,10 +88,11 @@ export function TaskFormFields({ form, courses }: TaskFormFieldsProps) {
       </div>
 
       <div className="space-y-1.5">
-        <label className="font-label text-xs font-semibold text-[#231A14]">
+        <label htmlFor="task-submission-url" className="font-label text-xs font-semibold text-[#231A14] block">
           Link Pengumpulan (Opsional)
         </label>
         <Input
+          id="task-submission-url"
           type="url"
           inputMode="url"
           autoCapitalize="none"

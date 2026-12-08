@@ -40,6 +40,7 @@ export function ContentEditorDialog() {
 
   const [selectedType, setSelectedType] = useState<"task" | "announcement">("task")
   const [submittingStatus, setSubmittingStatus] = useState<"DRAFT" | "PUBLISHED" | null>(null)
+  const [showDiscardConfirm, setShowDiscardConfirm] = useState(false)
   const contentType = editingContent ? editingContent.type : selectedType
   const isSubmitting = submittingStatus !== null
 
@@ -68,8 +69,12 @@ export function ContentEditorDialog() {
     },
   })
 
+  const isDirty =
+    contentType === "task" ? taskForm.formState.isDirty : announcementForm.formState.isDirty
+
   useEffect(() => {
     if (!isEditorOpen) return
+    setShowDiscardConfirm(false)
 
     if (editingContent) {
       if (editingContent.type === "task") {
@@ -118,6 +123,17 @@ export function ContentEditorDialog() {
 
   const handleClose = () => {
     if (isSubmitting) return
+    if (isDirty && !showDiscardConfirm) {
+      setShowDiscardConfirm(true)
+      return
+    }
+    setShowDiscardConfirm(false)
+    setIsEditorOpen(false)
+    setEditingContent(null)
+  }
+
+  const handleForceDiscard = () => {
+    setShowDiscardConfirm(false)
     setIsEditorOpen(false)
     setEditingContent(null)
   }
@@ -209,7 +225,7 @@ export function ContentEditorDialog() {
               type="button"
               disabled={isSubmitting}
               onClick={() => setSelectedType("task")}
-              className={`min-h-[42px] rounded-full font-label text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-60 ${
+              className={`min-h-[44px] rounded-full font-label text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-60 ${
                 contentType === "task"
                   ? "bg-[#231A14] text-white"
                   : "text-[#554337] hover:text-[#231A14]"
@@ -222,7 +238,7 @@ export function ContentEditorDialog() {
               type="button"
               disabled={isSubmitting}
               onClick={() => setSelectedType("announcement")}
-              className={`min-h-[42px] rounded-full font-label text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-60 ${
+              className={`min-h-[44px] rounded-full font-label text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-60 ${
                 contentType === "announcement"
                   ? "bg-[#231A14] text-white"
                   : "text-[#554337] hover:text-[#231A14]"
@@ -231,6 +247,33 @@ export function ContentEditorDialog() {
               <Megaphone className="w-4 h-4" />
               <span>Pengumuman / Info</span>
             </button>
+          </div>
+        )}
+
+        {showDiscardConfirm && (
+          <div
+            role="alert"
+            className="mt-4 rounded-[20px] bg-[#FEF3C7] border border-[#924C00]/30 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          >
+            <p className="font-body text-xs text-[#78350F] leading-relaxed">
+              Ada isian form yang belum disimpan. Yakin ingin menutup tanpa menyimpan?
+            </p>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setShowDiscardConfirm(false)}
+                className="min-h-[44px] px-4 rounded-full bg-white text-[#231A14] font-label text-xs font-semibold cursor-pointer"
+              >
+                Lanjut Edit
+              </button>
+              <button
+                type="button"
+                onClick={handleForceDiscard}
+                className="min-h-[44px] px-4 rounded-full bg-[#BA1A1A] text-white font-label text-xs font-semibold cursor-pointer"
+              >
+                Ya, Buang
+              </button>
+            </div>
           </div>
         )}
 

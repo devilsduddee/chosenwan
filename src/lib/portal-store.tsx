@@ -71,13 +71,6 @@ export function PortalStoreProvider({ children }: { children: React.ReactNode })
     setHasError(false)
     setErrorMessage(null)
     setIsLoading(false)
-
-    if (data.currentUser.role !== "guest" && typeof window !== "undefined") {
-      const tabParam = new URLSearchParams(window.location.search).get("tab")
-      if (!tabParam) {
-        setActiveTab("overview")
-      }
-    }
   }, [])
 
   const hydrateInitialData = useCallback(
