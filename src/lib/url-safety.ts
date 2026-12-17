@@ -69,7 +69,7 @@ const BLOCKED_HOSTNAMES = new Set(["localhost", "metadata.google.internal"])
 /**
  * Memeriksa apakah hostname menunjuk ke jaringan internal, loopback, link-local, atau IP privat.
  */
-export function isPrivateOrReservedHost(hostname: string): boolean {
+function isPrivateOrReservedHost(hostname: string): boolean {
   const host = hostname.toLowerCase().trim()
   if (!host || BLOCKED_HOSTNAMES.has(host)) return true
 
@@ -111,7 +111,7 @@ export function isSafeHttpUrl(url?: string | null): boolean {
   }
 }
 
-export const SAFE_RASTER_DATA_URL_REGEX = /^data:image\/(png|jpeg|jpg|webp);base64,[a-z0-9+/=]+$/i
+const SAFE_RASTER_DATA_URL_REGEX = /^data:image\/(png|jpeg|jpg|webp);base64,[a-z0-9+/=]+$/i
 export const MAX_POSTER_DATA_URL_LENGTH = 2_000_000
 
 /**

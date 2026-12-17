@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState } from "react"
+import { useState } from "react"
 import Link from "next/link"
 import { usePortalStore } from "@/lib/portal-store"
 import { formatIndonesianDate, formatIndonesianTime } from "@/lib/date-utils"

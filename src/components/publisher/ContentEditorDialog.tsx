@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState, useEffect } from "react"
+import { useState, useEffect } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import {
@@ -8,10 +8,12 @@ import {
   TaskFormValues,
   announcementFormSchema,
   AnnouncementFormValues,
+  type ParsedChatDraft,
 } from "@/lib/validations"
 import { usePortalStore } from "@/lib/portal-store"
 import { formatDateInputValue, formatDateTimeLocalInput } from "@/lib/date-utils"
 import { Task, Announcement } from "@/types"
+import { AiChatParserBox } from "@/components/publisher/AiChatParserBox"
 import { TaskFormFields } from "@/components/publisher/TaskFormFields"
 import { AnnouncementFormFields } from "@/components/publisher/AnnouncementFormFields"
 import {
@@ -23,6 +25,7 @@ import {
 } from "@/components/ui/sheet"
 import { Button } from "@/components/ui/button"
 import { CheckSquare, Megaphone, Send, Bookmark, Loader2 } from "lucide-react"
+import { toast } from "sonner"
 
 export function ContentEditorDialog() {
   const {
@@ -115,8 +118,8 @@ export function ContentEditorDialog() {
         content: "",
         event_date: formatDateInputValue(new Date()),
         source_url: "",
-        poster_url: "",
-        is_pinned: false,
+        poster_url: announcementForm.getValues("poster_url") || "",
+        is_pinned: Boolean(announcementForm.getValues("is_pinned")),
       })
     }
   }, [editingContent, isEditorOpen, taskForm, announcementForm])
@@ -136,6 +139,44 @@ export function ContentEditorDialog() {
     setShowDiscardConfirm(false)
     setIsEditorOpen(false)
     setEditingContent(null)
+  }
+
+  const handleApplyParsedDraft = (draft: ParsedChatDraft) => {
+    setShowDiscardConfirm(false)
+
+    if (draft.content_type === "task") {
+      taskForm.reset(
+        {
+          course_id: draft.course_id,
+          title: draft.title,
+          instructions: draft.instructions,
+          due_date: draft.due_date,
+          submission_url: draft.submission_url,
+        },
+        { keepDefaultValues: true }
+      )
+      if (!draft.course_id || !draft.due_date) {
+        toast.info("Form Tugas terisi. Lengkapi mata kuliah atau tenggat yang masih kosong sebelum menyimpan.")
+      } else {
+        toast.success("Form Tugas terisi otomatis. Periksa kembali sebelum menyimpan.")
+      }
+      return
+    }
+
+    announcementForm.reset(
+      {
+        category_type: draft.category_type,
+        course_id: draft.course_id,
+        title: draft.title,
+        content: draft.content,
+        event_date: draft.event_date,
+        source_url: draft.source_url,
+        poster_url: announcementForm.getValues("poster_url") || "",
+        is_pinned: Boolean(announcementForm.getValues("is_pinned")),
+      },
+      { keepDefaultValues: true }
+    )
+    toast.success("Form Pengumuman terisi otomatis. Periksa kembali kategori & tanggal sebelum menyimpan.")
   }
 
   const handleSubmitContent = (status: "DRAFT" | "PUBLISHED") => {
@@ -207,7 +248,7 @@ export function ContentEditorDialog() {
         side="bottom"
         className="w-full sm:max-w-2xl mx-auto rounded-t-[32px] sm:rounded-[32px] sm:mb-4 p-6 sm:p-8 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] max-h-[92dvh] overflow-y-auto overscroll-contain bg-white border border-[#DBC2B1] shadow-lg flex flex-col"
       >
-        <SheetHeader className="text-left space-y-2">
+        <SheetHeader className="text-left space-y-2 shrink-0 p-0">
           <div className="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-[#FFEDE3] text-[#2F1400] font-label text-xs font-semibold">
             <span>{contentType === "task" ? "Deadline Tugas 3IA01" : "Info & Acara 3IA01"}</span>
           </div>
@@ -220,40 +261,48 @@ export function ContentEditorDialog() {
         </SheetHeader>
 
         {!editingContent && (
-          <div className="grid grid-cols-2 gap-1.5 p-1.5 bg-[#FFF1E9] rounded-full mt-4">
-            <button
-              type="button"
+          <>
+            <div className="grid grid-cols-2 gap-1.5 p-1.5 bg-[#FFF1E9] rounded-full mt-4 shrink-0">
+              <button
+                type="button"
+                disabled={isSubmitting}
+                onClick={() => setSelectedType("task")}
+                className={`min-h-[44px] rounded-full font-label text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-60 ${
+                  contentType === "task"
+                    ? "bg-[#231A14] text-white"
+                    : "text-[#554337] hover:text-[#231A14]"
+                }`}
+              >
+                <CheckSquare className="w-4 h-4" />
+                <span>Tugas Kuliah</span>
+              </button>
+              <button
+                type="button"
+                disabled={isSubmitting}
+                onClick={() => setSelectedType("announcement")}
+                className={`min-h-[44px] rounded-full font-label text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-60 ${
+                  contentType === "announcement"
+                    ? "bg-[#231A14] text-white"
+                    : "text-[#554337] hover:text-[#231A14]"
+                }`}
+              >
+                <Megaphone className="w-4 h-4" />
+                <span>Pengumuman / Info</span>
+              </button>
+            </div>
+
+            <AiChatParserBox
+              targetType={contentType}
               disabled={isSubmitting}
-              onClick={() => setSelectedType("task")}
-              className={`min-h-[44px] rounded-full font-label text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-60 ${
-                contentType === "task"
-                  ? "bg-[#231A14] text-white"
-                  : "text-[#554337] hover:text-[#231A14]"
-              }`}
-            >
-              <CheckSquare className="w-4 h-4" />
-              <span>Tugas Kuliah</span>
-            </button>
-            <button
-              type="button"
-              disabled={isSubmitting}
-              onClick={() => setSelectedType("announcement")}
-              className={`min-h-[44px] rounded-full font-label text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-60 ${
-                contentType === "announcement"
-                  ? "bg-[#231A14] text-white"
-                  : "text-[#554337] hover:text-[#231A14]"
-              }`}
-            >
-              <Megaphone className="w-4 h-4" />
-              <span>Pengumuman / Info</span>
-            </button>
-          </div>
+              onApplyDraft={handleApplyParsedDraft}
+            />
+          </>
         )}
 
         {showDiscardConfirm && (
           <div
             role="alert"
-            className="mt-4 rounded-[20px] bg-[#FEF3C7] border border-[#924C00]/30 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+            className="mt-4 shrink-0 rounded-[20px] bg-[#FEF3C7] border border-[#924C00]/30 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
           >
             <p className="font-body text-xs text-[#78350F] leading-relaxed">
               Ada isian form yang belum disimpan. Yakin ingin menutup tanpa menyimpan?
@@ -277,7 +326,7 @@ export function ContentEditorDialog() {
           </div>
         )}
 
-        <div className="mt-5 flex-1">
+        <div className="mt-5 shrink-0">
           {contentType === "task" ? (
             <TaskFormFields form={taskForm} courses={courses} />
           ) : (
@@ -285,7 +334,7 @@ export function ContentEditorDialog() {
           )}
         </div>
 
-        <div className="mt-6 pt-4 border-t border-[#DBC2B1] grid grid-cols-2 gap-3">
+        <div className="mt-6 pt-4 border-t border-[#DBC2B1] grid grid-cols-2 gap-3 shrink-0">
           <Button
             type="button"
             variant="secondary"

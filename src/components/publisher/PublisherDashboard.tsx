@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState } from "react"
+import { useState } from "react"
 import { usePortalStore } from "@/lib/portal-store"
 import { Task, Announcement } from "@/types"
 import { PublisherContentItem } from "@/components/publisher/PublisherContentItem"

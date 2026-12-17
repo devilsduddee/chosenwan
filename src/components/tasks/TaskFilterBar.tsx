@@ -1,6 +1,5 @@
 "use client"
 
-import React from "react"
 import { usePortalStore } from "@/lib/portal-store"
 import { TaskStatusFilter } from "@/types"
 import { Search, X } from "lucide-react"

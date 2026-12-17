@@ -1,6 +1,5 @@
 "use client"
 
-import React from "react"
 import { Schedule } from "@/types"
 import { Clock, MapPin, User, Edit3, Trash2 } from "lucide-react"
 

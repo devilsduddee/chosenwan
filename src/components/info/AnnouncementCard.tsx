@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState } from "react"
+import { useState } from "react"
 import { Announcement } from "@/types"
 import { formatIndonesianDate } from "@/lib/date-utils"
 import { isSafePosterSrc } from "@/lib/image-utils"

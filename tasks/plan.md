@@ -116,3 +116,38 @@ Namun, audit lintas-aspek menemukan **celah kritis & teknis** pada 4 area utama:
 | Menambah kolom `week_number` atau `code` pada tabel DB butuh migrasi Turso | Medium | Jalankan `drizzle-kit push` / SQL `ALTER TABLE` yang aman & nullable agar data existing aman |
 | Rate limiter in-memory di Vercel reset antar cold-start | Medium | Dokumentasikan batas serverless atau gunakan Turso lightweight counter table untuk login throttling |
 | Pengujian di iOS/Android fisik belum otomatis | Low | Lakukan uji visual mobile viewport via browser subagent dan checklist verifikasi hardware (`mobile-native`) |
+
+---
+
+# Plan Phase 7: Integrasi AI Chat Parser (Groq LLM)
+
+- **Tanggal Rencana:** 2026-12-17
+- **Acuan Spesifikasi:** `docs/03-scope.md`, `docs/04-prd.md` (§11 Roadmap), `docs/06-spec.md` (§15), `AGENTS.md`
+- **Keputusan Terkonfirmasi Pengguna:**
+  1. **Provider AI:** **Groq LLM** (endpoint OpenAI-compatible Chat Completions `https://api.groq.com/openai/v1/chat/completions` via `fetch` native server-side — tanpa menambah dependency npm baru sesuai `AGENTS.md` Rule 4).
+  2. **Cakupan v1:** Input tempel teks chat saja (WhatsApp dosen/info kelas); user memilih tipe konten (`Tugas` vs `Info & Acara`) secara manual terlebih dahulu, lalu AI mengisi otomatis field form di `ContentEditorDialog` (*human-in-the-loop* review sebelum `Simpan Draft` / `Terbitkan`).
+  3. **Pencatatan Rencana:** Ditambahkan sebagai **Phase 7** di bawah Phase 6 pada `tasks/plan.md` dan `tasks/todo.md` tanpa mengubah 4 item Phase 6 yang belum tercentang.
+
+## Desain Arsitektur Ringkas
+
+1. **Boundary Server & Keamanan (`src/lib/groq-parser.ts` & `src/lib/actions/ai-parser.ts`):**
+   - `parseChatToDraftAction` hanya dapat dipanggil oleh publisher terautentikasi (`requirePublisherSession` untuk `pj` & `ketua_kelas`) dengan pembatasan laju `checkRateLimit` per akun.
+   - `GROQ_API_KEY` dan `GROQ_MODEL` (default `openai/gpt-oss-20b` yang mendukung Groq Structured Outputs `json_schema` `strict: true`) hanya dibaca di server; `next.config.ts` CSP browser tidak perlu membuka domain eksternal.
+   - Prompt sistem menyertakan **daftar mata kuliah aktif (`id`, `code`, `name`) dari Turso** dan **tanggal/jam WIB saat ini** agar LLM dapat mencocokkan `course_id` secara presisi serta mengonversi tenggat relatif (*"besok jam 23.59"*, *"Senin depan"*) menjadi format `YYYY-MM-DDTHH:mm` / `YYYY-MM-DD`.
+   - Output JSON dari Groq divalidasi ulang di server menggunakan **Zod** (`parsedChatDraftSchema`), serta seluruh URL hasil ekstraksi wajib lolos `isSafeHttpUrl` (anti-SSRF & bebas skema `javascript:`/`data:`).
+   - Kegagalan (key belum diisi di `.env.local`, timeout 15 detik, rate limit 429, atau JSON tidak sesuai) ditangani *fail-graceful* dengan pesan error Bahasa Indonesia tanpa membocorkan detail kredensial.
+
+2. **UI Panel & Human-in-the-Loop (`src/components/publisher/AiChatParserBox.tsx` & `ContentEditorDialog.tsx`):**
+   - Dipisah menjadi komponen mandiri `AiChatParserBox.tsx` agar `ContentEditorDialog.tsx` (saat ini 321 baris) tetap jauh di bawah batas 500 baris (`AGENTS.md` Rule 2).
+   - Hanya muncul saat **mode buat konten baru** (`!editingContent`). User memilih `Tugas Kuliah` atau `Pengumuman / Info` secara manual, lalu hasil ekstraksi mengisi field form yang dipilih dengan status `dirty` (sehingga tetap muncul konfirmasi saat batal) dan memberi tahu publisher jika ada field wajib seperti `course_id` yang perlu dipilih manual.
+
+## Roadmap Fase 7 (Vertical Slices)
+- **Task 28:** Env, Skema Zod Parser, Helper Groq Structured Outputs & Server Action `parseChatToDraftAction` (`Size: M`)
+- **Task 29:** Komponen UI `AiChatParserBox` (Warm Editorial Bento) & Integrasi Pre-Fill `ContentEditorDialog` (`Size: M`)
+- **Task 30:** Sinkronisasi Dokumen (`03-scope.md`, `04-prd.md`, `06-spec.md`, `AGENTS.md`), Line-Count Check & Verifikasi Build/Browser (`Size: S`)
+
+| Risk Phase 7 | Impact | Mitigation |
+|---|---|---|
+| `GROQ_API_KEY` belum diisi di `.env.local` / Vercel | Medium | Tampilkan pesan terarah di UI agar editor manual tetap lancar digunakan; tambahkan contoh di `.env.example` |
+| LLM salah menebak mata kuliah atau deadline ambigu | Medium | Wajib *human-in-the-loop* (isi form saja, dilarang auto-publish) + tampilkan toast peringatan bila `course_id` kosong |
+| Penyalahgunaan kuota API oleh akun publisher | Low | Batasi panjang input (`<= 6000` karakter) dan aktifkan `checkRateLimit` per `session.userId` + timeout `15s` |

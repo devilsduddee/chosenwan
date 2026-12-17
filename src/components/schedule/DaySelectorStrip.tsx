@@ -1,6 +1,5 @@
 "use client"
 
-import React from "react"
 
 interface DaySelectorStripProps {
   selectedDay: number // 1 (Senin) - 6 (Sabtu)

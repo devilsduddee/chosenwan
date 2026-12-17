@@ -122,7 +122,7 @@ export function formatDateInputValue(dateInput: string | Date | number): string 
   return `${year}-${month}-${day}`
 }
 
-export const URGENT_WINDOW_MS = 24 * 3600 * 1000
+const URGENT_WINDOW_MS = 24 * 3600 * 1000
 
 export function isTaskUrgent(dueDate: string | Date, nowMs: number): boolean {
   if (nowMs <= 0) return false

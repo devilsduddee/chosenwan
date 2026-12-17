@@ -370,3 +370,40 @@
 - [x] `npm run lint`, `npx tsc --noEmit`, `npm run build` lulus
 - [x] Backend (`src/db`, `src/lib/actions`, `src/lib/auth.ts`, `src/proxy.ts`) 0 perubahan
 - [ ] Semua screen diuji di desktop & mobile viewport
+
+---
+
+# Phase 7: Integrasi AI Chat Parser (Groq LLM)
+
+### Task 28: Env, Skema Zod Parser, Helper Groq & Server Action
+**Description:** Menyiapkan `GROQ_API_KEY` + `GROQ_MODEL` di `.env.example`, menambahkan `parseChatInputSchema` & `parsedChatDraftSchema` di `src/lib/validations.ts`, membangun helper server-side `src/lib/groq-parser.ts` (Groq Chat Completions `response_format: json_schema` `strict: true` via native `fetch` dengan timeout 15s + konteks WIB & daftar matkul), serta Server Action `parseChatToDraftAction` di `src/lib/actions/ai-parser.ts` dengan `requirePublisherSession`, `checkRateLimit`, dan sanitasi URL `isSafeHttpUrl`.
+**Acceptance criteria:**
+- [x] Tamu/`member` ditolak (`requirePublisherSession`), input > 6000 karakter atau kosong ditolak oleh Zod.
+- [x] Output LLM divalidasi ulang oleh Zod + `course_id` diverifikasi terhadap data Turso + URL disaring oleh `isSafeHttpUrl`.
+- [x] Error saat `GROQ_API_KEY` kosong, timeout, atau limit Groq (429) mengembalikan pesan ramah tanpa membocorkan secret.
+**Verification:**
+- [x] `npx tsc --noEmit` lulus (uji live ke API Groq menunggu pengisian `GROQ_API_KEY` di `.env.local`).
+**Dependencies:** Tidak ada (fondasi Phase 7)
+**Files likely touched:** `.env.example`, `src/lib/validations.ts`, `src/lib/groq-parser.ts`, `src/lib/actions/ai-parser.ts`
+
+### Task 29: Komponen `AiChatParserBox` & Integrasi `ContentEditorDialog`
+**Description:** Membuat subkomponen `src/components/publisher/AiChatParserBox.tsx` bergaya Warm Editorial Bento (`#FFF1E9` / `#DBC2B1` / `#231A14`, tanpa em-dash `—`) untuk mode buat konten baru (`!editingContent`), lalu menyambungkannya ke `ContentEditorDialog.tsx` di bawah switcher manual (`Tugas Kuliah` vs `Pengumuman / Info`) agar ekstraksi hanya mengisi form yang dipilih (`shouldDirty: true`) untuk review manual sebelum `Simpan Draft` / `Terbitkan`.
+**Acceptance criteria:**
+- [x] Target sentuh tombol >= 44×44 px, memiliki loading state & lock anti-double-submit, dan tetap berfungsi sebagai panel opsional yang tidak menghalangi input manual.
+- [x] Tidak pernah otomatis menyimpan atau menerbitkan konten tanpa klik konfirmasi publisher.
+- [x] `ContentEditorDialog.tsx` dan `AiChatParserBox.tsx` masing-masing tetap `< 500` baris kode (`371` & `168` baris).
+**Verification:**
+- [ ] Uji interaktif alur paste teks WhatsApp tugas & pengumuman di UI `ContentEditorDialog` (menunggu `GROQ_API_KEY` di `.env.local`).
+**Dependencies:** Task 28
+**Files likely touched:** `src/components/publisher/AiChatParserBox.tsx`, `src/components/publisher/ContentEditorDialog.tsx`
+
+### Task 30: Sinkronisasi Dokumen, Line-Count Check & Verifikasi Akhir
+**Description:** Memperbarui dokumentasi (`docs/03-scope.md`, `docs/04-prd.md`, `docs/06-spec.md`, `AGENTS.md`) agar mencatat implementasi Groq AI Chat Parser pada struktur folder dan alur kerja, lalu menjalankan verifikasi kualitas menyeluruh.
+**Acceptance criteria:**
+- [x] `npm run lint` (`0` errors, `0` warnings), `npx tsc --noEmit`, dan `npm run build` lulus.
+- [x] Seluruh file `.ts`/`.tsx`/`.css` tetap `< 500` baris.
+- [ ] Tampilan dialog + AI parser bersih di viewport mobile (`360px`) maupun desktop (`1280px`) (belum dijalankan di browser karena menunggu sesi login publisher & `GROQ_API_KEY`).
+**Verification:**
+- [ ] Lint + tsc + build lulus; uji browser live belum dijalankan.
+**Dependencies:** Task 29
+**Files likely touched:** `docs/03-scope.md`, `docs/04-prd.md`, `docs/06-spec.md`, `AGENTS.md`

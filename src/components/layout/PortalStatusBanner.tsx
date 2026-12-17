@@ -1,6 +1,5 @@
 "use client"
 
-import React from "react"
 import { usePortalStore } from "@/lib/portal-store"
 import { WifiOff, RotateCcw } from "lucide-react"
 

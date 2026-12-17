@@ -1,6 +1,5 @@
 "use client"
 
-import React from "react"
 import { Task, Announcement } from "@/types"
 import { formatIndonesianDate } from "@/lib/date-utils"
 import { Edit3, Trash2, BookOpen, Megaphone, Lock, Image as ImageIcon, Pin } from "lucide-react"

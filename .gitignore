@@ -50,3 +50,8 @@ chosenwan.db*
 .agents/
 .taste-skill/
 shots/
+
+# design reference
+reference/
+
+tasks/

@@ -78,7 +78,7 @@ Scope ini menjaga *appetite* MVP tetap ringan:
 | Pencarian/filter mata kuliah & kategori info | Pengunjung & anggota | Mempercepat akses ke info yang dicari & mencegah campur aduk | Sedang–tinggi | Rendah | Should have |
 | Login multi-peran (`member`, `pj`, `ketua_kelas`) | Seluruh pengguna kelas | Menjaga integritas data (hanya PJ/Ketua yang bisa edit, member read-only) | Tinggi; kebutuhan dasar keamanan sistem | Rendah–sedang via session cookie + hash password | Must have |
 | Scraping otomatis jadwal kampus | Anggota kelas | Mengurangi input manual jadwal semester | Rendah di MVP; format SIAKAD kampus bisa berubah-ubah | Tinggi; perlu reverse engineer portal kampus | Won't have (Future Roadmap) |
-| LLM / AI Chat Parser (WA to Form) | Ketua kelas & PJ | Mempercepat input tugas dari chat WA dosen | Sedang; eksperimen menarik untuk efisiensi | Sedang–tinggi; membutuhkan integrasi API LLM | Won't have (Future Roadmap) |
+| LLM / AI Chat Parser (WA to Form) | Ketua kelas & PJ | Mempercepat input tugas & info dari chat WA dosen | Sedang; efisiensi input untuk publisher | Rendah–sedang; server action + Groq Structured Outputs | Diimplementasikan (v1.4 - Groq) |
 
 ## Cost-benefit dan risiko
 
@@ -115,3 +115,4 @@ Scope v1.3 telah disesuaikan dengan kebutuhan proteksi privasi tugas kelas, peny
 | 1.1 | 2026-11-17 | Menghapus workflow approval berjenjang oleh ketua kelas; memasukkan **Berita Kampus** dan **Info Lomba** sebagai kategori di Pengumuman Simpel; menambahkan catatan kurasi & risiko. |
 | 1.2 | 2026-11-17 | Memangkas jadwal menjadi jadwal statis per semester tanpa sistem *override* per tanggal; perubahan jadwal insidental masuk ke Pengumuman & Info Simpel. |
 | 1.3 | 2026-11-24 | Menyesuaikan model akses: **Tugas di-gated khusus Anggota Kelas (login)** untuk privasi link GDrive; Jadwal & Event tetap publik; menambahkan peran `member` (read-only); mendukung poster event ImageKit.io; mengadopsi 5 tabel standar; memindahkan fitur Scraping otomatis dan AI Chat Parser ke Future Roadmap. |
+| 1.4 | 2026-12-17 | Mengimplementasikan **AI Chat Parser (Groq LLM)** pada form publisher (`ContentEditorDialog` + `AiChatParserBox`) sebagai *prefilled draft* (*human-in-the-loop*). |

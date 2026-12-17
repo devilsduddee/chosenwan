@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useEffect, useRef } from "react"
+import { useEffect, useRef } from "react"
 import { useRouter } from "next/navigation"
 import { usePortalStore } from "@/lib/portal-store"
 import { PortalStatusBanner } from "@/components/layout/PortalStatusBanner"

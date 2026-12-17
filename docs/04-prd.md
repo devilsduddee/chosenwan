@@ -190,7 +190,7 @@ Pengunggahan poster dioptimasi melalui kompresi client dan ditayangkan melalui C
 ### Out of Scope (Future Roadmap)
 
 - **Scraping Otomatis Jadwal & Mata Kuliah:** Penarikan otomatis jadwal kuliah dan data dosen dari portal akademik kampus / SIAKAD secara terjadwal. Arsitektur tabel `course` dan `schedule` sudah disiapkan agar siap menerima injeksi data scraper di masa depan.
-- **LLM / AI Chat Parser:** Fitur ekstraksi pesan chat WhatsApp (dari dosen/grup) langsung menjadi prefilled form tugas atau event. Arsitektur form berbasis Zod sudah kompatibel untuk menerima payload JSON dari API model bahasa di masa depan.
+- **LLM / AI Chat Parser (Sudah Diimplementasikan v1.7 - Groq):** Fitur ekstraksi pesan teks chat WhatsApp (dari dosen/grup) menjadi *prefilled form* `Tugas` atau `Info & Acara` di `ContentEditorDialog` melalui Server Action `parseChatToDraftAction` dan Groq Structured Outputs (*human-in-the-loop* sebelum simpan/terbit).
 - Sistem kalender jadwal berulang dinamis dengan penanda libur nasional.
 - Penyimpanan file tugas internal di server Chosenwan (tetap diarahkan ke Google Drive/LMS).
 - Pelacakan checklist tugas pribadi per mahasiswa.
@@ -214,3 +214,4 @@ Pengunggahan poster dioptimasi melalui kompresi client dan ditayangkan melalui C
 | 1.4 | 2026-11-17 | Menyederhanakan `FR-06` menjadi **jadwal kuliah statis** per semester dan memindahkan info perubahan jadwal insidental ke Pengumuman & Info Simpel (`FR-04`). |
 | 1.5 | 2026-11-24 | Menyesuaikan model akses: **Task di-gated khusus Anggota Kelas (login)** demi privasi link GDrive; Jadwal & Event tetap publik; menambahkan peran `member` (read-only); mengadopsi 5 tabel standar (`account`, `course`, `schedule`, `task`, `event`); mencatat fitur Scraping dan LLM Parser ke Out of Scope (Future Roadmap). |
 | 1.6 | 2026-11-24 | Menambahkan fitur **Sematkan / Pin Info Penting** (misal Jadwal UTS) pada FR-04 dengan hak akses khusus publisher (`pj` dan `ketua_kelas`). |
+| 1.7 | 2026-12-17 | Mengimplementasikan **AI Chat Parser (Groq LLM)** di modal tambah konten publisher (`AiChatParserBox` + `parseChatToDraftAction`) untuk mengisi otomatis form Tugas maupun Pengumuman secara *human-in-the-loop*. |

@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState, useEffect, useCallback } from "react"
+import { useState, useEffect, useCallback } from "react"
 import { X, ZoomIn, ZoomOut, RotateCcw, ExternalLink } from "lucide-react"
 import { isSafeHttpUrl, isSafePosterSrc } from "@/lib/url-safety"
 

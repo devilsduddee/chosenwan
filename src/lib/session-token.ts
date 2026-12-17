@@ -5,7 +5,7 @@ import { UserRole } from "@/types"
 
 const DEV_FALLBACK_SECRET = "chosenwan-dev-secret-key-32-characters-minimum!"
 
-export const SessionPayloadSchema = z.object({
+const SessionPayloadSchema = z.object({
   userId: z.string().min(1),
   name: z.string().min(1),
   role: z.enum(["member", "pj", "ketua_kelas"]),
@@ -21,7 +21,7 @@ const pasetoProtocol = new LocalProtocol(EncryptFactory, DecryptFactory)
 let cachedSecretValue: string | null = null
 let cachedPasetoKey: LocalKey | null = null
 
-export function resolveSessionSecret(): string {
+function resolveSessionSecret(): string {
   const configured = (process.env.SESSION_SECRET || process.env.JWT_SECRET || "").trim()
   if (configured.length >= 32) {
     return configured

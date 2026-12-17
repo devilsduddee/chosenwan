@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useMemo, useState } from "react"
+import { useMemo, useState } from "react"
 import { Announcement } from "@/types"
 import { usePortalStore } from "@/lib/portal-store"
 import { CategoryFilterPills } from "@/components/info/CategoryFilterPills"

@@ -4,7 +4,7 @@ import bcrypt from "bcryptjs"
 import { db } from "@/db"
 import { accounts } from "@/db/schema"
 import { eq } from "drizzle-orm"
-import { createSession, destroySession, getSession } from "@/lib/auth"
+import { createSession, destroySession } from "@/lib/auth"
 import { checkRateLimit, resetRateLimit } from "@/lib/rate-limit"
 import { loginFormSchema } from "@/lib/validations"
 import { UserProfile } from "@/types"
@@ -74,14 +74,4 @@ export async function loginAction(
 export async function logoutAction(): Promise<{ ok: boolean }> {
   await destroySession()
   return { ok: true }
-}
-
-export async function getCurrentUserAction(): Promise<UserProfile | null> {
-  const session = await getSession()
-  if (!session) return null
-  return {
-    id: session.userId,
-    name: session.name,
-    role: session.role,
-  }
 }

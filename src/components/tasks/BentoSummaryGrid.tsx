@@ -1,6 +1,5 @@
 "use client"
 
-import React from "react"
 import { usePortalStore } from "@/lib/portal-store"
 import { useCurrentTime } from "@/lib/use-current-time"
 import { isTaskUrgent } from "@/lib/date-utils"

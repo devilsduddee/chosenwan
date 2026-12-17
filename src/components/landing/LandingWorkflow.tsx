@@ -1,6 +1,5 @@
 "use client"
 
-import React from "react"
 import Link from "next/link"
 import { Globe, Lock, ShieldCheck } from "lucide-react"
 import { BlurFade } from "@/components/magicui/blur-fade"

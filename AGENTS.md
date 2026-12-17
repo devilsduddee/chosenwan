@@ -72,16 +72,17 @@ src/
 │   ├── tasks/                  # BentoSummaryGrid, UrgentTaskCard, TaskList, TaskCard, TaskDetailSheet
 │   ├── info/                   # CategoryFilterPills, AnnouncementCard, AnnouncementList, AnnouncementDetailSheet
 │   ├── schedule/               # DaySelectorStrip, ScheduleSlotCard, ScheduleTimeline, ScheduleEditorDialog
-│   └── publisher/              # PublisherDashboard, ContentEditorDialog, AdminManageSheet, DeleteConfirmDialog
+│   └── publisher/              # PublisherDashboard, ContentEditorDialog, AiChatParserBox, AdminManageSheet, DeleteConfirmDialog
 ├── db/
 │   ├── index.ts                # Koneksi libSQL / Turso + Drizzle ORM
 │   ├── schema.ts               # 5 tabel: account, course, schedule, task, event
 │   └── seed.ts                 # Seeder awal jadwal & akun 3IA01
 ├── lib/
-│   ├── actions/                # Next.js Server Actions (auth, portal, tasks, events, schedules, admin)
+│   ├── actions/                # Next.js Server Actions (auth, portal, tasks, events, schedules, admin, ai-parser)
 │   ├── portal-store.tsx        # Client state provider & mutasi terintegrasi Server Actions
 │   ├── auth.ts                 # Cookie HTTP-only sesi PASETO v3.local
 │   ├── session-token.ts        # Enkripsi/dekripsi token PASETO v3.local
+│   ├── groq-parser.ts          # Ekstraksi chat ke draft form terstruktur via Groq LLM
 │   ├── imagekit.ts             # Upload & cleanup media poster ImageKit.io
 │   ├── rate-limit.ts           # Fixed-window limiter login per-IP & per-akun
 │   ├── validations.ts          # Zod schemas (client forms & server action boundaries)

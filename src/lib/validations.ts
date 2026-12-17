@@ -146,3 +146,52 @@ export const serverScheduleCreateSchema = z
   })
 
 export const serverScheduleUpdateSchema = serverScheduleCreateSchema
+
+// --- AI Chat Parser Schemas ---
+
+export const parseChatInputSchema = z.object({
+  rawText: z
+    .string()
+    .trim()
+    .min(10, "Tempel minimal 10 karakter pesan chat untuk dianalisis.")
+    .max(6000, "Teks pesan maksimal 6000 karakter."),
+  targetType: z.enum(["task", "announcement"], {
+    message: "Pilih tipe konten Tugas atau Pengumuman terlebih dahulu.",
+  }),
+})
+
+const parsedTaskDraftSchema = z.object({
+  content_type: z.literal("task"),
+  course_id: z.string().trim().max(128).default(""),
+  title: z.string().trim().min(1).max(200),
+  instructions: z.string().trim().min(1).max(5000),
+  due_date: z
+    .string()
+    .trim()
+    .regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/)
+    .or(z.literal(""))
+    .default(""),
+  submission_url: z.string().trim().max(2048).default(""),
+})
+
+const parsedAnnouncementDraftSchema = z.object({
+  content_type: z.literal("announcement"),
+  category_type: z.enum(["ACADEMIC", "CAMPUS_NEWS", "COMPETITION"]),
+  course_id: z.string().trim().max(128).default(""),
+  title: z.string().trim().min(1).max(200),
+  content: z.string().trim().min(1).max(5000),
+  event_date: z
+    .string()
+    .trim()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .or(z.literal(""))
+    .default(""),
+  source_url: z.string().trim().max(2048).default(""),
+})
+
+export const parsedChatDraftSchema = z.discriminatedUnion("content_type", [
+  parsedTaskDraftSchema,
+  parsedAnnouncementDraftSchema,
+])
+
+export type ParsedChatDraft = z.infer<typeof parsedChatDraftSchema>
